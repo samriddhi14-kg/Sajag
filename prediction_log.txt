@@ -1,0 +1,2 @@
+[2026-09-20 08:32:13] Loading YOLO model from: my_model\best.pt
+[2026-09-20 08:32:13] ERROR: Model file not found at my_model\best.pt
