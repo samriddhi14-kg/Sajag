@@ -1,13 +1,26 @@
 {
-  "name": "sajag-frontend",
-  "private": true,
+  "name": "innovision",
   "version": "1.0.0",
+  "private": true,
+  "description": "Innovision with Supabase authentication",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 3000",
-    "build": "vite build"
+    "prestart": "powershell -NoProfile -Command \"@(8000,3000,3001) | ForEach-Object { $p=$_; (Get-NetTCPConnection -LocalPort $p -EA SilentlyContinue).OwningProcess | Select-Object -Unique | ForEach-Object { try{Stop-Process -Id $_ -Force -EA SilentlyContinue}catch{} } }; Write-Host 'Ports cleared.'\"",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "concurrently --names \"BACKEND,VITE\" --prefix-colors \"yellow,cyan\" \"node start-backend.js\" \"vite --host 0.0.0.0\"",
+    "start:backend": "node start-backend.js",
+    "start:frontend": "vite --host 0.0.0.0",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.53.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "vite": "^6.4.1"
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^10.0.4",
+    "vite": "^8.3.0"
   }
 }
