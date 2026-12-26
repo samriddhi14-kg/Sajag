@@ -1,1 +1,420 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Incident History - Sajag</title><link rel="stylesheet" href="authority.css"></head><body class="authority-app"><header class="authority-header"><a href="response-dashboard.html" class="authority-brand"><span class="brand-mark"></span><span><b>Sajag</b><small>AUTHORITY OPERATIONS</small></span></a><div class="authority-header-right"><span class="header-area">Bagmati Control Room</span><button class="header-bell">◦<i></i></button><a class="authority-user" href="authority-profile.html"><span>AS</span><strong>Alex Sharma</strong><small>Traffic Inspector</small></a><a class="header-logout" href="login-page.html">Log out</a></div></header><main class="authority-layout"><aside class="authority-sidebar"><div class="sidebar-caption">Operations</div><nav><a href="response-dashboard.html">Overview</a><a href="live-cameras.html">Live Cameras</a><a href="incident-alerts.html">Incident Alerts</a><a href="live-map.html">Live Map</a><a class="active" href="incident-history.html">Incident History</a><div class="sidebar-rule"></div><a href="camera-alert-emails.html">Alert Emails</a><a href="lora-alerts.html">LoRa Offline Alert</a><a href="authority-profile.html">Profile</a><a href="authority-settings.html">Settings</a></nav><div class="sidebar-footer"><span class="online-dot"></span>Systems operational<small>Last sync 18:42:09</small></div></aside><section class="authority-content"><div class="authority-page-heading"><div><span class="eyebrow">Complete operational record</span><h1>Incident history</h1><p>Search and review every camera and citizen incident in one place.</p></div></div><div class="page-tools"><div class="search-field"><input data-filter-target="#historyTable" type="search" placeholder="Search incident, location, source or ID"></div><select class="filter-select"><option>All statuses</option><option>Pending</option><option>Under review</option><option>Response dispatched</option><option>Resolved</option><option>False alert</option></select><select class="filter-select"><option>All sources</option><option>Camera</option><option>Citizen</option></select></div><div class="table-wrap"><table class="incident-table" id="historyTable"><thead><tr><th>Incident</th><th>Source</th><th>Location</th><th>Date &amp; time</th><th>Severity</th><th>Status</th></tr></thead><tbody><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2418'"><td class="table-incident"><strong>Road accident</strong><small>RK-2418 · CAM-KTM-041</small></td><td><span class="source-label camera">Camera detected</span></td><td>Thankot checkpoint</td><td>19 Sep 2026 · 18:37</td><td><span class="severity">Critical</span></td><td><span class="status-label">Unverified</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2417'"><td class="table-incident"><strong>Flooded road</strong><small>RK-2417</small></td><td><span class="source-label">Citizen report</span></td><td>Tokha Road, Ward 5</td><td>19 Sep 2026 · 18:22</td><td><span class="severity">High</span></td><td><span class="status-label">Under review</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2414'"><td class="table-incident"><strong>Stopped vehicle</strong><small>RK-2414 · CAM-KTM-018</small></td><td><span class="source-label camera">Camera detected</span></td><td>Kalanki interchange</td><td>19 Sep 2026 · 17:58</td><td><span class="severity medium">Medium</span></td><td><span class="status-label">Response dispatched</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2388'"><td class="table-incident"><strong>Blocked road</strong><small>RK-2388</small></td><td><span class="source-label">Citizen report</span></td><td>Thankot road stretch</td><td>18 Jun 2026 · 16:12</td><td><span class="severity medium">Medium</span></td><td><span class="status-label resolved">Resolved</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2314'"><td class="table-incident"><strong>Flooded road</strong><small>RK-2314</small></td><td><span class="source-label">Citizen report</span></td><td>Tokha, Kathmandu</td><td>04 Jun 2026 · 08:40</td><td><span class="severity low">Low</span></td><td><span class="status-label false">False alert</span></td></tr></tbody></table></div></section></main><script src="authority.js"></script></body></html><section class="authority-content"><div class="authority-page-heading"><div><span class="eyebrow">Complete operational record</span><h1>Incident history</h1><p>Search and review every camera and citizen incident in one place.</p></div></div><div class="page-tools"><div class="search-field"><input data-filter-target="#historyTable" type="search" placeholder="Search incident, location, source or ID"></div><select class="filter-select"><option>All statuses</option><option>Pending</option><option>Under review</option><option>Response dispatched</option><option>Resolved</option><option>False alert</option></select><select class="filter-select"><option>All sources</option><option>Camera</option><option>Citizen</option></select></div><div class="table-wrap"><table class="incident-table" id="historyTable"><thead><tr><th>Incident</th><th>Source</th><th>Location</th><th>Date &amp; time</th><th>Severity</th><th>Status</th></tr></thead><tbody><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2418'"><td class="table-incident"><strong>Road accident</strong><small>RK-2418 · CAM-KTM-041</small></td><td><span class="source-label camera">Camera detected</span></td><td>Thankot checkpoint</td><td>19 Sep 2026 · 18:37</td><td><span class="severity">Critical</span></td><td><span class="status-label">Unverified</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2417'"><td class="table-incident"><strong>Flooded road</strong><small>RK-2417</small></td><td><span class="source-label">Citizen report</span></td><td>Tokha Road, Ward 5</td><td>19 Sep 2026 · 18:22</td><td><span class="severity">High</span></td><td><span class="status-label">Under review</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2414'"><td class="table-incident"><strong>Stopped vehicle</strong><small>RK-2414 · CAM-KTM-018</small></td><td><span class="source-label camera">Camera detected</span></td><td>Kalanki interchange</td><td>19 Sep 2026 · 17:58</td><td><span class="severity medium">Medium</span></td><td><span class="status-label">Response dispatched</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2388'"><td class="table-incident"><strong>Blocked road</strong><small>RK-2388</small></td><td><span class="source-label">Citizen report</span></td><td>Thankot road stretch</td><td>18 Jun 2026 · 16:12</td><td><span class="severity medium">Medium</span></td><td><span class="status-label resolved">Resolved</span></td></tr><tr data-searchable onclick="location.href='incident-detail.html?id=RK-2314'"><td class="table-incident"><strong>Flooded road</strong><small>RK-2314</small></td><td><span class="source-label">Citizen report</span></td><td>Tokha, Kathmandu</td><td>04 Jun 2026 · 08:40</td><td><span class="severity low">Low</span></td><td><span class="status-label false">False alert</span></td></tr></tbody></table></div></section></main><script src="authority.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incident History - Sajag</title>
+    <link rel="stylesheet" href="authority.css">
+    <style>
+        .history-filter {
+            display: grid;
+            gap: 4px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .history-feedback {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .history-feedback.error {
+            color: var(--red);
+        }
+
+        .history-retry {
+            margin: 0 0 16px;
+        }
+
+        .table-incident a:hover strong {
+            color: var(--red);
+        }
+
+        #historyTable {
+            min-width: 0;
+            table-layout: fixed;
+        }
+
+        #historyTable th,
+        #historyTable td {
+            overflow-wrap: anywhere;
+        }
+
+        #historyTable th {
+            padding-right: 8px;
+            padding-left: 8px;
+            font-size: 9px;
+            letter-spacing: .06em;
+        }
+
+        #historyTable th:nth-child(1) { width: 23%; }
+        #historyTable th:nth-child(2) { width: 15%; }
+        #historyTable th:nth-child(3) { width: 17%; }
+        #historyTable th:nth-child(4) { width: 19%; }
+        #historyTable th:nth-child(5) { width: 13%; }
+        #historyTable th:nth-child(6) { width: 13%; }
+
+        @media (max-width: 760px) {
+            #historyTable {
+                min-width: 760px;
+            }
+        }
+    </style>
+</head>
+<body class="authority-app">
+    <header class="authority-header">
+        <a href="response-dashboard.html" class="authority-brand">
+            <span class="brand-mark"></span>
+            <span><b>Sajag</b><small>AUTHORITY OPERATIONS</small></span>
+        </a>
+        <div class="authority-header-right">
+            <span class="header-area">Bagmati Control Room</span>
+            <button class="header-bell" type="button" aria-label="Open incident alerts">◦<i></i></button>
+            <a class="authority-user" href="authority-profile.html">
+                <span>AS</span><strong>Alex Sharma</strong><small>Traffic Inspector</small>
+            </a>
+            <a class="header-logout" href="login-page.html">Log out</a>
+        </div>
+    </header>
+
+    <main class="authority-layout">
+        <aside class="authority-sidebar">
+            <div class="sidebar-caption">Operations</div>
+            <nav aria-label="Authority navigation">
+                <a href="response-dashboard.html">Overview</a>
+                <a href="live-cameras.html">Live Cameras</a>
+                <a href="incident-alerts.html">Incident Alerts</a>
+                <a class="active" href="incident-history.html" aria-current="page">Incident History</a>
+                <div class="sidebar-rule"></div>
+                <a href="camera-alert-emails.html">Alert Emails</a>
+                <a href="lora-alerts.html">LoRa Offline Alert</a>
+                <a href="authority-profile.html">Profile</a>
+                <a href="authority-settings.html">Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>Systems operational
+                <small>Incident records update when refreshed</small>
+            </div>
+        </aside>
+
+        <section class="authority-content">
+            <div class="authority-page-heading">
+                <div>
+                    <span class="eyebrow">Complete operational record</span>
+                    <h1>Incident history</h1>
+                    <p>Search and review camera detections and citizen reports.</p>
+                </div>
+            </div>
+
+            <div id="historyFeedback" class="history-feedback" role="status" aria-live="polite" hidden></div>
+            <button id="historyRetry" class="action-button history-retry" type="button" hidden>Retry</button>
+
+            <div class="page-tools">
+                <label class="search-field" for="historySearch">
+                    <input id="historySearch" type="search" placeholder="Search incident, location, source or ID">
+                </label>
+                <label class="history-filter">
+                    Status
+                    <select id="historyStatus" class="filter-select">
+                        <option value="all">All statuses</option>
+                        <option value="unverified">Unverified</option>
+                        <option value="pending">Pending</option>
+                        <option value="review">Under review</option>
+                        <option value="dispatched">Response dispatched</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="false_alert">False alert</option>
+                    </select>
+                </label>
+                <label class="history-filter">
+                    Source
+                    <select id="historySource" class="filter-select">
+                        <option value="all">All sources</option>
+                        <option value="camera">Camera</option>
+                        <option value="citizen">Citizen</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="table-wrap">
+                <table id="historyTable" class="incident-table">
+                    <thead>
+                        <tr>
+                            <th>Incident</th>
+                            <th>Source</th>
+                            <th>Location</th>
+                            <th>Date &amp; time</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyRows">
+                        <tr><td colspan="6">Loading incident history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="identity.js"></script>
+    <script>
+        const historyRows = document.getElementById('historyRows');
+        const historySearch = document.getElementById('historySearch');
+        const historyStatus = document.getElementById('historyStatus');
+        const historySource = document.getElementById('historySource');
+        const historyFeedback = document.getElementById('historyFeedback');
+        const historyRetry = document.getElementById('historyRetry');
+
+        const statusLabels = {
+            unverified: 'Unverified',
+            pending: 'Pending',
+            review: 'Under review',
+            dispatched: 'Response dispatched',
+            resolved: 'Resolved',
+            false_alert: 'False alert',
+        };
+
+        function normalizeStatus(value) {
+            const status = String(value || 'unverified')
+                .trim()
+                .toLowerCase()
+                .replace(/[\s-]+/g, '_');
+            const aliases = {
+                under_review: 'review',
+                response_dispatched: 'dispatched',
+                false: 'false_alert',
+            };
+            return aliases[status] || status;
+        }
+
+        function formatStatus(status) {
+            return statusLabels[status] || status.replace(/_/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase());
+        }
+
+        function formatDate(value) {
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return 'Time unavailable';
+            return `${new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Kathmandu',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+            }).format(date)} · ${new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Kathmandu',
+                hour: '2-digit',
+                minute: '2-digit',
+            }).format(date)} NPT`;
+        }
+
+        function titleCase(value) {
+            return String(value || 'Incident')
+                .replace(/[_-]+/g, ' ')
+                .replace(/\b\w/g, letter => letter.toUpperCase());
+        }
+
+        function cameraRecordsFrom(detections) {
+            return detections
+                .filter(detection => detection && detection.id !== undefined && detection.id !== null)
+                .map(detection => {
+                    const metadata = detection.metadata || {};
+                    const createdAt = detection.created_at || metadata.timestamp || detection.timestamp;
+                    const device = detection.device_id || `CAM-0${metadata.cam_id || ''}`;
+                    const confidence = Number(detection.confidence);
+                    const confidencePercent = Number.isFinite(confidence)
+                        ? (confidence <= 1 ? confidence * 100 : confidence)
+                        : null;
+                    const severity = confidencePercent === null
+                        ? 'Medium'
+                        : confidencePercent >= 85
+                            ? 'Critical'
+                            : confidencePercent >= 65
+                                ? 'High'
+                                : confidencePercent < 45
+                                    ? 'Low'
+                                    : 'Medium';
+
+                    return {
+                        id: `DET-${detection.id}`,
+                        detailId: `DET-${detection.id}`,
+                        title: titleCase(detection.object_class || 'Disaster detected'),
+                        source: 'Camera detected',
+                        sourceType: 'camera',
+                        sourceId: device,
+                        location: metadata.location || metadata.location_name || 'Monitoring zone',
+                        createdAt,
+                        severity,
+                        status: normalizeStatus(detection.status),
+                    };
+                });
+        }
+
+        function citizenRecords() {
+            return (window.SajagIdentity?.getIncidentReports() || [])
+                .filter(report => report && report.id)
+                .map(report => ({
+                    id: String(report.id),
+                    detailId: String(report.id),
+                    title: report.type || 'Incident report',
+                    source: 'Citizen report',
+                    sourceType: 'citizen',
+                    sourceId: String(report.id),
+                    location: report.location || 'Location unavailable',
+                    createdAt: report.createdAt || report.occurredAt,
+                    severity: report.severity || 'Medium',
+                    status: normalizeStatus(report.status),
+                }));
+        }
+
+        function renderRecords(records) {
+            historyRows.replaceChildren();
+            if (records.length === 0) {
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+                cell.colSpan = 6;
+                cell.textContent = 'No incidents found.';
+                row.appendChild(cell);
+                historyRows.appendChild(row);
+                return;
+            }
+
+            records.forEach(record => {
+                const row = document.createElement('tr');
+                row.dataset.status = record.status;
+                row.dataset.source = record.sourceType;
+
+                const incidentCell = document.createElement('td');
+                incidentCell.className = 'table-incident';
+                const link = document.createElement('a');
+                link.href = `incident-detail.html?id=${encodeURIComponent(record.detailId)}&from=history`;
+                const title = document.createElement('strong');
+                title.textContent = record.title;
+                const identifier = document.createElement('small');
+                identifier.textContent = [record.id, record.sourceId]
+                    .filter((value, index, values) => value && values.indexOf(value) === index)
+                    .join(' · ');
+                link.append(title, identifier);
+                incidentCell.appendChild(link);
+
+                const sourceCell = document.createElement('td');
+                const sourceLabel = document.createElement('span');
+                sourceLabel.className = `source-label${record.sourceType === 'camera' ? ' camera' : ''}`;
+                sourceLabel.textContent = record.source;
+                sourceCell.appendChild(sourceLabel);
+
+                const locationCell = document.createElement('td');
+                locationCell.textContent = record.location;
+
+                const dateCell = document.createElement('td');
+                dateCell.textContent = formatDate(record.createdAt);
+
+                const severityCell = document.createElement('td');
+                const severityLabel = document.createElement('span');
+                severityLabel.className = `severity ${String(record.severity).toLowerCase()}`;
+                severityLabel.textContent = record.severity;
+                severityCell.appendChild(severityLabel);
+
+                const statusCell = document.createElement('td');
+                const statusLabel = document.createElement('span');
+                const statusClass = record.status === 'false_alert' ? 'false' : record.status;
+                statusLabel.className = `status-label ${statusClass}`;
+                statusLabel.textContent = formatStatus(record.status);
+                statusCell.appendChild(statusLabel);
+
+                row.append(incidentCell, sourceCell, locationCell, dateCell, severityCell, statusCell);
+                historyRows.appendChild(row);
+            });
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = historySearch.value.trim().toLowerCase();
+            const selectedStatus = historyStatus.value;
+            const selectedSource = historySource.value;
+            let visible = 0;
+
+            historyRows.querySelectorAll('tr[data-status]').forEach(row => {
+                const matchesQuery = !query || row.textContent.toLowerCase().includes(query);
+                const matchesStatus = selectedStatus === 'all' || row.dataset.status === selectedStatus;
+                const matchesSource = selectedSource === 'all' || row.dataset.source === selectedSource;
+                row.hidden = !(matchesQuery && matchesStatus && matchesSource);
+                if (!row.hidden) visible += 1;
+            });
+
+            if (historyRows.querySelector('tr[data-status]') && visible === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.dataset.filterEmpty = 'true';
+                const emptyCell = document.createElement('td');
+                emptyCell.colSpan = 6;
+                emptyCell.textContent = 'No incidents match these filters.';
+                emptyRow.appendChild(emptyCell);
+                historyRows.querySelector('[data-filter-empty]')?.remove();
+                historyRows.appendChild(emptyRow);
+            } else {
+                historyRows.querySelector('[data-filter-empty]')?.remove();
+            }
+        }
+
+        async function loadHistory() {
+            historyFeedback.hidden = false;
+            historyFeedback.classList.remove('error');
+            historyFeedback.textContent = 'Loading incident history...';
+            historyRetry.hidden = true;
+            historyRetry.disabled = true;
+
+            let cameraRecords = [];
+            let cameraError = null;
+            const controller = new AbortController();
+            const requestTimeout = window.setTimeout(() => controller.abort(), 20000);
+            try {
+                const apiBase = (window.SAJAG_API_BASE_URL || window.location.origin).replace(/\/$/, '');
+                const response = await fetch(`${apiBase}/api/detections?limit=100`, {
+                    cache: 'no-store',
+                    headers: { Accept: 'application/json' },
+                    signal: controller.signal,
+                });
+                if (!response.ok) throw new Error(`Detection API returned ${response.status}`);
+                const payload = await response.json();
+                const detections = Array.isArray(payload) ? payload : payload.detections;
+                if (!Array.isArray(detections)) throw new Error('Detection API returned an invalid response');
+                cameraRecords = cameraRecordsFrom(detections);
+            } catch (error) {
+                console.error('Unable to load incident history:', error);
+                cameraError = error;
+            } finally {
+                window.clearTimeout(requestTimeout);
+            }
+
+            const records = [...cameraRecords, ...citizenRecords()].sort((first, second) => {
+                const firstTime = new Date(first.createdAt).getTime();
+                const secondTime = new Date(second.createdAt).getTime();
+                return (Number.isNaN(secondTime) ? 0 : secondTime) - (Number.isNaN(firstTime) ? 0 : firstTime);
+            });
+            renderRecords(records);
+
+            if (cameraError) {
+                historyFeedback.classList.add('error');
+                historyFeedback.textContent = records.length
+                    ? 'Camera incidents could not be refreshed. Saved citizen reports are still shown.'
+                    : 'Incident history could not be loaded. Check your connection and retry.';
+                historyRetry.hidden = false;
+            } else {
+                historyFeedback.hidden = true;
+                historyFeedback.textContent = '';
+            }
+            historyRetry.disabled = false;
+        }
+
+        historySearch.addEventListener('input', applyFilters);
+        historyStatus.addEventListener('change', applyFilters);
+        historySource.addEventListener('change', applyFilters);
+        historyRetry.addEventListener('click', loadHistory);
+        document.querySelector('.header-bell').addEventListener('click', () => {
+            window.location.href = 'incident-alerts.html';
+        });
+
+        loadHistory();
+    </script>
+    <script src="authority.js"></script>
+</body>
+</html>

@@ -133,8 +133,8 @@
             mark.innerHTML = '';
             mark.style.background = 'transparent';
             mark.style.boxShadow = 'none';
-            mark.style.width = '40px';
-            mark.style.height = '40px';
+            mark.style.width = '48px';
+            mark.style.height = '48px';
             const img = document.createElement('img');
             img.src = '../images/sajag-logo.png';
             img.alt = 'Sajag logo';

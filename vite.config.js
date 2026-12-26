@@ -82,7 +82,6 @@ export default defineConfig({
         'live-cameras': resolve(__dirname, 'index/live-cameras.html'),
         'incident-alerts': resolve(__dirname, 'index/incident-alerts.html'),
         'incident-detail': resolve(__dirname, 'index/incident-detail.html'),
-        'live-map': resolve(__dirname, 'index/live-map.html'),
         'incident-history': resolve(__dirname, 'index/incident-history.html'),
         'my-reports-page': resolve(__dirname, 'index/my-reports-page.html'),
         'profile-page': resolve(__dirname, 'index/profile-page.html'),

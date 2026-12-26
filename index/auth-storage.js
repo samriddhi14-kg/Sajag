@@ -314,7 +314,7 @@
         // 5. LOGOUT LINKS
         document.querySelectorAll('a.header-logout, a.logout-link, a[href="login-page.html"]').forEach(function (link) {
             if (link.textContent.toLowerCase().includes('log out') || link.classList.contains('header-logout') || link.classList.contains('logout-link')) {
-                link.href = 'login-page.html?logout=true';
+                link.href = 'landing-page.html';
             }
         });
     });

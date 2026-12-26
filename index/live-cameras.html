@@ -34,14 +34,7 @@
     .cam-toggle-btn.off:hover { background: #f7d6d4; }
     .cam-toggle-btn:disabled { opacity: .5; cursor: not-allowed; }
 
-    .cam-toggle-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .cam-toggle-btn.on  .cam-toggle-dot { background: #2e6b3e; }
-    .cam-toggle-btn.off .cam-toggle-dot { background: #913030; }
+    .cam-toggle-dot { display: none; }
 
     /* ── camera-info gets flex column when toggle is present ─────── */
     .camera-info { flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -89,8 +82,6 @@
       </span>
     </a>
     <div class="authority-header-right">
-      <span class="header-area">Bagmati Control Room</span>
-      <button class="header-bell">&#9702;<i></i></button>
       <a class="authority-user" href="authority-profile.html">
         <span>AS</span>
         <strong>Alex Sharma</strong>
@@ -102,45 +93,24 @@
 
   <main class="authority-layout">
     <aside class="authority-sidebar">
-      <div class="sidebar-caption">Operations</div>
       <nav>
         <a href="response-dashboard.html">Overview</a>
         <a class="active" href="live-cameras.html">Live Cameras</a>
         <a href="incident-alerts.html">Incident Alerts</a>
-        <a href="live-map.html">Live Map</a>
+        
         <a href="incident-history.html">Incident History</a>
         <div class="sidebar-rule"></div>
-        <a href="camera-alert-emails.html">Alert Emails</a>
-        <a href="lora-alerts.html">LoRa Offline Alert</a>
         <a href="authority-profile.html">Profile</a>
         <a href="authority-settings.html">Settings</a>
       </nav>
-      <div class="sidebar-footer">
-        <span class="online-dot"></span>Systems operational
-        <small>Last sync 18:42:09</small>
-      </div>
     </aside>
 
     <section class="authority-content">
       <div class="authority-page-heading">
         <div>
-          <span class="eyebrow">24/7 network monitoring</span>
           <h1>Live cameras</h1>
-          <p>2 active surveillance cameras configured for operational monitoring.</p>
         </div>
-        <span class="coverage-status" id="cameraCoverageStatus"><i></i> 2 online · 0 offline</span>
-      </div>
-
-      <div class="page-tools">
-        <div class="search-field">
-          <input data-filter-target="#cameraGrid" type="search" placeholder="Search Camera ID, location, or source">
-        </div>
-        <div class="filter-tabs" data-tabs="#cameraGrid">
-          <button class="filter-tab active" data-value="all">All cameras</button>
-          <button class="filter-tab" data-value="active">Active detection</button>
-          <button class="filter-tab" data-value="assigned">Primary</button>
-          <button class="filter-tab" data-value="offline">Offline</button>
-        </div>
+        <button type="button" class="cam-toggle-btn off" id="closeAllCamsBtn" onclick="closeAllCameras()">Close all cameras</button>
       </div>
 
       <div class="camera-grid" id="cameraGrid">
@@ -149,18 +119,16 @@
         <a data-searchable data-status="active" data-camera-id="0" class="camera-feed" href="incident-detail.html?id=RK-2418">
           <div class="camera-screen" id="cameraScreen0">
             <div class="camera-overlay">
-              <span class="live-dot">LIVE · HD 720p</span>
-              <span>AI MONITORING</span>
+              <span class="live-dot">LIVE</span>
             </div>
-            <span class="cam-off-label">&#9646;&#9646; Camera Off</span>
+            <span class="cam-off-label">Camera Off</span>
           </div>
           <div class="camera-info">
             <div class="camera-info-row">
               <div>
-                <strong>CAM-01 (Laptop Camera)</strong>
-                <small>Primary Feed · Integrated Laptop Camera (Index 0)</small>
+                <strong>CAM-01</strong>
               </div>
-              <span class="camera-alert camera-status-tag" style="color:#387352">ACTIVE</span>
+              <span class="camera-alert camera-status-tag" style="color:#244b3d">ACTIVE</span>
             </div>
             <button
               class="cam-toggle-btn on"
@@ -169,8 +137,7 @@
               data-enabled="true"
               onclick="event.preventDefault(); toggleCamera(0)"
               aria-label="Toggle CAM-01">
-              <span class="cam-toggle-dot"></span>
-              <span class="cam-toggle-label">Camera On</span>
+              <span class="cam-toggle-label">Close camera</span>
             </button>
           </div>
         </a>
@@ -179,18 +146,16 @@
         <a data-searchable data-status="active" data-camera-id="1" class="camera-feed" href="incident-detail.html?id=RK-2414">
           <div class="camera-screen" id="cameraScreen1">
             <div class="camera-overlay">
-              <span class="live-dot">LIVE · HD 720p</span>
-              <span>AI MONITORING</span>
+              <span class="live-dot">LIVE</span>
             </div>
-            <span class="cam-off-label">&#9646;&#9646; Camera Off</span>
+            <span class="cam-off-label">Camera Closed</span>
           </div>
           <div class="camera-info">
             <div class="camera-info-row">
               <div>
-                <strong>CAM-02 (USB Webcam)</strong>
-                <small>Secondary Feed · External USB Webcam (Index 1)</small>
+                <strong>CAM-02</strong>
               </div>
-              <span class="camera-alert camera-status-tag" style="color:#387352">ACTIVE</span>
+              <span class="camera-alert camera-status-tag" style="color:#244b3d">ACTIVE</span>
             </div>
             <button
               class="cam-toggle-btn on"
@@ -199,8 +164,7 @@
               data-enabled="true"
               onclick="event.preventDefault(); toggleCamera(1)"
               aria-label="Toggle CAM-02">
-              <span class="cam-toggle-dot"></span>
-              <span class="cam-toggle-label">Camera On</span>
+              <span class="cam-toggle-label">Close camera</span>
             </button>
           </div>
         </a>
@@ -211,46 +175,59 @@
 
   <script>
   // ── camera toggle ──────────────────────────────────────────────────────
-  async function toggleCamera(cameraId) {
-    const btn    = document.getElementById('toggleBtn' + cameraId);
-    const screen = document.getElementById('cameraScreen' + cameraId);
+  async function setCameraState(cameraId, enabled) {
+    const btn = document.getElementById('toggleBtn' + cameraId);
     if (!btn) return;
-
-    const currentlyEnabled = btn.dataset.enabled === 'true';
-    const newEnabled       = !currentlyEnabled;
-
     btn.disabled = true;
     try {
-      const action = newEnabled ? 'enable' : 'disable';
-      const res = await fetch('/api/cameras/' + cameraId + '/' + action, { method: 'POST' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-
-      // Update button state
-      btn.dataset.enabled = String(newEnabled);
-      _applyCameraToggleUI(cameraId, newEnabled);
+      const action = enabled ? 'enable' : 'disable';
+      await fetch('/api/cameras/' + cameraId + '/' + action, { method: 'POST' });
     } catch (e) {
-      console.error('Camera toggle failed:', e);
+      console.warn('Camera API unavailable:', e);
     } finally {
+      btn.dataset.enabled = String(enabled);
+      _applyCameraToggleUI(cameraId, enabled);
       btn.disabled = false;
     }
+  }
+
+  async function toggleCamera(cameraId) {
+    const btn = document.getElementById('toggleBtn' + cameraId);
+    if (!btn) return;
+    const currentlyEnabled = btn.dataset.enabled === 'true';
+    await setCameraState(cameraId, !currentlyEnabled);
+  }
+
+  async function closeAllCameras() {
+    await Promise.all([setCameraState(0, false), setCameraState(1, false)]);
   }
 
   function _applyCameraToggleUI(cameraId, enabled) {
     const btn    = document.getElementById('toggleBtn' + cameraId);
     const screen = document.getElementById('cameraScreen' + cameraId);
     const label  = btn ? btn.querySelector('.cam-toggle-label') : null;
+    const badge  = document.querySelector('.camera-feed[data-camera-id="' + cameraId + '"] .camera-status-tag');
     const imgEl  = screen ? screen.querySelector('.live-camera-stream') : null;
 
     if (btn) {
       btn.classList.toggle('on',  enabled);
       btn.classList.toggle('off', !enabled);
     }
-    if (label) label.textContent = enabled ? 'Camera On' : 'Camera Off';
+    if (label) label.textContent = enabled ? 'Close camera' : 'Open camera';
+    if (badge) {
+      badge.textContent = enabled ? 'ACTIVE' : 'CLOSED';
+      badge.style.color = enabled ? '#244b3d' : '#913030';
+    }
     if (screen) {
       screen.classList.toggle('cam-off', !enabled);
-      // When re-enabled, force stream img to reload
-      if (enabled && imgEl) {
-        imgEl.src = '/api/video_feed?camera_id=' + cameraId + '&_t=' + Date.now();
+      if (imgEl) {
+        if (enabled) {
+          imgEl.dataset.stopped = 'false';
+          imgEl.src = '/api/video_feed?camera_id=' + cameraId + '&_t=' + Date.now();
+        } else {
+          imgEl.dataset.stopped = 'true';
+          imgEl.removeAttribute('src');
+        }
       }
     }
   }

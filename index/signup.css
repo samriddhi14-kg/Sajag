@@ -1,12 +1,12 @@
 :root {
     --bg: #EFE9DD;
     --surface: #FAF7F2;
-    --surface-soft: #e5efec;
-    --ink: #1c2b29;
-    --ink-soft: #657572;
+    --surface-soft: #E4DCCB;
+    --ink: #1C2320;
+    --ink-soft: #59605B;
     --crimson: #244b3d;
     --crimson-deep: #1b3a2f;
-    --forest: #246a63;
+    --forest: #244B3D;
     --line: rgba(28, 43, 41, 0.12);
     --line-strong: rgba(28, 43, 41, 0.22);
     --shadow: 0 18px 38px rgba(28, 43, 41, 0.09);
@@ -54,7 +54,7 @@ textarea {
 .nav {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 8px 24px;
+    padding: 11px 26px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -4216,7 +4216,7 @@ footer {
 
 /* Sajag identity mark */
 .brand-mark {
-    width: 42px; height: 42px;
+    width: 54px; height: 54px;
     background: transparent url('../images/sajag-logo.png') center / contain no-repeat;
     box-shadow: none;
 }
@@ -4237,6 +4237,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-    .brand-mark { width: 36px; height: 36px; }
+    .brand-mark { width: 42px; height: 42px; }
     .brand-text b::after{display:none;}
 }

@@ -22,8 +22,6 @@
     'Overview': 'अवलोकन',
     'Live Cameras': 'प्रत्यक्ष क्यामेरा',
     'Live cameras': 'प्रत्यक्ष क्यामेरा',
-    'Live Map': 'प्रत्यक्ष नक्सा',
-    'Live map': 'प्रत्यक्ष नक्सा',
     'Incident Alerts': 'घटना सतर्कता',
     'Incident alerts': 'घटना सतर्कता',
     'Incident History': 'घटना इतिहास',
@@ -366,12 +364,20 @@
   function initialize() {
     addLanguageButton();
     applyLanguage();
+    let observerTimer = null;
     const observer = new MutationObserver(() => {
-      translateTextNodes();
-      translateAttributes();
-      addLanguageButton();
+      if (observerTimer) clearTimeout(observerTimer);
+      observerTimer = setTimeout(() => {
+        observer.disconnect();
+        if (language === 'ne') {
+          translateTextNodes();
+          translateAttributes();
+        }
+        addLanguageButton();
+        observer.observe(document.body, { childList: true, subtree: true });
+      }, 60);
     });
-    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {

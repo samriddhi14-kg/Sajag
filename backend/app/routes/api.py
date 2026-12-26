@@ -612,6 +612,7 @@ class CameraStreamManager:
         self._online_status: Dict[int, bool]             = {}
         self._latest_disaster: Dict[int, Dict[str, Any]] = {}
         self._disabled:        Dict[int, bool]             = {}   # True = user turned camera off
+        self._caps:            Dict[int, Any]              = {}   # active cv2.VideoCapture handles
         self._init_lock = threading.Lock()
 
     # ------------------------------------------------------------------
@@ -697,6 +698,22 @@ class CameraStreamManager:
         consecutive_errors = 0
 
         while not self._stop_events[camera_id].is_set():
+            # ---- genuinely release hardware when disabled ----
+            if not self.is_camera_enabled(camera_id):
+                if cap is not None:
+                    try:
+                        cap.release()
+                    except Exception:
+                        pass
+                    cap = None
+                    logger.info(f"[CamThread {camera_id}] hardware camera released (disabled).")
+                self._online_status[camera_id] = False
+                self._clear_detection_state(camera_id)
+                with self._jpeg_locks[camera_id]:
+                    self._latest_jpeg[camera_id] = self._create_disabled_frame(camera_id)
+                time.sleep(0.25)
+                continue
+
             # ---- open / reconnect ----
             if cap is None or not cap.isOpened():
                 try:
@@ -708,6 +725,7 @@ class CameraStreamManager:
                     cap = None
 
                 if cap and cap.isOpened():
+                    self._caps[camera_id] = cap
                     try:
                         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
                         cap.set(cv2.CAP_PROP_FRAME_WIDTH,  1280)
@@ -768,12 +786,14 @@ class CameraStreamManager:
             # no sleep here — let the camera read at full hardware speed;
             # the encode time (~2-4ms) provides natural pacing
 
-        if cap and cap.isOpened():
+        if cap is not None:
             try:
                 cap.release()
             except Exception:
                 pass
-        logger.info(f"[CamThread {camera_id}] stopped.")
+        self._caps.pop(camera_id, None)
+        self._online_status[camera_id] = False
+        logger.info(f"[CamThread {camera_id}] stopped and hardware released.")
 
     # ------------------------------------------------------------------
     def _inference_worker(self, camera_id: int):
@@ -931,6 +951,8 @@ class CameraStreamManager:
     # ------------------------------------------------------------------
     def ensure_camera(self, camera_id: int):
         with self._init_lock:
+            if self._disabled.get(camera_id, False):
+                return
             need_start = (
                 camera_id not in self._cam_threads
                 or not self._cam_threads[camera_id].is_alive()
@@ -969,9 +991,39 @@ class CameraStreamManager:
             self._last_result[camera_id] = None
 
     def set_camera_enabled(self, camera_id: int, enabled: bool) -> None:
-        """Enable or disable a camera (frontend toggle). Thread-safe."""
+        """Enable or disable a camera (frontend toggle). Stops threads and releases hardware when disabled."""
+        cam_thread = None
+        inf_thread = None
+        cap_handle = None
+
         with self._init_lock:
             self._disabled[camera_id] = not enabled
+            if not enabled:
+                self._online_status[camera_id] = False
+                ev = self._stop_events.get(camera_id)
+                if ev is not None:
+                    ev.set()
+                cam_thread = self._cam_threads.pop(camera_id, None)
+                inf_thread = self._inf_threads.pop(camera_id, None)
+                cap_handle = self._caps.pop(camera_id, None)
+                if camera_id in self._frame_locks:
+                    self._clear_detection_state(camera_id)
+                if camera_id in self._jpeg_locks:
+                    with self._jpeg_locks[camera_id]:
+                        self._latest_jpeg[camera_id] = self._create_disabled_frame(camera_id)
+
+        if not enabled:
+            # Wait for worker thread to exit and release camera handle cleanly
+            if cam_thread is not None and cam_thread.is_alive():
+                cam_thread.join(timeout=2.5)
+            if inf_thread is not None and inf_thread.is_alive():
+                inf_thread.join(timeout=1.0)
+            if cap_handle is not None:
+                try:
+                    cap_handle.release()
+                except Exception:
+                    pass
+            logger.info(f"[CameraManager] Camera {camera_id} fully stopped and hardware released.")
 
     def is_camera_enabled(self, camera_id: int) -> bool:
         return not self._disabled.get(camera_id, False)
@@ -1090,6 +1142,7 @@ async def enable_camera(camera_id: int):
     if camera_id not in (0, 1):
         raise HTTPException(status_code=404, detail="Unknown camera ID")
     camera_stream_manager.set_camera_enabled(camera_id, True)
+    camera_stream_manager.ensure_camera(camera_id)
     logger.info(f"Camera {camera_id} enabled via API.")
     return {"camera_id": camera_id, "enabled": True}
 

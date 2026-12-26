@@ -12,19 +12,23 @@ document.addEventListener('DOMContentLoaded', () => {
         document.head.appendChild(fontLink);
     }
 
+    // Keep authority sidebar clean: remove resource-mapping, available-resources, and legacy links
     document.querySelectorAll('.authority-sidebar nav a').forEach((link) => {
         const href = link.getAttribute('href') || '';
-        if (href === 'camera-alert-emails.html') {
-            link.setAttribute('href', 'resource-mapping.html');
-            link.textContent = 'Resource Mapping';
-        } else if (href === 'lora-alerts.html') {
-            link.setAttribute('href', 'available-resources.html');
-            link.textContent = 'Available Resources';
+        if (
+            href === 'resource-mapping.html' ||
+            href === 'available-resources.html' ||
+            href === 'camera-alert-emails.html' ||
+            href === 'lora-alerts.html'
+        ) {
+            link.remove();
+            return;
         }
         if (link.getAttribute('href') === window.location.pathname.split('/').pop()) {
             link.classList.add('active');
         }
     });
+    document.querySelectorAll('.sidebar-footer, .sidebar-caption, .header-area, .header-bell, .authority-page-heading .eyebrow, .authority-page-heading p, .authority-page-heading .coverage-status').forEach((el) => el.remove());
 
     document.title = document.title.replace(/Rakshak/g, 'Sajag');
     const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -34,15 +38,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.authority-brand b').forEach((brand) => { brand.style.display = 'none'; });
     document.querySelectorAll('.authority-brand .brand-mark').forEach((mark) => {
         mark.textContent = '';
-        mark.style.width = '40px';
-        mark.style.height = '40px';
+        mark.style.width = '48px';
+        mark.style.height = '48px';
         mark.style.background = "transparent url('../images/sajag-logo.png') center / contain no-repeat";
         mark.style.boxShadow = 'none';
     });
     if (!document.querySelector('.rakshak-site-footer')) {
         const footer = document.createElement('footer');
         footer.className = 'rakshak-site-footer';
-        footer.innerHTML = '<div class="rakshak-footer-inner"><div class="rakshak-footer-brand"><a href="landing-page.html" class="rakshak-footer-logo"><span></span></a><p>Highway hazard detection and emergency response.</p></div><div class="rakshak-footer-column"><h2>Operations</h2><a href="response-dashboard.html">Overview</a><a href="incident-alerts.html">Incident alerts</a><a href="live-map.html">Live map</a></div><div class="rakshak-footer-column"><h2>Network</h2><a href="live-cameras.html">Live cameras</a><a href="incident-history.html">Incident history</a><a href="authority-profile.html">Authority profile</a></div><div class="rakshak-footer-column"><h2>Support</h2><a href="authority-settings.html">Settings</a><a href="landing-page.html#how">How it works</a><a href="login-page.html">Account access</a></div></div><div class="rakshak-footer-bottom"><span>© 2026 Sajag</span><span>Kathmandu, Nepal</span></div>';
+        footer.innerHTML = '<div class="rakshak-footer-inner"><div class="rakshak-footer-brand"><a href="landing-page.html" class="rakshak-footer-logo"><span></span></a><p>Highway hazard detection and emergency response.</p></div><div class="rakshak-footer-column"><h2>Operations</h2><a href="response-dashboard.html">Overview</a><a href="incident-alerts.html">Incident alerts</a></div><div class="rakshak-footer-column"><h2>Network</h2><a href="live-cameras.html">Live cameras</a><a href="incident-history.html">Incident history</a><a href="authority-profile.html">Authority profile</a></div><div class="rakshak-footer-column"><h2>Support</h2><a href="authority-settings.html">Settings</a><a href="landing-page.html#how">How it works</a><a href="login-page.html">Account access</a></div></div><div class="rakshak-footer-bottom"><span>© 2026 Sajag</span><span>Kathmandu, Nepal</span></div>';
         document.body.appendChild(footer);
     }
 
@@ -104,11 +108,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 let retryTimer = null;
                 const loadFeed = () => {
                     if (retryTimer) clearTimeout(retryTimer);
+                    if (stream.dataset.stopped === 'true') return;
                     stream.src = `/api/video_feed?camera_id=${camId}&_t=${Date.now()}`;
                 };
 
                 stream.onerror = () => {
-                    // If backend is still starting or stream was interrupted, auto-reconnect
+                    // If camera was manually closed, do not reconnect
+                    if (stream.dataset.stopped === 'true') return;
                     if (retryTimer) clearTimeout(retryTimer);
                     retryTimer = setTimeout(loadFeed, 1500);
                 };
@@ -175,9 +181,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const clearActiveSession = () => {
+        localStorage.removeItem('sajag.activeProfile');
+        sessionStorage.removeItem('sajag.incidentAlerts.cameraDetections.v1');
+    };
+
+    document.querySelectorAll('.authority-brand').forEach((link) => {
+        link.href = 'landing-page.html';
+        link.addEventListener('click', clearActiveSession);
+    });
     document.querySelectorAll('.header-logout, .logout-link, a[href="login-page.html"]').forEach((link) => {
-        if (link.textContent.toLowerCase().includes('log out') || link.classList.contains('header-logout')) {
-            link.href = 'login-page.html?logout=true';
+        if (link.textContent.toLowerCase().includes('log out')
+            || link.classList.contains('header-logout')
+            || link.classList.contains('logout-link')) {
+            link.href = 'landing-page.html';
+            link.addEventListener('click', clearActiveSession);
         }
     });
 });

@@ -53,14 +53,12 @@
             return {
                 id: `DET-${detection.id ?? `${device}-${createdAt || title}`}`,
                 hrefId: `DET-${detection.id ?? `${device}-${createdAt || title}`}`,
-                source: 'Camera detected',
+                source: 'Camera',
                 sourceId: device,
                 sourceType: 'camera',
                 title,
                 location: metadata.location || metadata.location_name || 'Monitoring zone',
-                description: confidencePercent === null
-                    ? 'Disaster detected by camera AI.'
-                    : `Disaster detected by camera AI · ${confidencePercent.toFixed(1)}% confidence`,
+                description: confidencePercent === null ? device : `${device} · ${confidencePercent.toFixed(0)}%`,
                 createdAt,
                 severity: confidencePercent >= 85 ? 'Critical' : confidencePercent >= 65 ? 'High' : 'Medium',
                 status: 'unverified',
@@ -99,11 +97,9 @@
         main.className = 'alert-main';
         const title = document.createElement('strong');
         title.textContent = alert.title;
-        const location = document.createElement('span');
-        location.textContent = alert.location;
-        const description = document.createElement('small');
-        description.textContent = alert.description;
-        main.append(title, location, description);
+        const meta = document.createElement('span');
+        meta.textContent = [alert.location, alert.sourceId].filter(Boolean).join(' · ');
+        main.append(title, meta);
 
         const time = document.createElement('div');
         time.className = 'alert-time';
@@ -155,6 +151,8 @@
         }).format(now)} NPT · Live incident picture`;
     }
 
+    let lastOverviewSignature = null;
+
     async function refreshOverview() {
         const alerts = getCitizenReports();
         try {
@@ -164,6 +162,10 @@
         }
 
         alerts.sort((left, right) => timestamp(right) - timestamp(left));
+        const signature = alerts.map(a => `${a.id}:${a.status}:${a.createdAt}`).join('|');
+        if (signature === lastOverviewSignature) return;
+        lastOverviewSignature = signature;
+
         updateMetrics(alerts);
         alertList.replaceChildren();
 

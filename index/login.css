@@ -1,17 +1,17 @@
 :root {
 
-    --bg: #F8F5F0;
-    --surface: #FFFFFF;
-    --surface-2: #ECE3D0;
+    --bg: #EFE9DD;
+    --surface: #FAF7F2;
+    --surface-2: #E4DCCB;
 
-    --ink: #1E1B17;
-    --ink-soft: #6B6153;
+    --ink: #1C2320;
+    --ink-soft: #59605B;
 
     --crimson: #244b3d;
     --crimson-deep: #1b3a2f;
 
-    --amber: #E3A63D;
-    --forest: #4B6B45;
+    --amber: #C88A2B;
+    --forest: #244B3D;
 
     --line: rgba(30, 27, 23, 0.13);
     --line-strong: rgba(30, 27, 23, 0.24);
@@ -55,7 +55,7 @@ a {
 
     border-bottom: 1px solid var(--line);
 
-    background: rgba(248, 245, 240, 0.92);
+    background: rgba(239, 233, 221, 0.94);
 
 }
 
@@ -66,7 +66,7 @@ a {
 
     margin: auto;
 
-    padding: 8px 24px;
+    padding: 11px 26px;
 
     display: flex;
 
@@ -664,10 +664,10 @@ footer {
 
 /* Match the calm signup-page application layout. */
 .login-portal {
-    --bg: #f8f5f0;
-    --surface: #ffffff;
-    --ink: #1e1b17;
-    --ink-soft: #6b6153;
+    --bg: #EFE9DD;
+    --surface: #FAF7F2;
+    --ink: #1C2320;
+    --ink-soft: #59605B;
     --crimson: #b84e39;
     --crimson-deep: #963b2a;
     --line: rgba(30, 27, 23, 0.13);
@@ -830,7 +830,7 @@ footer {
 
 /* Sajag identity mark */
 .brand-mark {
-    width: 42px; height: 42px;
+    width: 54px; height: 54px;
     background: transparent url('../images/sajag-logo.png') center / contain no-repeat;
 }
 
@@ -850,6 +850,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-    .brand-mark { width: 36px; height: 36px; }
+    .brand-mark { width: 42px; height: 42px; }
     .brand-text b::after{display:none;}
 }

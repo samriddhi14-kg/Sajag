@@ -27,28 +27,24 @@
         @keyframes livePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.7)} }
 
         /* ── list ───────────────────────────────────────────────────── */
-        .alerts-list { border: 1px solid var(--line); background: var(--surface); }
-        .alerts-list-head { display: grid; grid-template-columns: minmax(310px, 1.7fr) 150px 105px 150px 20px; gap: 18px; padding: 13px 22px; background: #f3efe8; color: var(--muted); font-size: 11px; }
-        .alert-entry { position: relative; display: grid; grid-template-columns: minmax(310px, 1.7fr) 150px 105px 150px 20px; align-items: center; gap: 18px; min-height: 124px; padding: 18px 22px; border-top: 1px solid var(--line); transition: background .15s ease; }
-        .alert-entry:hover { background: #fbf8f2; }
-        .alert-entry.urgent { border-left: 3px solid var(--red); padding-left: 19px; background: #fffaf7; }
+        .alerts-list { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+        .alerts-list-head { display: grid; grid-template-columns: minmax(260px, 1.8fr) 130px 100px 130px 18px; align-items: center; gap: 18px; padding: 12px 22px; background: #e4dccb; color: var(--ink-soft, #59605b); font-size: 11px; font-weight: 600; }
+        .alert-entry { position: relative; display: grid; grid-template-columns: minmax(260px, 1.8fr) 130px 100px 130px 18px; align-items: center; gap: 18px; min-height: 68px; padding: 14px 22px; border-top: 1px solid var(--line); background: var(--surface); transition: background .15s ease; }
+        .alert-entry:hover { background: #f2ece0; }
+        .alert-entry.urgent { background: var(--surface); }
         .alert-entry[hidden] { display: none; }
         .alert-entry.live-row { animation: slideIn .35s ease; }
         @keyframes slideIn { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
 
-        .entry-source { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
-        .source-icon { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--green); font-size: 9px; font-weight: 700; }
-        .source-icon.camera { color: var(--red); }
-        .entry-source small { color: #92988f; font-size: 10px; }
-        .entry-main strong { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 650; line-height: 1.25; }
-        .entry-location { display: block; color: var(--ink); font-size: 12px; }
-        .entry-description { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+        .entry-source { display: none; }
+        .source-icon { display: none; }
+        .entry-main { display: flex; flex-direction: column; gap: 4px; }
+        .entry-main strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+        .entry-location { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+        .entry-description { display: none; }
         .entry-time { color: var(--muted); font-size: 12px; line-height: 1.45; }
         .entry-severity { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
-        .severity-dot { width: 7px; height: 7px; border-radius: 50%; background: #87978b; }
-        .entry-severity.high .severity-dot { background: var(--amber); }
-        .entry-severity.critical { color: var(--red); }
-        .entry-severity.critical .severity-dot { background: var(--red); }
+        .severity-dot { display: none; }
         .entry-status { justify-self: start; padding: 5px 8px; border-radius: 3px; background: var(--surface-muted); color: var(--muted); font-size: 11px; white-space: nowrap; }
         .entry-status.unverified { background: var(--red-soft); color: #914936; }
         .entry-status.review     { background: var(--amber-soft); color: #85621f; }
@@ -56,6 +52,9 @@
         .entry-status.resolved   { background: #edf0ec; color: #617166; }
         .entry-arrow { color: var(--red); font-size: 17px; }
         .alerts-empty { display: none; padding: 40px 22px; color: var(--muted); text-align: center; }
+        .alerts-loading { padding: 36px 0; color: var(--muted); text-align: center; }
+        .alerts-loading.alerts-refreshing { padding: 10px 0; text-align: left; font-size: 12px; }
+        .alert-controls[hidden], .alerts-list[hidden], .alerts-loading[hidden] { display: none !important; }
 
         @media (max-width: 900px) {
             .alerts-list-head { display: none; }
@@ -77,26 +76,23 @@
 <body class="authority-app">
     <header class="authority-header">
         <a href="response-dashboard.html" class="authority-brand"><span class="brand-mark"></span><span><b>Sajag</b><small>AUTHORITY OPERATIONS</small></span></a>
-        <div class="authority-header-right"><span class="header-area">Bagmati Control Room</span><button class="header-bell" aria-label="Notifications">&#9702;<i></i></button><a class="authority-user" href="authority-profile.html"><span>AS</span><strong>Alex Sharma</strong><small>Traffic Inspector</small></a><a class="header-logout" href="login-page.html">Log out</a></div>
+        <div class="authority-header-right"><a class="authority-user" href="authority-profile.html"><span>AS</span><strong>Alex Sharma</strong><small>Traffic Inspector</small></a><a class="header-logout" href="login-page.html">Log out</a></div>
     </header>
     <main class="authority-layout">
-        <aside class="authority-sidebar"><div class="sidebar-caption">Operations</div><nav><a href="response-dashboard.html">Overview</a><a href="live-cameras.html">Live Cameras</a><a class="active" href="incident-alerts.html">Incident Alerts <b id="sidebarAlertCount">4</b></a><a href="live-map.html">Live Map</a><a href="incident-history.html">Incident History</a><div class="sidebar-rule"></div><a href="camera-alert-emails.html">Alert Emails</a><a href="lora-alerts.html">LoRa Offline Alert</a><a href="authority-profile.html">Profile</a><a href="authority-settings.html">Settings</a></nav><div class="sidebar-footer"><span class="online-dot"></span>Systems operational<small id="lastSyncLabel">Syncing&#8230;</small></div></aside>
+        <aside class="authority-sidebar"><nav><a href="response-dashboard.html">Overview</a><a href="live-cameras.html">Live Cameras</a><a class="active" href="incident-alerts.html">Incident Alerts <b id="sidebarAlertCount" hidden>0</b></a><a href="incident-history.html">Incident History</a><div class="sidebar-rule"></div><a href="authority-profile.html">Profile</a><a href="authority-settings.html">Settings</a></nav></aside>
 
         <section class="authority-content alerts-content">
             <div class="authority-page-heading alerts-heading">
                 <div>
-                    <span class="eyebrow">Unified incident inbox</span>
                     <h1>Incident Alerts</h1>
-                    <p>Incoming incidents detected by cameras and reported by citizens in your assigned area.</p>
-                    <span class="attention-note" id="attentionNote"><i></i> <span id="attentionText">Loading&#8230;</span></span>
                 </div>
             </div>
 
-            <div class="alert-controls">
+            <p class="alerts-loading" id="alertsLoading" role="status" aria-live="polite">Loading incident alerts...</p>
+            <div class="alert-controls" hidden>
                 <div class="search-field">
                     <input id="alertSearch" type="search" placeholder="Search by incident, location, source or ID" aria-label="Search incident alerts">
                 </div>
-                <span class="live-badge" title="Table updates automatically"><span class="live-badge-dot"></span>LIVE</span>
                 <label class="alert-filter" for="alertStatus">Filter by status
                     <select id="alertStatus">
                         <option value="all">All alerts</option>
@@ -108,19 +104,12 @@
                 </label>
             </div>
 
-            <section class="alerts-list" id="alertsList" aria-label="Incident alert list">
+            <section class="alerts-list" id="alertsList" aria-label="Incident alert list" hidden>
                 <div class="alerts-list-head"><span>Incident</span><span>Date and time</span><span>Severity</span><span>Status</span><span></span></div>
 
-                <!-- Live camera rows are prepended here -->
                 <div id="liveAlertsContainer"></div>
 
-                <!-- Static historical rows -->
-                <a class="alert-entry" data-status="review" href="incident-detail.html?id=RK-2417"><div class="entry-main"><div class="entry-source"><span class="source-icon">C</span> Citizen report <small>&#xb7; RK-2417</small></div><strong>Flooded road</strong><span class="entry-location">Tokha Road, Ward 5</span><span class="entry-description">Water across both lanes; visibility is reduced.</span></div><time class="entry-time" datetime="2026-09-19T18:22:00+05:45">19 Sep 2026<br>18:22 NPT</time><span class="entry-severity high"><i class="severity-dot"></i>High</span><span class="entry-status review">Under review</span><span class="entry-arrow">&#8594;</span></a>
-                <a class="alert-entry" data-status="dispatched" href="incident-detail.html?id=RK-2414"><div class="entry-main"><div class="entry-source"><span class="source-icon camera">C</span> Camera detected <small>&#xb7; CAM-KTM-018</small></div><strong>Stopped vehicle</strong><span class="entry-location">Ring Road, Kalanki interchange</span><span class="entry-description">Shoulder obstruction detected by camera AI.</span></div><time class="entry-time" datetime="2026-09-19T17:58:00+05:45">19 Sep 2026<br>17:58 NPT</time><span class="entry-severity"><i class="severity-dot"></i>Medium</span><span class="entry-status dispatched">Response dispatched</span><span class="entry-arrow">&#8594;</span></a>
-                <a class="alert-entry" data-status="review" href="incident-detail.html?id=RK-2411"><div class="entry-main"><div class="entry-source"><span class="source-icon">C</span> Citizen report <small>&#xb7; RK-2411</small></div><strong>Landslide risk</strong><span class="entry-location">Prithvi Highway, Naubise</span><span class="entry-description">Loose soil reported beside the carriageway.</span></div><time class="entry-time" datetime="2026-09-19T17:41:00+05:45">19 Sep 2026<br>17:41 NPT</time><span class="entry-severity high"><i class="severity-dot"></i>High</span><span class="entry-status review">Under review</span><span class="entry-arrow">&#8594;</span></a>
-                <a class="alert-entry" data-status="unverified" href="incident-detail.html?id=RK-2408"><div class="entry-main"><div class="entry-source"><span class="source-icon">C</span> Citizen report <small>&#xb7; RK-2408</small></div><strong>Fire near roadway</strong><span class="entry-location">Chabahil Ring Road, Ward 7</span><span class="entry-description">Smoke visible from an adjacent structure.</span></div><time class="entry-time" datetime="2026-09-19T17:12:00+05:45">19 Sep 2026<br>17:12 NPT</time><span class="entry-severity critical"><i class="severity-dot"></i>Critical</span><span class="entry-status unverified">Unverified</span><span class="entry-arrow">&#8594;</span></a>
-
-                <div class="alerts-empty" id="alertsEmpty">No incident alerts match this search.</div>
+                <div class="alerts-empty" id="alertsEmpty">No incident alerts found.</div>
             </section>
         </section>
     </main>
@@ -131,6 +120,10 @@
         const status = document.getElementById('alertStatus');
         const alertList = document.getElementById('alertsList');
         const liveContainer = document.getElementById('liveAlertsContainer');
+        const alertControls = document.querySelector('.alert-controls');
+        const alertsLoading = document.getElementById('alertsLoading');
+        const sidebarAlertCount = document.getElementById('sidebarAlertCount');
+        const detectionsCacheKey = 'sajag.incidentAlerts.cameraDetections.v1';
         const savedReports = window.SajagIdentity.getIncidentReports();
         [...savedReports].reverse().forEach((report) => {
             const entry = document.createElement('a');
@@ -193,9 +186,11 @@
         function updateAlerts() {
             const entries = [...alertList.querySelectorAll('.alert-entry')];
             const attentionCount = entries.filter(entry => ['unverified', 'review'].includes(entry.dataset.status)).length;
-            document.getElementById('attentionText').textContent =
+            const attentionTextEl = document.getElementById('attentionText');
+            if (attentionTextEl) attentionTextEl.textContent =
                 `${attentionCount} alert${attentionCount === 1 ? '' : 's'} require attention`;
-            document.getElementById('sidebarAlertCount').textContent = attentionCount;
+            sidebarAlertCount.textContent = attentionCount;
+            sidebarAlertCount.hidden = false;
             filterAlerts();
         }
 
@@ -237,6 +232,7 @@
 
         const seenDetections = new Set();
         let firstLoad = true;
+        let alertsReady = false;
 
         function renderCameraDetection(detection) {
             const metadata = detection.metadata || {};
@@ -273,15 +269,12 @@
 
             const titleElement = document.createElement('strong');
             titleElement.textContent = title;
+            const cameraLabel = device.replace(/^CAM-/i, 'Camera ');
+            const metaParts = [location, cameraLabel];
             const locationElement = document.createElement('span');
             locationElement.className = 'entry-location';
-            locationElement.textContent = location;
-            const description = document.createElement('span');
-            description.className = 'entry-description';
-            const details = responseEstimate(detection);
-            if (confidencePercent !== null) details.push(`${confidencePercent.toFixed(1)}% confidence`);
-            description.textContent = ['Disaster detected by camera AI', ...details].join(' · ');
-            main.append(source, titleElement, locationElement, description);
+            locationElement.textContent = metaParts.join(' · ');
+            main.append(titleElement, locationElement);
 
             const timeElement = document.createElement('time');
             timeElement.className = 'entry-time';
@@ -309,6 +302,46 @@
             return entry;
         }
 
+        let lastDetectionsSignature = null;
+
+        function detectionSignature(detections) {
+            return detections.map(detection =>
+                `${detection.id ?? ''}:${detection.created_at ?? detection.timestamp ?? ''}:${detection.confidence ?? ''}`
+            ).join('|');
+        }
+
+        function readCachedDetections() {
+            try {
+                const cached = sessionStorage.getItem(detectionsCacheKey);
+                if (!cached) return null;
+
+                const parsed = JSON.parse(cached);
+                if (!Array.isArray(parsed.detections)
+                    || parsed.detections.some(detection => !detection || typeof detection !== 'object')) {
+                    throw new Error('Cached detections have an invalid format');
+                }
+                return parsed.detections;
+            } catch (error) {
+                console.warn('Unable to read cached camera detections:', error);
+                return null;
+            }
+        }
+
+        function showAlerts(refreshMessage) {
+            alertControls.hidden = false;
+            alertList.hidden = false;
+            alertsReady = true;
+            if (refreshMessage) {
+                alertsLoading.textContent = refreshMessage;
+                alertsLoading.classList.add('alerts-refreshing');
+                alertsLoading.hidden = false;
+            } else {
+                alertsLoading.classList.remove('alerts-refreshing');
+                alertsLoading.hidden = true;
+            }
+            updateAlerts();
+        }
+
         async function refreshCameraDetections() {
             const apiBase = window.SAJAG_API_BASE_URL || window.location.origin;
             try {
@@ -319,21 +352,45 @@
                 if (!response.ok) throw new Error(`Detection API returned ${response.status}`);
                 const payload = await response.json();
                 const detections = Array.isArray(payload) ? payload : payload.detections || [];
-                liveContainer.replaceChildren(...detections.map(renderCameraDetection));
+                const signature = detectionSignature(detections);
+                if (signature !== lastDetectionsSignature) {
+                    lastDetectionsSignature = signature;
+                    liveContainer.replaceChildren(...detections.map(renderCameraDetection));
+                }
+                try {
+                    sessionStorage.setItem(detectionsCacheKey, JSON.stringify({ detections }));
+                } catch (error) {
+                    console.warn('Unable to cache camera detections for this session:', error);
+                }
                 firstLoad = false;
-                document.getElementById('lastSyncLabel').textContent =
+                showAlerts();
+                const lastSyncEl = document.getElementById('lastSyncLabel');
+                if (lastSyncEl) lastSyncEl.textContent =
                     `Last sync ${new Date().toTimeString().split(' ')[0]}`;
             } catch (error) {
                 console.warn('Unable to refresh camera detections:', error);
+                if (alertsReady) {
+                    showAlerts('Could not refresh alerts. Showing the last loaded data while retrying.');
+                } else {
+                    alertsLoading.textContent = 'Connecting to the incident service. Retrying automatically...';
+                }
             }
-            updateAlerts();
+        }
+
+        const cachedDetections = readCachedDetections();
+        if (cachedDetections !== null) {
+            liveContainer.replaceChildren(...cachedDetections.map(renderCameraDetection));
+            lastDetectionsSignature = detectionSignature(cachedDetections);
+            firstLoad = false;
+        }
+        if (cachedDetections !== null || savedReports.length > 0) {
+            showAlerts();
         }
 
         search.addEventListener('input', filterAlerts);
         status.addEventListener('change', filterAlerts);
         refreshCameraDetections();
         window.setInterval(refreshCameraDetections, 5000);
-        updateAlerts();
     </script>
 
     <script src="authority.js"></script>
