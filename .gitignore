@@ -1,7 +1,50 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+*/.venv/
+venv/
+ENV/
+
+# Python Cache & Bytecode
 __pycache__/
 *.py[cod]
-.pytest_cache/
-node_modules/
-backend/logs/
+*$py.class
+*.so
+.Python
+
+# Build Output
+dist/
+build/
+*.egg-info/
+
+# Environment Files
+.env
+.env.local
+.env.*.local
+.env.example
+
+# Logs
+*.log
+prediction_log.txt
+detection_model/prediction_log.txt
+
+# Dataset & Model Artifacts
+traced_model.pt
+**/my_model/data/images/
+**/my_model/train/
 backend/data/*.sqlite3
-backend/data/*.sqlite3-*
+backend/data/detection_images/
+
+# IDE / Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Temporary Files
+.DS_Store
+Thumbs.db
+
+# Runtime evidence written by the backend
+backend/static/incidents/
+uploads/reports/
