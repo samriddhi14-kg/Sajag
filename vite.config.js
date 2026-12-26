@@ -34,7 +34,14 @@ function disasterImagesPlugin() {
       server.middlewares.use('/images', serveImages);
     },
     transformIndexHtml(html) {
-      return html.replace('</body>', '  <script src="/language.js"></script>\n</body>');
+      const headInject =
+        '  <link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+        '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+        '  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n' +
+        '  <link rel="stylesheet" href="/design-system.css">\n';
+      return html
+        .replace('</head>', `${headInject}</head>`)
+        .replace('</body>', '  <script src="/language.js"></script>\n</body>');
     },
     generateBundle() {
       for (const imageName of readdirSync(imagesDirectory)) {
@@ -42,9 +49,9 @@ function disasterImagesPlugin() {
         this.emitFile({ type: 'asset', fileName: `images/${imageName}`, source: readFileSync(imagePath) });
       }
 
-      for (const scriptName of ['auth-storage.js', 'authority.js', 'identity.js', 'language.js', 'overview.js']) {
-        const scriptPath = resolve(__dirname, 'index', scriptName);
-        this.emitFile({ type: 'asset', fileName: scriptName, source: readFileSync(scriptPath) });
+      for (const assetName of ['auth-storage.js', 'authority.js', 'identity.js', 'language.js', 'overview.js', 'design-system.css']) {
+        const assetPath = resolve(__dirname, 'index', assetName);
+        this.emitFile({ type: 'asset', fileName: assetName, source: readFileSync(assetPath) });
       }
     }
   };

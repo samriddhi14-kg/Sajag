@@ -63,18 +63,11 @@ document.addEventListener('DOMContentLoaded', () => {
         mark.style.background = "transparent url('../images/sajag-logo.png') center / contain no-repeat";
         mark.style.boxShadow = 'none';
     });
-    if (!document.querySelector('.rakshak-site-footer')) {
+    if (!document.querySelector('footer')) {
         const footer = document.createElement('footer');
-        footer.className = 'rakshak-site-footer';
-        footer.innerHTML = '<div class="rakshak-footer-inner"><div class="rakshak-footer-brand"><a href="landing-page.html" class="rakshak-footer-logo"><span></span></a><p>Highway hazard detection and emergency response.</p></div><div class="rakshak-footer-column"><h2>Operations</h2><a href="response-dashboard.html">Overview</a><a href="incident-alerts.html">Incident alerts</a></div><div class="rakshak-footer-column"><h2>Network</h2><a href="live-cameras.html">Live cameras</a><a href="incident-history.html">Incident history</a><a href="authority-profile.html">Authority profile</a></div><div class="rakshak-footer-column"><h2>Support</h2><a href="authority-settings.html">Settings</a><a href="landing-page.html#how">How it works</a><a href="login-page.html">Account access</a></div></div><div class="rakshak-footer-bottom"><span>© 2026 Sajag</span><span>Kathmandu, Nepal</span></div>';
+        footer.className = 'sj-footer';
+        footer.innerHTML = '<div class="sj-footer-grid"><div class="sj-footer-about"><a href="response-dashboard.html" class="sj-footer-brand"><img src="../images/sajag-logo.png" alt="Sajag logo"></a><p class="sj-footer-tagline">Highway hazard detection and emergency response for Nepal.</p></div><div class="sj-footer-col"><h4>Navigation</h4><nav class="sj-footer-links" aria-label="Footer navigation"><a href="response-dashboard.html">Overview</a><a href="live-cameras.html">Live Cameras</a><a href="incident-alerts.html">Incident Alerts</a><a href="incident-history.html">Incident History</a><a href="authority-profile.html">Profile</a><a href="authority-settings.html">Settings</a></nav></div><div class="sj-footer-col"><h4>Contact</h4><div class="sj-footer-contact"><a href="mailto:bipadsathi1@gmail.com">bipadsathi1@gmail.com</a><span>Kathmandu, Nepal</span></div></div></div><div class="sj-footer-bottom"><span>© 2026 Sajag. All rights reserved.</span></div>';
         document.body.appendChild(footer);
-    }
-
-    if (!document.querySelector('#rakshak-footer-style')) {
-        const style = document.createElement('style');
-        style.id = 'rakshak-footer-style';
-        style.textContent = '.rakshak-site-footer{margin-top:32px;padding:40px 48px 24px;background:#1d2924;border-top:1px solid rgba(255,255,255,.08);color:#efe9dd}.rakshak-footer-inner{width:min(1260px,100%);margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}.rakshak-footer-logo{display:inline-flex;align-items:center}.rakshak-footer-logo span{width:48px;height:48px;background:url(\'../images/sajag-logo.png\') center/contain no-repeat}.rakshak-footer-brand p{max-width:260px;margin:12px 0 0;color:#b8c2bc;font-size:12px;line-height:1.6}.rakshak-footer-column h2{margin:0 0 12px;color:#d8a85a;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.rakshak-footer-column a{display:block;width:max-content;margin-bottom:9px;color:#c7d0ca;font-size:12px}.rakshak-footer-column a:hover{color:#fff}.rakshak-footer-bottom{width:min(1260px,100%);margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9aa69f;font-size:11px}@media(max-width:760px){.rakshak-site-footer{padding:32px 16px 22px}.rakshak-footer-inner{grid-template-columns:1fr 1fr;gap:24px}.rakshak-footer-brand{grid-column:1/-1}}@media(max-width:480px){.rakshak-footer-inner{grid-template-columns:1fr}.rakshak-footer-brand{grid-column:auto}.rakshak-footer-bottom{display:grid;gap:5px}}';
-        document.head.appendChild(style);
     }
 
     document.querySelectorAll('[data-filter-target]').forEach((control) => {

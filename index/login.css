@@ -672,7 +672,7 @@ footer {
     --crimson-deep: #963b2a;
     --line: rgba(30, 27, 23, 0.13);
     --line-strong: rgba(30, 27, 23, 0.22);
-    background: linear-gradient(135deg, #f8f5f0 0%, #f2eee6 60%, #f7f3ed 100%);
+    background: var(--bg);
 }
 
 .login-portal .site-header {

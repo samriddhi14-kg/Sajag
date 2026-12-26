@@ -7,7 +7,7 @@
     <title>Create account — Sajag</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="signup.css">
 </head>
 
@@ -32,9 +32,7 @@
 
     <main class="role-choice-main">
         <section class="role-intro">
-            <span class="eyebrow">Sajag access</span>
             <h1>Choose your role.</h1>
-            <p>Join the network as a citizen reporter or help coordinate the response as an authority.</p>
         </section>
 
         <section class="role-cards" aria-label="Choose your Sajag role">
@@ -66,11 +64,14 @@
         </section>
 
         <div class="role-footer">
-            <span class="privacy-mark">✓</span>
-            <span>Your information is protected and used only for emergency coordination.</span>
-            <span class="existing-account">Already registered? <a href="login-page.html">Log in</a></span>
+            <div class="role-footer-meta">
+                <span class="privacy-mark">✓</span>
+                <span>Your information is protected and used only for emergency coordination.</span>
+                <span class="existing-account">Already registered? <a href="login-page.html">Log in</a></span>
+            </div>
         </div>
     </main>
+    <script src="identity.js"></script>
     <script src="auth-storage.js"></script>
 </body>
 

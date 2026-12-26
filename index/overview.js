@@ -151,8 +151,29 @@
         }).format(now)} NPT · Live incident picture`;
     }
 
+    const OVERVIEW_CACHE_KEY = 'sajag.overviewCameraCache';
     let lastOverviewSignature = null;
     let refreshInProgress = false;
+    let retryTimer = null;
+
+    function readCachedCameraDetections() {
+        try {
+            const raw = localStorage.getItem(OVERVIEW_CACHE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function writeCachedCameraDetections(detections) {
+        try {
+            localStorage.setItem(OVERVIEW_CACHE_KEY, JSON.stringify(detections));
+        } catch {
+            // Ignore storage quota errors
+        }
+    }
 
     function renderOverview(alerts) {
         alerts.sort((left, right) => timestamp(right) - timestamp(left));
@@ -165,6 +186,7 @@
 
         if (alerts.length === 0) {
             const empty = document.createElement('p');
+            empty.style.cssText = 'padding:18px 22px;color:var(--muted);margin:0;';
             empty.textContent = 'No incident alerts yet.';
             alertList.appendChild(empty);
             return;
@@ -176,16 +198,31 @@
     async function refreshOverview() {
         if (refreshInProgress) return;
         refreshInProgress = true;
-        const alerts = getCitizenReports();
-        renderOverview(alerts);
+        const citizenAlerts = getCitizenReports();
+        const cached = readCachedCameraDetections();
+        renderOverview([...citizenAlerts, ...(cached || [])]);
         try {
-            alerts.push(...await getCameraDetections());
+            const cameraAlerts = await getCameraDetections();
+            writeCachedCameraDetections(cameraAlerts);
+            renderOverview([...citizenAlerts, ...cameraAlerts]);
+            if (retryTimer) {
+                window.clearTimeout(retryTimer);
+                retryTimer = null;
+            }
         } catch (error) {
             console.warn('Unable to refresh overview camera detections:', error);
+            if (cached !== null) {
+                renderOverview([...citizenAlerts, ...cached]);
+            }
+            if (!retryTimer) {
+                retryTimer = window.setTimeout(() => {
+                    retryTimer = null;
+                    refreshOverview();
+                }, 2000);
+            }
         } finally {
             refreshInProgress = false;
         }
-        renderOverview(alerts);
     }
 
     updateOverviewTimestamp();
