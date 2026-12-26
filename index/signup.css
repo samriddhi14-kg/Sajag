@@ -446,7 +446,7 @@ textarea {
     width: 100%;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+    background: var(--crimson);
     color: #fff;
     padding: 15px 18px;
     font-weight: 700;
@@ -566,7 +566,7 @@ textarea {
     width: 100%;
     border: none;
     border-radius: 14px;
-    background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+    background: var(--crimson);
     color: #fff;
     padding: 15px 18px;
     font-weight: 700;
@@ -668,7 +668,7 @@ textarea {
 }
 
 .stat-card.accent {
-    background: linear-gradient(135deg, rgba(36, 75, 61, 0.08), rgba(255, 255, 255, 0.86));
+    background: var(--surface-soft);
 }
 
 .stat-card span {
@@ -1361,7 +1361,7 @@ footer {
     --forest: #3f6048;
     --line: rgba(30, 27, 23, 0.13);
     --line-strong: rgba(30, 27, 23, 0.22);
-    background: linear-gradient(135deg, #f8f5f0 0%, #f2eee6 60%, #f7f3ed 100%);
+    background: var(--bg);
 }
 
 .role-choice-page .site-header {
@@ -1863,7 +1863,7 @@ footer {
     --forest: #3f6048;
     --line: rgba(30, 27, 23, 0.13);
     --line-strong: rgba(30, 27, 23, 0.22);
-    background: linear-gradient(135deg, #f8f5f0 0%, #f2eee6 60%, #f7f3ed 100%);
+    background: var(--bg);
 }
 
 .authority-portal .site-header {
@@ -2026,7 +2026,7 @@ footer {
     --forest: #3f6048;
     --line: rgba(30, 27, 23, 0.13);
     --line-strong: rgba(30, 27, 23, 0.22);
-    background: linear-gradient(135deg, #f8f5f0 0%, #f2eee6 60%, #f7f3ed 100%);
+    background: var(--bg);
 }
 
 .citizen-portal .site-header {
@@ -2178,7 +2178,7 @@ footer {
     --forest: #3f6048;
     --line: rgba(30, 27, 23, 0.13);
     --line-strong: rgba(30, 27, 23, 0.22);
-    background: linear-gradient(135deg, #f8f5f0 0%, #f2eee6 60%, #f7f3ed 100%);
+    background: var(--bg);
 }
 
 .incident-portal .site-header {

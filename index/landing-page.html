@@ -1409,15 +1409,18 @@
         .aud-features li {
             font-size: 14.5px;
             color: var(--sj-ink-muted);
-            padding-left: 16px;
+            padding-left: 24px;
             position: relative;
+            line-height: 1.5;
         }
         .aud-features li::before {
-            content: '—';
+            content: '';
             position: absolute;
             left: 0;
-            color: var(--sj-primary);
-            font-weight: 600;
+            top: 4px;
+            width: 15px;
+            height: 15px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F4A3E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat;
         }
         .mock-window {
             overflow: hidden;
@@ -1677,9 +1680,9 @@
                                     <img src="../images/Screenshot 2026-09-19 173215.png" alt="Tracked response scene" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
                                 </div>
                             </div>
-                            <div class="mock-row"><span class="t">Collision — Mugling–Narayanghat, km 42</span><span class="time">Just now</span></div>
-                            <div class="mock-row"><span class="t">Landslide — Tribhuvan Highway, Sisneri</span><span class="time">3m</span></div>
-                            <div class="mock-row"><span class="t">Lane cleared — BP Highway</span><span class="time">21m</span></div>
+                            <div class="mock-row"><span class="t">Collision: Mugling-Narayanghat, km 42</span><span class="time">Just now</span></div>
+                            <div class="mock-row"><span class="t">Landslide: Tribhuvan Highway, Sisneri</span><span class="time">3m</span></div>
+                            <div class="mock-row"><span class="t">Lane cleared: BP Highway</span><span class="time">21m</span></div>
                         </div>
                     </div>
                 </div>
@@ -1690,7 +1693,7 @@
                         <h2>Report roadside incidents in seconds.</h2>
                         <ul class="aud-features">
                             <li>Incident type and location</li>
-                            <li>Photo upload from your phone</li>
+                            <li>Live camera photo capture</li>
                             <li>Status updates on every report</li>
                         </ul>
                         <a href="signup-role-selection.html" class="btn btn-dark">Sign up as a citizen</a>
@@ -1700,9 +1703,9 @@
                             <div style="border-radius:10px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);">
                                 <img src="../images/Screenshot 2026-09-19 164046.png" alt="Landslide on highway" style="width:100%;height:170px;object-fit:cover;display:block;" />
                             </div>
-                            <div class="mock-row"><span class="t">Incident — Landslide on carriageway</span><span class="time">Photo attached</span></div>
-                            <div class="mock-row"><span class="t">Location — Prithvi Highway, km 58</span><span class="time">Verified</span></div>
-                            <div class="mock-row"><span class="t">Status — Sent to nearest unit</span><span class="time">Active</span></div>
+                            <div class="mock-row"><span class="t">Incident: Landslide on carriageway</span><span class="time">Live photo</span></div>
+                            <div class="mock-row"><span class="t">Location: Prithvi Highway, km 58</span><span class="time">Verified</span></div>
+                            <div class="mock-row"><span class="t">Status: Sent to nearest unit</span><span class="time">Active</span></div>
                         </div>
                     </div>
                 </div>
@@ -1713,18 +1716,34 @@
     </main>
 
     <footer class="sj-footer">
-        <div class="sj-footer-inner">
-            <a href="landing-page.html" class="sj-footer-brand">
-                <img src="../images/sajag-logo.png" alt="Sajag logo">
-            </a>
-            <nav class="sj-footer-links" aria-label="Footer navigation">
-                <a href="#problem">Problem</a>
-                <a href="#how">How it works</a>
-                <a href="#hazards">Hazards</a>
-                <a href="#authorities">Authorities</a>
-                <a href="login-page.html">Log in</a>
-            </nav>
-            <span class="sj-footer-copy">© 2026 Sajag · Kathmandu, Nepal</span>
+        <div class="sj-footer-grid">
+            <div class="sj-footer-about">
+                <a href="landing-page.html" class="sj-footer-brand">
+                    <img src="../images/sajag-logo.png" alt="Sajag logo">
+                </a>
+                <p class="sj-footer-tagline">Highway hazard detection and emergency response for Nepal.</p>
+            </div>
+            <div class="sj-footer-col">
+                <h4>Navigation</h4>
+                <nav class="sj-footer-links" aria-label="Footer navigation">
+                    <a href="#problem">Problem</a>
+                    <a href="#how">How it works</a>
+                    <a href="#hazards">Hazards</a>
+                    <a href="#authorities">Authorities</a>
+                    <a href="login-page.html">Log in</a>
+                </nav>
+            </div>
+            <div class="sj-footer-col">
+                <h4>Contact</h4>
+                <div class="sj-footer-contact">
+                    <a href="mailto:bipadsathi1@gmail.com">bipadsathi1@gmail.com</a>
+                    <span>Kathmandu, Nepal</span>
+                </div>
+            </div>
+        </div>
+        <div class="sj-footer-bottom">
+            <span>© 2026 Sajag. All rights reserved.</span>
+            <a href="signup-role-selection.html" style="color:inherit;text-decoration:none;">Report an incident</a>
         </div>
     </footer>
 

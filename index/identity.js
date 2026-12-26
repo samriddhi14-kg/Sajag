@@ -145,7 +145,7 @@
         if (!document.body.classList.contains('authority-app') && !document.querySelector('footer')) {
             const footer = document.createElement('footer');
             footer.className = 'sj-footer';
-            footer.innerHTML = '<div class="sj-footer-inner"><a href="landing-page.html" class="sj-footer-brand"><img src="../images/sajag-logo.png" alt="Sajag logo"></a><nav class="sj-footer-links" aria-label="Footer navigation"><a href="landing-page.html">Home</a><a href="incident-report-page.html">Report an incident</a><a href="my-reports-page.html">My reports</a><a href="emergency-contacts-page.html">Emergency Contacts</a><a href="login-page.html">Log in</a></nav><span class="sj-footer-copy">© 2026 Sajag · Kathmandu, Nepal</span></div>';
+            footer.innerHTML = '<div class="sj-footer-grid"><div class="sj-footer-about"><a href="landing-page.html" class="sj-footer-brand"><img src="../images/sajag-logo.png" alt="Sajag logo"></a><p class="sj-footer-tagline">Highway hazard detection and emergency response for Nepal.</p></div><div class="sj-footer-col"><h4>Navigation</h4><nav class="sj-footer-links" aria-label="Footer navigation"><a href="landing-page.html">Home</a><a href="incident-report-page.html">Report an incident</a><a href="my-reports-page.html">My reports</a><a href="emergency-contacts-page.html">Emergency Contacts</a><a href="login-page.html">Log in</a></nav></div><div class="sj-footer-col"><h4>Contact</h4><div class="sj-footer-contact"><a href="mailto:bipadsathi1@gmail.com">bipadsathi1@gmail.com</a><span>Kathmandu, Nepal</span></div></div></div><div class="sj-footer-bottom"><span>© 2026 Sajag. All rights reserved.</span></div>';
             document.body.appendChild(footer);
         }
     };

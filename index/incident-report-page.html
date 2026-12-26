@@ -13,26 +13,26 @@
         .report-confirmation[hidden] { display: none; }
         .report-confirmation { max-width: 780px; padding: 48px 42px 38px; text-align: center; }
         .incident-portal .report-confirmation { text-align: center; }
-        .confirmation-icon { position: relative; width: 126px; height: 126px; margin: 0 auto 25px; color: #3e7a50; }
-        .incident-portal .report-confirmation .confirmation-icon { width: 126px; height: 126px; margin: 0 auto 25px; border: 0; background: transparent; color: #3e7a50; font-size: inherit; }
+        .confirmation-icon { position: relative; width: 76px; height: 76px; margin: 0 auto 20px; color: var(--sj-primary, #1F4A3E); }
+        .incident-portal .report-confirmation .confirmation-icon { width: 76px; height: 76px; margin: 0 auto 20px; border: 0; background: transparent; color: var(--sj-primary, #1F4A3E); font-size: inherit; }
         .confirmation-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
-        .confirmation-ring { fill: #e4f1e4; stroke: #3e7a50; stroke-width: 3; }
-        .confirmation-check { fill: none; stroke: #3e7a50; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-        .report-confirmation .eyebrow { color: #3e7a50; margin-bottom: 11px; }
-        .incident-portal .report-confirmation .eyebrow { color: #3e7a50; }
-        .report-confirmation h1 { max-width: none; margin: 0 auto; white-space: nowrap; font-size: clamp(30px, 3.4vw, 46px); }
-        .report-confirmation > p:not(.next-step) { max-width: 550px; margin: 13px auto 26px; color: var(--ink-soft); }
-        .confirmation-summary { max-width: 560px; margin: 0 auto; text-align: left; border: 1px solid var(--line); background: #fffdfa; }
-        .confirmation-summary h2 { padding: 15px 18px; border-bottom: 1px solid var(--line); font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-        .summary-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 13px; }
+        .confirmation-ring { fill: var(--sj-primary-soft, #E6EEEB); stroke: var(--sj-primary, #1F4A3E); stroke-width: 3; }
+        .confirmation-check { fill: none; stroke: var(--sj-primary, #1F4A3E); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+        .report-confirmation .eyebrow { color: var(--sj-primary, #1F4A3E); margin-bottom: 8px; }
+        .incident-portal .report-confirmation .eyebrow { color: var(--sj-primary, #1F4A3E); }
+        .report-confirmation h1 { max-width: 520px; margin: 0 auto 26px; white-space: normal; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.2; }
+        .confirmation-summary { max-width: 520px; margin: 0 auto; text-align: left; border: 1px solid var(--sj-border, #DCD7CE); border-radius: 8px; overflow: hidden; background: var(--sj-surface, #FFFFFF); }
+        .confirmation-summary h2 { padding: 14px 20px; background: var(--sj-surface-alt, #E8E4DC); border-bottom: 1px solid var(--sj-border, #DCD7CE); font-size: 13px; font-weight: 600; color: var(--sj-ink, #1C2120); letter-spacing: 0; text-transform: none; margin: 0; }
+        .summary-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 13px 20px; border-bottom: 1px solid var(--sj-border, #DCD7CE); font-size: 13.5px; }
         .summary-row:last-child { border-bottom: 0; }
-        .summary-row span { color: var(--ink-soft); }
-        .summary-row strong { text-align: right; }
-        .report-confirmation .next-step { margin: 21px auto 0; color: var(--ink-soft); font-size: 12px; }
-        .confirmation-actions { display: flex; align-items: stretch; justify-content: center; gap: 12px; max-width: 560px; margin: 28px auto 0; }
-        .confirmation-actions .confirmation-dashboard-link { flex: 0 1 255px; margin: 0; }
-        .confirmation-actions .confirmation-secondary-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
-        .confirmation-actions .confirmation-secondary-link:hover { border-color: var(--crimson); color: var(--crimson); background: #fffaf7; }
+        .summary-row span { color: var(--sj-ink-muted, #5A6260); }
+        .summary-row strong { text-align: right; color: var(--sj-ink, #1C2120); font-weight: 600; }
+        .summary-status i { display: none; }
+        .confirmation-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 520px; margin: 24px auto 0; }
+        .confirmation-actions .confirmation-dashboard-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 44px; padding: 0 18px; margin: 0; font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; }
+        .confirmation-actions .confirmation-dashboard-link span { display: inline-flex; align-items: center; line-height: 1; }
+        .confirmation-actions .confirmation-secondary-link { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 44px; padding: 0 18px; border: 1px solid var(--sj-border-strong, #C4BEB3); border-radius: 6px; background: var(--sj-surface, #FFFFFF); color: var(--sj-ink, #1C2120); font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
+        .confirmation-actions .confirmation-secondary-link:hover { border-color: var(--sj-ink, #1C2120); background: var(--sj-surface-alt, #E8E4DC); }
 
         /* ── live camera capture ────────────────────────────────────── */
         .camera-capture-box {
@@ -134,7 +134,7 @@
         .upload-error { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 6px; background: #fdecea; color: #913030; font-size: 13px; }
         .upload-error.visible { display: block; }
 
-        @media (max-width: 640px) { .report-confirmation { padding: 34px 18px 28px; } .confirmation-icon { width: 116px; height: 116px; } .report-confirmation h1 { white-space: normal; font-size: 32px; } .summary-row { align-items: flex-start; } .confirmation-actions { flex-direction: column; align-items: stretch; } .confirmation-actions .confirmation-dashboard-link { flex-basis: auto; } }
+        @media (max-width: 640px) { .report-confirmation { padding: 32px 18px 28px; } .confirmation-icon { width: 68px; height: 68px; } .report-confirmation h1 { font-size: 24px; } .summary-row { align-items: flex-start; } .confirmation-actions { grid-template-columns: 1fr; } }
     </style>
 </head>
 
@@ -247,19 +247,14 @@
             </div>
             <span class="eyebrow">Report received</span>
             <h1>Your report has been safely received.</h1>
-            <p>Thank you for reporting this incident. The relevant response authority has been notified.</p>
             <div class="confirmation-summary">
                 <h2>Report summary</h2>
                 <div class="summary-row"><span>Report ID</span><strong id="confirmationReportId">RK-??????</strong></div>
                 <div class="summary-row"><span>Incident type</span><strong id="confirmationIncidentType">Road accident</strong></div>
                 <div class="summary-row"><span>Location</span><strong id="confirmationLocation">Submitted location</strong></div>
                 <div class="summary-row"><span>Submitted</span><strong id="confirmationTime">—</strong></div>
-                <div class="summary-row"><span>Evidence files</span><strong id="confirmationFiles">0 files</strong></div>
-                <div class="summary-row"><span>Current status</span><strong class="summary-status"><i></i>Submitted</strong></div>
-            </div>
-            <p class="next-step"><strong>Next:</strong> Your report will be reviewed by the relevant authority.</p>
-            <div class="status-timeline" aria-label="Report status timeline">
-                <span class="current">Submitted</span><i></i><span>Under review</span><i></i><span>Response dispatched</span><i></i><span>Resolved</span>
+                <div class="summary-row"><span>Evidence</span><strong id="confirmationFiles">0 live photos</strong></div>
+                <div class="summary-row"><span>Status</span><strong class="summary-status">Submitted</strong></div>
             </div>
             <div class="confirmation-actions">
                 <a href="my-reports-page.html" class="submit-btn confirmation-dashboard-link">View my reports <span>→</span></a>
