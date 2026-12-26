@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
@@ -13,7 +14,10 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.app.config.settings import Settings
 from backend.app.routes.api import router
+from backend.app.routes.detections import router as detections_router
 from backend.app.services.database import Database
+from backend.app.services.file_storage import FileStorage
+from backend.app.services.supabase_service import SupabaseService
 from backend.app.utils.logger import configure_logging
 
 logger = logging.getLogger(__name__)
@@ -23,14 +27,22 @@ logger = logging.getLogger(__name__)
 class AppServices:
     settings: Settings
     database: Database
+    storage: FileStorage
+    supabase: SupabaseService
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, supabase_client: Any | None = None) -> FastAPI:
     active_settings = settings or Settings()
     configure_logging(active_settings.log_level, active_settings.project_root)
     active_settings.resolved_static_dir.mkdir(parents=True, exist_ok=True)
     database = Database(active_settings.resolved_database_path)
-    services = AppServices(active_settings, database)
+    storage = FileStorage(
+        static_dir=active_settings.resolved_static_dir,
+        report_upload_dir=active_settings.resolved_report_upload_dir,
+        max_upload_bytes=active_settings.max_upload_bytes,
+    )
+    supabase = SupabaseService(active_settings, client=supabase_client)
+    services = AppServices(active_settings, database, storage, supabase)
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
@@ -59,6 +71,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         name="static",
     )
     application.include_router(router)
+    application.include_router(detections_router)
 
     @application.exception_handler(HTTPException)
     async def http_error_handler(request: Request, error: HTTPException) -> JSONResponse:

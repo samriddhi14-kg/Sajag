@@ -18,3 +18,14 @@ repository root as `.env` to customize settings.
 
 `GET /api/health` checks the local SQLite connection and reports whether
 Supabase credentials are configured.
+
+## Camera detections
+
+- `POST /api/detect` stores an event and its JPEG, PNG, or WebP image in SQLite
+  and local storage before attempting background Supabase synchronization.
+- `GET /api/detections?limit=50` merges available local and Supabase records,
+  removes duplicate IDs and sorts newest first. The limit is 1 to 200.
+- `GET /api/detections/{id}/image` serves the saved image.
+
+Supabase is optional. If it is unavailable, detections remain available from
+local SQLite.

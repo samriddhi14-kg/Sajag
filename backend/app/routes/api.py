@@ -15,5 +15,5 @@ def health(request: Request) -> dict[str, object]:
     return {
         "status": "ok",
         "database": "connected",
-        "supabase": bool(services.settings.supabase_url and services.settings.supabase_key),
+        "supabase": services.supabase.enabled,
     }
