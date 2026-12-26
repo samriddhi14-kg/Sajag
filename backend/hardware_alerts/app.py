@@ -96,6 +96,10 @@ def create_app(
     def email_page() -> FileResponse:
         return FileResponse(WEB_ROOT / "email.html")
 
+    @application.get("/alerts/lora", include_in_schema=False)
+    def lora_page() -> FileResponse:
+        return FileResponse(WEB_ROOT / "lora.html")
+
     return application
 
 

@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+backend/logs/
+backend/data/*.sqlite3
+backend/data/*.sqlite3-*

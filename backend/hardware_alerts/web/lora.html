@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123b32">
+    <title>Sajag | LoRa alerts</title>
+    <link rel="stylesheet" href="/alerts/assets/alerts.css">
+    <script src="/alerts/assets/lora.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/alerts/lora" aria-label="Sajag LoRa alerts home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>SAJAG</strong><small>HIGHWAY ALERT NETWORK</small></span>
+      </a>
+      <nav aria-label="Alert tools">
+        <a class="active" href="/alerts/lora">LoRa alerts</a>
+        <a href="/alerts/email">Alert emails</a>
+      </nav>
+    </header>
+    <main class="page">
+      <section class="page-heading">
+        <p class="eyebrow">OFFLINE RESPONSE</p>
+        <h1>LoRa alert console</h1>
+        <p>Send short incident messages over 433 MHz when internet service is unavailable.</p>
+      </section>
+
+      <section class="status-grid" aria-label="Device status">
+        <article class="panel status-panel">
+          <div class="panel-heading"><h2>Sender</h2><span id="senderBadge" class="badge">Checking</span></div>
+          <p id="senderSummary" class="muted">Checking the configured serial port.</p>
+          <div class="field-row">
+            <label for="portSelect">USB serial port</label>
+            <select id="portSelect"><option value="">Simulation - no board selected</option></select>
+          </div>
+          <div class="field-row">
+            <label for="customPort">Or enter a port</label>
+            <input id="customPort" maxlength="128" placeholder="COM3 or /dev/ttyUSB0">
+          </div>
+          <button id="savePort" class="button secondary" type="button">Save port · 9600 baud</button>
+          <p class="hint">Simulation mode records messages locally; it does not transmit them.</p>
+        </article>
+
+        <article class="panel status-panel">
+          <div class="panel-heading"><h2>Receiver</h2><span id="receiverBadge" class="badge">Waiting</span></div>
+          <p id="receiverSummary" class="muted">Connect the receiver USB serial stream in this browser.</p>
+          <button id="connectReceiver" class="button secondary" type="button">Connect receiver with Web Serial</button>
+          <p id="serialSupport" class="hint"></p>
+          <div class="signal-row">
+            <span>Latest RSSI <strong id="latestRssi">--</strong></span>
+            <span>Latest SNR <strong id="latestSnr">--</strong></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">MANUAL TRANSMISSION</p><h2>Broadcast a custom message</h2></div><button id="sendTest" class="button secondary" type="button">Send test</button></div>
+        <form id="broadcastForm">
+          <label for="broadcastMessage">Message <span class="hint">One line, at most 240 UTF-8 bytes including the Sajag prefix.</span></label>
+          <textarea id="broadcastMessage" rows="3" maxlength="240" required placeholder="Road blocked near Naubise"></textarea>
+          <div class="form-footer"><span id="byteCount" class="hint">0 / 240 bytes</span><button class="button primary" type="submit">Broadcast alert</button></div>
+        </form>
+        <p id="loraNotice" class="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">PERIPHERALS</p><h2>Speaker and warning light</h2></div></div>
+        <div class="button-row">
+          <button class="button secondary" data-device="speaker" data-command="ON" type="button">Speaker on</button>
+          <button class="button secondary" data-device="speaker" data-command="OFF" type="button">Speaker off</button>
+          <button class="button secondary" data-device="flashlight" data-command="ON" type="button">Warning light on</button>
+          <button class="button secondary" data-device="flashlight" data-command="OFF" type="button">Warning light off</button>
+        </div>
+      </section>
+
+      <section class="log-grid">
+        <article class="panel">
+          <div class="panel-heading"><h2>Sender message log</h2><span id="senderMode" class="hint">--</span></div>
+          <ol id="senderLog" class="message-list"><li class="empty">No messages sent yet.</li></ol>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h2>Receiver messages</h2><button id="clearReceiver" class="text-button" type="button">Clear log</button></div>
+          <ol id="receiverLog" class="message-list"><li class="empty">No receiver messages yet.</li></ol>
+        </article>
+      </section>
+    </main>
+    <footer><span class="brand-mark small" aria-hidden="true">S</span><span>Sajag · Prepared for Nepal's highways</span></footer>
+  </body>
+</html>
