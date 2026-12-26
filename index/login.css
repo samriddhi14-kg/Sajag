@@ -7,8 +7,8 @@
     --ink: #1E1B17;
     --ink-soft: #6B6153;
 
-    --crimson: #C23B22;
-    --crimson-deep: #9E2E19;
+    --crimson: #244b3d;
+    --crimson-deep: #1b3a2f;
 
     --amber: #E3A63D;
     --forest: #4B6B45;
@@ -66,7 +66,7 @@ a {
 
     margin: auto;
 
-    padding: 14px 28px;
+    padding: 8px 24px;
 
     display: flex;
 
@@ -110,7 +110,7 @@ a {
 
     display: block;
 
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
 
     font-size: 19px;
 
@@ -199,20 +199,19 @@ a {
 
     margin-bottom: 15px;
 
-    color: var(--crimson);
-
+    color: var(--forest);
     font-size: 12px;
 
     font-weight: 700;
 
-    letter-spacing: 0.14em;
+    letter-spacing: 0;
 
 }
 
 
 .auth-intro h1 {
 
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
 
     font-size: clamp(40px, 5vw, 62px);
 
@@ -330,7 +329,7 @@ a {
 
 .card-heading h2 {
 
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
 
     font-size: 32px;
 
@@ -388,8 +387,7 @@ a {
 
 .forgot {
 
-    color: var(--crimson);
-
+    color: var(--forest);
     font-size: 12px;
 
     font-weight: 600;
@@ -426,7 +424,7 @@ input:focus {
 
     border-color: var(--crimson);
 
-    box-shadow: 0 0 0 3px rgba(194, 59, 34, 0.10);
+    box-shadow: 0 0 0 3px rgba(36, 75, 61, 0.10);
 
 }
 
@@ -468,8 +466,7 @@ input::placeholder {
 
     background: none;
 
-    color: var(--crimson);
-
+    color: var(--forest);
     font-size: 12px;
 
     font-weight: 600;
@@ -512,7 +509,7 @@ input::placeholder {
 
     background: var(--crimson-deep);
 
-    box-shadow: 0 6px 18px rgba(194, 59, 34, 0.3);
+    box-shadow: 0 6px 18px rgba(36, 75, 61, 0.3);
 
 }
 
@@ -704,7 +701,7 @@ footer {
 .login-heading h1 {
     margin-top: 10px;
     color: var(--ink);
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(38px, 4vw, 54px);
     font-weight: 600;
     line-height: 1;
@@ -833,8 +830,7 @@ footer {
 
 /* Sajag identity mark */
 .brand-mark {
-    width: 72px;
-    height: 72px;
+    width: 42px; height: 42px;
     background: transparent url('../images/sajag-logo.png') center / contain no-repeat;
 }
 
@@ -847,18 +843,13 @@ footer {
     color: transparent;
 }
 
-.brand-text b::after {
-    content: 'Sajag';
-    font-family: 'Fraunces', serif;
-    font-size: 29px;
-    color: var(--crimson);
-}
+.brand-text b::after{display:none;}
 
 .brand-text span {
     display: none;
 }
 
 @media (max-width: 640px) {
-    .brand-mark { width: 56px; height: 56px; }
-    .brand-text b::after { font-size: 24px; }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand-text b::after{display:none;}
 }
