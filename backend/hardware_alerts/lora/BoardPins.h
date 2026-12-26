@@ -1,0 +1,30 @@
+#pragma once
+
+#if defined(SAJAG_BOARD_ESP32) || defined(ARDUINO_ARCH_ESP32)
+#define SAJAG_LORA_SCK 5
+#define SAJAG_LORA_MISO 19
+#define SAJAG_LORA_MOSI 27
+#define SAJAG_LORA_SS 18
+#define SAJAG_LORA_RST 14
+#define SAJAG_LORA_DIO0 26
+#define SAJAG_SPEAKER_PIN 25
+#define SAJAG_FLASH_PIN 33
+#elif defined(SAJAG_BOARD_ESP8266) || defined(ESP8266)
+#define SAJAG_LORA_SCK 14
+#define SAJAG_LORA_MISO 12
+#define SAJAG_LORA_MOSI 13
+#define SAJAG_LORA_SS 15
+#define SAJAG_LORA_RST 16
+#define SAJAG_LORA_DIO0 2
+#define SAJAG_SPEAKER_PIN 4
+#define SAJAG_FLASH_PIN 5
+#else
+#define SAJAG_LORA_SCK 13
+#define SAJAG_LORA_MISO 12
+#define SAJAG_LORA_MOSI 11
+#define SAJAG_LORA_SS 10
+#define SAJAG_LORA_RST 9
+#define SAJAG_LORA_DIO0 2
+#define SAJAG_SPEAKER_PIN 6
+#define SAJAG_FLASH_PIN 7
+#endif
