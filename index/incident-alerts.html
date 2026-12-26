@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incident Alerts - Sajag</title>
+    <link rel="stylesheet" href="authority.css">
+    <style>
+        /* ── page layout ────────────────────────────────────────────── */
+        .alerts-content { max-width: 1160px; }
+        .alerts-heading { margin-bottom: 34px; }
+        .alerts-heading h1 { margin-bottom: 7px; }
+        .alerts-heading p { max-width: 590px; }
+        .attention-note { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--muted); font-size: 12px; }
+        .attention-note i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+        /* ── controls bar ───────────────────────────────────────────── */
+        .alert-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+        .alert-controls .search-field { flex: 1; max-width: 440px; }
+        .alert-controls .search-field input { height: 44px; border-radius: 3px; font-size: 13px; }
+        .alert-filter { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+        .alert-filter select { height: 40px; min-width: 170px; padding: 0 31px 0 11px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); color: var(--ink); cursor: pointer; }
+
+        /* ── live indicator ─────────────────────────────────────────── */
+        .live-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; background: rgba(173,80,61,.10); color: #ad503d; font-size: 11px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+        .live-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #ad503d; animation: livePulse 1.4s ease-in-out infinite; }
+        @keyframes livePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.7)} }
+
+        /* ── list ───────────────────────────────────────────────────── */
+        .alerts-list { border: 1px solid var(--line); background: var(--surface); }
+        .alerts-list-head { display: grid; grid-template-columns: minmax(310px, 1.7fr) 150px 105px 150px 20px; gap: 18px; padding: 13px 22px; background: #f3efe8; color: var(--muted); font-size: 11px; }
+        .alert-entry { position: relative; display: grid; grid-template-columns: minmax(310px, 1.7fr) 150px 105px 150px 20px; align-items: center; gap: 18px; min-height: 124px; padding: 18px 22px; border-top: 1px solid var(--line); transition: background .15s ease; }
+        .alert-entry:hover { background: #fbf8f2; }
+        .alert-entry.urgent { border-left: 3px solid var(--red); padding-left: 19px; background: #fffaf7; }
+        .alert-entry[hidden] { display: none; }
+        .alert-entry.live-row { animation: slideIn .35s ease; }
+        @keyframes slideIn { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+
+        .entry-source { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+        .source-icon { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--green); font-size: 9px; font-weight: 700; }
+        .source-icon.camera { color: var(--red); }
+        .entry-source small { color: #92988f; font-size: 10px; }
+        .entry-main strong { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 650; line-height: 1.25; }
+        .entry-location { display: block; color: var(--ink); font-size: 12px; }
+        .entry-description { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+        .entry-time { color: var(--muted); font-size: 12px; line-height: 1.45; }
+        .entry-severity { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
+        .severity-dot { width: 7px; height: 7px; border-radius: 50%; background: #87978b; }
+        .entry-severity.high .severity-dot { background: var(--amber); }
+        .entry-severity.critical { color: var(--red); }
+        .entry-severity.critical .severity-dot { background: var(--red); }
+        .entry-status { justify-self: start; padding: 5px 8px; border-radius: 3px; background: var(--surface-muted); color: var(--muted); font-size: 11px; white-space: nowrap; }
+        .entry-status.unverified { background: var(--red-soft); color: #914936; }
+        .entry-status.review     { background: var(--amber-soft); color: #85621f; }
+        .entry-status.dispatched { background: var(--green-soft); color: var(--green); }
+        .entry-status.resolved   { background: #edf0ec; color: #617166; }
+        .entry-arrow { color: var(--red); font-size: 17px; }
+        .alerts-empty { display: none; padding: 40px 22px; color: var(--muted); text-align: center; }
+
+        @media (max-width: 900px) {
+            .alerts-list-head { display: none; }
+            .alert-entry { grid-template-columns: 1fr auto; gap: 9px 16px; min-height: 0; }
+            .entry-main { grid-column: 1 / -1; }
+            .entry-time { grid-column: 1; }
+            .entry-severity, .entry-status { grid-column: 2; }
+            .entry-arrow { display: none; }
+        }
+        @media (max-width: 620px) {
+            .alert-controls { display: block; }
+            .alert-controls .search-field { max-width: none; }
+            .alert-filter { margin-top: 12px; justify-content: space-between; }
+            .alert-filter select { flex: 1; }
+            .alert-entry { padding: 17px 15px; }
+        }
+    </style>
+</head>
+<body class="authority-app">
+    <header class="authority-header">
+        <a href="response-dashboard.html" class="authority-brand"><span class="brand-mark"></span><span><b>Sajag</b><small>AUTHORITY OPERATIONS</small></span></a>
+        <div class="authority-header-right"><span class="header-area">Bagmati Control Room</span><button class="header-bell" aria-label="Notifications">&#9702;<i></i></button><a class="authority-user" href="authority-profile.html"><span>AS</span><strong>Alex Sharma</strong><small>Traffic Inspector</small></a><a class="header-logout" href="login-page.html">Log out</a></div>
+    </header>
+    <main class="authority-layout">
+        <aside class="authority-sidebar"><div class="sidebar-caption">Operations</div><nav><a href="response-dashboard.html">Overview</a><a href="live-cameras.html">Live Cameras</a><a class="active" href="incident-alerts.html">Incident Alerts <b id="sidebarAlertCount">4</b></a><a href="live-map.html">Live Map</a><a href="incident-history.html">Incident History</a><div class="sidebar-rule"></div><a href="camera-alert-emails.html">Alert Emails</a><a href="lora-alerts.html">LoRa Offline Alert</a><a href="authority-profile.html">Profile</a><a href="authority-settings.html">Settings</a></nav><div class="sidebar-footer"><span class="online-dot"></span>Systems operational<small id="lastSyncLabel">Syncing&#8230;</small></div></aside>
+
+        <section class="authority-content alerts-content">
+            <div class="authority-page-heading alerts-heading">
+                <div>
+                    <span class="eyebrow">Unified incident inbox</span>
+                    <h1>Incident Alerts</h1>
+                    <p>Incoming incidents detected by cameras and reported by citizens in your assigned area.</p>
+                    <span class="attention-note" id="attentionNote"><i></i> <span id="attentionText">Loading&#8230;</span></span>
+                </div>
+            </div>
+
+            <div class="alert-controls">
+                <div class="search-field">
+                    <input id="alertSearch" type="search" placeholder="Search by incident, location, source or ID" aria-label="Search incident alerts">
+                </div>
+                <span class="live-badge" title="Table updates automatically"><span class="live-badge-dot"></span>LIVE</span>
+                <label class="alert-filter" for="alertStatus">Filter by status
+                    <select id="alertStatus">
+                        <option value="all">All alerts</option>
+                        <option value="unverified">Unverified</option>
+                        <option value="review">Under review</option>
+                        <option value="dispatched">Response dispatched</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                </label>
+            </div>
+
+            <section class="alerts-list" id="alertsList" aria-label="Incident alert list">
+                <div class="alerts-list-head"><span>Incident</span><span>Date and time</span><span>Severity</span><span>Status</span><span></span></div>
+
+                <!-- Live camera rows are prepended here -->
+                <div id="liveAlertsContainer"></div>
+
+                <!-- Static historical rows -->
+                <a class="alert-entry" data-status="review" href="incident-detail.html?id=RK-2417"><div class="entry-main"><div class="entry-source"><span class="source-icon">C</span> Citizen report <small>&#xb7; RK-2417</small></div><strong>Flooded road</strong><span class="entry-location">Tokha Road, Ward 5</span><span class="entry-description">Water across both lanes; visibility is reduced.</span></div><time class="entry-time" datetime="2026-09-19T18:22:00+05:45">19 Sep 2026<br>18:22 NPT</time><span class="entry-severity high"><i class="severity-dot"></i>High</span><span class="entry-status review">Under review</span><span class="entry-arrow">&#8594;</span></a>
+                <a class="alert-entry" data-status="dispatched" href="incident-detail.html?id=RK-2414"><div class="entry-main"><div class="entry-source"><span class="source-icon camera">C</span> Camera detected <small>&#xb7; CAM-KTM-018</small></div><strong>Stopped vehicle</strong><span class="entry-location">Ring Road, Kalanki interchange</span><span class="entry-description">Shoulder obstruction detected by camera AI.</span></div><time class="entry-time" datetime="2026-09-19T17:58:00+05:45">19 Sep 2026<br>17:58 NPT</time><span class="entry-severity"><i class="severity-dot"></i>Medium</span><span class="entry-status dispatched">Response dispatched</span><span class="entry-arrow">&#8594;</span></a>
+                <a class="alert-entry" data-status="review" href="incident-detail.html?id=RK-2411"><div class="entry-main"><div class="entry-source"><span class="source-icon">C</span> Citizen report <small>&#xb7; RK-2411</small></div><strong>Landslide risk</strong><span class="entry-location">Prithvi Highway, Naubise</span><span class="entry-description">Loose soil reported beside the carriageway.</span></div><time class="entry-time" datetime="2026-09-19T17:41:00+05:45">19 Sep 2026<br>17:41 NPT</time><span class="entry-severity high"><i class="severity-dot"></i>High</span><span class="entry-status review">Under review</span><span class="entry-arrow">&#8594;</span></a>
+                <a class="alert-entry" data-status="unverified" href="incident-detail.html?id=RK-2408"><div class="entry-main"><div class="entry-source"><span class="source-icon">C</span> Citizen report <small>&#xb7; RK-2408</small></div><strong>Fire near roadway</strong><span class="entry-location">Chabahil Ring Road, Ward 7</span><span class="entry-description">Smoke visible from an adjacent structure.</span></div><time class="entry-time" datetime="2026-09-19T17:12:00+05:45">19 Sep 2026<br>17:12 NPT</time><span class="entry-severity critical"><i class="severity-dot"></i>Critical</span><span class="entry-status unverified">Unverified</span><span class="entry-arrow">&#8594;</span></a>
+
+                <div class="alerts-empty" id="alertsEmpty">No incident alerts match this search.</div>
+            </section>
+        </section>
+    </main>
+
+    <script src="identity.js"></script>
+    <script>
+        const search = document.getElementById('alertSearch');
+        const status = document.getElementById('alertStatus');
+        const alertList = document.getElementById('alertsList');
+        const liveContainer = document.getElementById('liveAlertsContainer');
+        const savedReports = window.SajagIdentity.getIncidentReports();
+        [...savedReports].reverse().forEach((report) => {
+            const entry = document.createElement('a');
+            entry.className = 'alert-entry';
+            entry.dataset.status = report.status || 'unverified';
+            entry.href = `incident-detail.html?id=${encodeURIComponent(report.id)}`;
+
+            const main = document.createElement('div');
+            main.className = 'entry-main';
+            const source = document.createElement('div');
+            source.className = 'entry-source';
+            const sourceIcon = document.createElement('span');
+            sourceIcon.className = 'source-icon';
+            sourceIcon.textContent = 'C';
+            source.append(sourceIcon, document.createTextNode(` ${report.source || 'Citizen report'} `));
+            const reportId = document.createElement('small');
+            reportId.textContent = `· ${report.id}`;
+            source.appendChild(reportId);
+            const title = document.createElement('strong');
+            title.textContent = report.type;
+            const location = document.createElement('span');
+            location.className = 'entry-location';
+            location.textContent = report.location;
+            const description = document.createElement('span');
+            description.className = 'entry-description';
+            description.textContent = report.description;
+            main.append(source, title, location, description);
+
+            const date = new Date(report.createdAt);
+            const dateText = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Kathmandu', day: '2-digit', month: 'short', year: 'numeric',
+            }).format(date);
+            const timeText = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit',
+            }).format(date);
+            const time = document.createElement('time');
+            time.className = 'entry-time';
+            time.dateTime = report.createdAt;
+            time.append(dateText, document.createElement('br'), `${timeText} NPT`);
+
+            const severity = document.createElement('span');
+            const severityValue = report.severity || 'Medium';
+            severity.className = `entry-severity ${severityValue.toLowerCase()}`;
+            const severityDot = document.createElement('i');
+            severityDot.className = 'severity-dot';
+            severity.append(severityDot, document.createTextNode(severityValue));
+
+            const statusBadge = document.createElement('span');
+            statusBadge.className = `entry-status ${report.status || 'unverified'}`;
+            statusBadge.textContent = report.status === 'review' ? 'Under review' : 'Unverified';
+            const arrow = document.createElement('span');
+            arrow.className = 'entry-arrow';
+            arrow.textContent = '→';
+
+            entry.append(main, time, severity, statusBadge, arrow);
+            liveContainer.after(entry);
+        });
+        const empty = document.getElementById('alertsEmpty');
+
+        function updateAlerts() {
+            const entries = [...alertList.querySelectorAll('.alert-entry')];
+            const attentionCount = entries.filter(entry => ['unverified', 'review'].includes(entry.dataset.status)).length;
+            document.getElementById('attentionText').textContent =
+                `${attentionCount} alert${attentionCount === 1 ? '' : 's'} require attention`;
+            document.getElementById('sidebarAlertCount').textContent = attentionCount;
+            filterAlerts();
+        }
+
+        function filterAlerts() {
+            const query = search.value.trim().toLowerCase();
+            const selectedStatus = status.value;
+            let visible = 0;
+            alertList.querySelectorAll('.alert-entry').forEach((entry) => {
+                const matchesStatus = selectedStatus === 'all' || entry.dataset.status === selectedStatus;
+                const matchesSearch = !query || entry.textContent.toLowerCase().includes(query);
+                entry.hidden = !(matchesStatus && matchesSearch);
+                if (!entry.hidden) visible += 1;
+            });
+            empty.style.display = visible ? 'none' : 'block';
+        }
+
+        function formatDetectionTime(value) {
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return { date: 'Time unavailable', time: '' };
+            return {
+                date: new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Kathmandu', day: '2-digit', month: 'short', year: 'numeric',
+                }).format(date),
+                time: new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit',
+                }).format(date),
+            };
+        }
+
+        function responseEstimate(detection) {
+            const parts = [];
+            const vehicles = Object.values(detection.vehicle_counts || {}).reduce((sum, count) => sum + count, 0);
+            if (vehicles) parts.push(`${vehicles} vehicle${vehicles > 1 ? 's' : ''} detected`);
+            if (detection.ambulance_low && detection.ambulance_high) {
+                parts.push(`${detection.ambulance_low}–${detection.ambulance_high} ambulances recommended`);
+            }
+            return parts;
+        }
+
+        const seenDetections = new Set();
+        let firstLoad = true;
+
+        function renderCameraDetection(detection) {
+            const metadata = detection.metadata || {};
+            const rawTimestamp = detection.created_at || metadata.timestamp || detection.timestamp;
+            const { date, time } = formatDetectionTime(rawTimestamp);
+            const confidence = Number(detection.confidence);
+            const confidencePercent = Number.isFinite(confidence)
+                ? (confidence <= 1 ? confidence * 100 : confidence)
+                : null;
+            const severity = confidencePercent >= 85 ? 'Critical' : confidencePercent >= 65 ? 'High' : 'Medium';
+            const className = String(detection.object_class || 'Disaster detected').replace(/[_-]+/g, ' ');
+            const title = className.replace(/\b\w/g, character => character.toUpperCase());
+            const device = detection.device_id || `CAM-0${metadata.cam_id || ''}`;
+            const id = `DET-${detection.id ?? `${device}-${rawTimestamp || title}`}`;
+            const location = metadata.location || metadata.location_name || 'Monitoring zone';
+
+            const entry = document.createElement('a');
+            entry.className = `alert-entry ${severity === 'Critical' ? 'urgent' : ''}`.trim();
+            entry.dataset.status = 'unverified';
+            entry.dataset.cameraDetectionId = String(detection.id ?? id);
+            entry.href = `incident-detail.html?id=${encodeURIComponent(id)}`;
+
+            const main = document.createElement('div');
+            main.className = 'entry-main';
+            const source = document.createElement('div');
+            source.className = 'entry-source';
+            const sourceIcon = document.createElement('span');
+            sourceIcon.className = 'source-icon camera';
+            sourceIcon.textContent = 'C';
+            source.append(sourceIcon, document.createTextNode(' Camera detected '));
+            const sourceId = document.createElement('small');
+            sourceId.textContent = `· ${device}`;
+            source.appendChild(sourceId);
+
+            const titleElement = document.createElement('strong');
+            titleElement.textContent = title;
+            const locationElement = document.createElement('span');
+            locationElement.className = 'entry-location';
+            locationElement.textContent = location;
+            const description = document.createElement('span');
+            description.className = 'entry-description';
+            const details = responseEstimate(detection);
+            if (confidencePercent !== null) details.push(`${confidencePercent.toFixed(1)}% confidence`);
+            description.textContent = ['Disaster detected by camera AI', ...details].join(' · ');
+            main.append(source, titleElement, locationElement, description);
+
+            const timeElement = document.createElement('time');
+            timeElement.className = 'entry-time';
+            if (rawTimestamp) timeElement.dateTime = rawTimestamp;
+            timeElement.append(date);
+            if (time) timeElement.append(document.createElement('br'), `${time} NPT`);
+
+            const severityElement = document.createElement('span');
+            severityElement.className = `entry-severity ${severity.toLowerCase()}`;
+            const severityDot = document.createElement('i');
+            severityDot.className = 'severity-dot';
+            severityElement.append(severityDot, document.createTextNode(severity));
+
+            const statusElement = document.createElement('span');
+            statusElement.className = 'entry-status unverified';
+            statusElement.textContent = 'Unverified';
+            const arrow = document.createElement('span');
+            arrow.className = 'entry-arrow';
+            arrow.textContent = '→';
+
+            entry.append(main, timeElement, severityElement, statusElement, arrow);
+            // animate only rows that arrived since the last refresh
+            if (!firstLoad && !seenDetections.has(id)) entry.classList.add('live-row');
+            seenDetections.add(id);
+            return entry;
+        }
+
+        async function refreshCameraDetections() {
+            const apiBase = window.SAJAG_API_BASE_URL || window.location.origin;
+            try {
+                const response = await fetch(`${apiBase.replace(/\/$/, '')}/api/detections?limit=100`, {
+                    cache: 'no-store',
+                    headers: { Accept: 'application/json' },
+                });
+                if (!response.ok) throw new Error(`Detection API returned ${response.status}`);
+                const payload = await response.json();
+                const detections = Array.isArray(payload) ? payload : payload.detections || [];
+                liveContainer.replaceChildren(...detections.map(renderCameraDetection));
+                firstLoad = false;
+                document.getElementById('lastSyncLabel').textContent =
+                    `Last sync ${new Date().toTimeString().split(' ')[0]}`;
+            } catch (error) {
+                console.warn('Unable to refresh camera detections:', error);
+            }
+            updateAlerts();
+        }
+
+        search.addEventListener('input', filterAlerts);
+        status.addEventListener('change', filterAlerts);
+        refreshCameraDetections();
+        window.setInterval(refreshCameraDetections, 5000);
+        updateAlerts();
+    </script>
+
+    <script src="authority.js"></script>
+</body>
+</html>

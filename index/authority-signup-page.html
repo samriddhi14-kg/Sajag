@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authority Account — Sajag</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="nav">
+            <a href="home-landing-page.html" class="brand" aria-label="Sajag home">
+                <span class="brand-mark">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F5F1E7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 01-3.46 0" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <b>Sajag</b>
+                    <span>DETECT · ALERT · RESPOND</span>
+                </span>
+            </a>
+            <a href="signup-role-selection.html" class="back-home">← Back to role selection</a>
+        </div>
+    </header>
+
+    <main class="form-page authority-portal">
+        <section class="form-card authority-card" id="authorityFormView">
+            <div class="form-head">
+                <span class="eyebrow">Authority account</span>
+                <h1>Create your official account</h1>
+                <p>Register your organization and response details. Your information will be verified before dashboard access is granted.</p>
+            </div>
+
+            <form class="stack-form" onsubmit="showVerificationConfirmation(event)">
+                <div class="authority-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Personal information</h2>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                    <div class="field">
+                        <label for="authorityName">Full name</label>
+                        <input type="text" id="authorityName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="designation">Designation</label>
+                        <input type="text" id="designation" placeholder="e.g. Inspector" required>
+                    </div>
+                    <div class="field">
+                        <label for="employeeId">Officer / employee ID</label>
+                        <input type="text" id="employeeId" placeholder="Enter your official ID" required>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="authority-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Organization information</h2>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                    <div class="field">
+                        <label for="organization">Organization</label>
+                        <input type="text" id="organization" placeholder="Organization name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="department">Department / unit</label>
+                        <input type="text" id="department" placeholder="e.g. Traffic Division" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="authorityType">Authority type</label>
+                        <select id="authorityType" required>
+                            <option value="">Select authority type</option>
+                            <option>Nepal Police</option>
+                            <option>Traffic Police</option>
+                            <option>Disaster Management</option>
+                            <option>Local Government</option>
+                            <option>Fire & Rescue</option>
+                            <option>Other Emergency Service</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="authorityEmail">Official email</label>
+                        <input type="email" id="authorityEmail" placeholder="name@organization.gov.np" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="authorityPhone">Official response phone</label>
+                        <input type="tel" id="authorityPhone" placeholder="98XXXXXXXX" required>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="authority-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Response coverage</h2>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="province">Province</label>
+                            <select id="province" required>
+                                <option value="">Select province</option>
+                                <option>Koshi</option>
+                                <option>Madhesh</option>
+                                <option>Bagmati</option>
+                                <option>Gandaki</option>
+                                <option>Lumbini</option>
+                                <option>Karnali</option>
+                                <option>Sudurpashchim</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="district">District</label>
+                            <input type="text" id="district" placeholder="e.g. Kathmandu" required>
+                        </div>
+
+                        <div class="field full">
+                            <label for="area">Area, region, or road stretch managed</label>
+                            <input type="text" id="area" placeholder="e.g. Kathmandu Ring Road and adjoining areas" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="authority-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Verification &amp; security</h2>
+                        </div>
+                    </div>
+                    <p class="verification-intro">Upload an official ID, employee ID, or authorization document so we can confirm your authority role.</p>
+                    <div class="upload-box authority-upload">
+                        <input type="file" id="verificationDocument" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <span class="document-icon" aria-hidden="true">▤</span>
+                        <strong>Upload official verification document</strong>
+                        <small>PDF, JPG or PNG · Max 5 MB</small>
+                        <label for="verificationDocument" class="upload-action">Choose a file</label>
+                    </div>
+                    <p class="privacy-note"><span>✓</span> Your information is securely used for authority verification.</p>
+                </div>
+
+                <div class="authority-section security-section">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="authPassword">Password</label>
+                            <input type="password" id="authPassword" placeholder="Create a password" required>
+                        </div>
+                        <div class="field">
+                            <label for="confirmPassword">Confirm password</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit for Verification <span>→</span></button>
+            </form>
+        </section>
+
+        <section class="form-card verification-confirmation" id="verificationConfirmation" hidden>
+            <div class="confirmation-icon">✓</div>
+            <span class="eyebrow">Application received</span>
+            <h1>Your details are under review.</h1>
+            <p>Thank you for registering your authority account. Our team will verify your organization and authorization document. Dashboard access will be enabled once your authority is approved.</p>
+            <div class="confirmation-status"><span></span> Verification in progress</div>
+            <a href="home-landing-page.html" class="confirmation-link">Return to Sajag home</a>
+        </section>
+    </main>
+    <script>
+        function showVerificationConfirmation(event) {
+            event.preventDefault();
+            const confirmField = document.getElementById('confirmPassword');
+            if (document.getElementById('authPassword').value !== confirmField.value) {
+                confirmField.setCustomValidity('Passwords do not match.');
+                confirmField.reportValidity();
+                confirmField.addEventListener('input', () => confirmField.setCustomValidity(''), { once: true });
+                return;
+            }
+            window.SajagIdentity.registerAuthority();
+            document.getElementById('authorityFormView').hidden = true;
+            document.getElementById('verificationConfirmation').hidden = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+    <script src="identity.js"></script>
+</body>
+
+</html>
