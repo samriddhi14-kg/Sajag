@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LoRa Offline Alert System — Sajag Authority</title>
+  <link rel="stylesheet" href="authority.css">
+  <style>
+    /* Brand logo fix */
+    .authority-brand .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 6px;
+    }
+    .authority-brand .brand-mark svg {
+      display: block;
+    }
+
+    /* LoRa 2-Card Layout */
+    .lora-workspace {
+      display: grid;
+      gap: 24px;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+    .lora-two-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Common Card Styling */
+    .lora-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header-banner {
+      padding: 20px 24px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .card-header-banner.sender-banner {
+      background: linear-gradient(180deg, #fcfaf7 0%, #f6f1e8 100%);
+      border-top: 4px solid var(--red);
+    }
+    .card-header-banner.receiver-banner {
+      background: linear-gradient(180deg, #f7faf8 0%, #edf5f0 100%);
+      border-top: 4px solid var(--green);
+    }
+    .card-title-group h2 {
+      margin: 4px 0 2px;
+      font: 600 22px Georgia, serif;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title-group p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Status Badges */
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-status.active {
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #ceead6;
+    }
+    .badge-status.simulated {
+      background: #e8f0fe;
+      color: #1a73e8;
+      border: 1px solid #d2e3fc;
+    }
+    .badge-status.pending {
+      background: #fef7e0;
+      color: #b06000;
+      border: 1px solid #feefc3;
+    }
+    .badge-status.alarm {
+      background: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #fad2cf;
+      animation: pulse-border 1.2s infinite;
+    }
+    .badge-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Quick Preset Buttons */
+    .quick-alert-btns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .btn-alert-preset {
+      padding: 10px 14px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-alert-preset:hover {
+      border-color: var(--red);
+      color: var(--red);
+      background: #fff8f6;
+      transform: translateY(-1px);
+    }
+
+    /* Custom Message Input */
+    .custom-input-box {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .custom-input-box input {
+      flex: 1;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      font-size: 13px;
+      outline: none;
+      background: var(--surface);
+    }
+    .custom-input-box input:focus {
+      border-color: var(--red);
+    }
+    .btn-broadcast {
+      height: 44px;
+      padding: 0 20px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn-broadcast:hover {
+      background: #8e3d2c;
+      transform: translateY(-1px);
+    }
+    .btn-broadcast:active {
+      transform: translateY(0);
+    }
+
+    /* Receiver Metrics Bar */
+    .receiver-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .metric-card {
+      background: #fbfbf9;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .metric-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 18px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .metric-card small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Receiver Siren Banner */
+    .siren-state-box {
+      border: 1px solid #d4ded7;
+      background: #f3f7f4;
+      border-radius: 6px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.3s;
+    }
+    .siren-state-box.alarm-firing {
+      background: #fdf2f0;
+      border-color: #f1b3a8;
+      box-shadow: 0 0 15px rgba(220, 53, 69, 0.25);
+      animation: siren-pulse 0.8s infinite alternate;
+    }
+    @keyframes siren-pulse {
+      0% { border-color: #ad503d; }
+      100% { border-color: #e53935; background: #ffebee; }
+    }
+    .siren-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+    .siren-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .siren-text small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .btn-siren-test {
+      height: 36px;
+      padding: 0 14px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-siren-test:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Packet Feeds & Telegram Alert Styling */
+    .feed-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    /* Authentic Telegram Alert Card */
+    .telegram-alert-card {
+      background: #0d1b2a; /* Authentic Telegram dark-navy theme */
+      color: #e4ecf2;
+      border-radius: 12px;
+      padding: 16px 20px 18px;
+      border: 1px solid #1e3347;
+      box-shadow: 0 4px 16px rgba(10, 20, 30, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .telegram-alert-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+    .telegram-alert-card.tx-card {
+      background: #112233;
+      border-color: #213d59;
+    }
+
+    .tg-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding-bottom: 10px;
+    }
+    .tg-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tg-notified {
+      margin-top: 5px;
+      font-size: 13px;
+      color: #8da4be;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tg-notified b {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .tg-notified span.tg-target {
+      color: #64b5f6;
+      font-weight: 600;
+    }
+
+    .tg-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .tg-badge.urgent { background: rgba(239, 83, 80, 0.22); color: #ff8a80; border: 1px solid rgba(239, 83, 80, 0.35); }
+    .tg-badge.test { background: rgba(102, 187, 106, 0.2); color: #a5d6a7; border: 1px solid rgba(102, 187, 106, 0.3); }
+    .tg-badge.sender { background: rgba(41, 182, 246, 0.2); color: #81d4fa; border: 1px solid rgba(41, 182, 246, 0.3); }
+
+    /* Key-Value Body Fields with High-Contrast Emojis */
+    .tg-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .tg-row {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+    .tg-row .tg-emoji {
+      font-size: 15px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .tg-row b {
+      color: #ffffff;
+      font-weight: 600;
+      min-width: 90px;
+      white-space: nowrap;
+    }
+    .tg-row span.tg-val {
+      color: #d1e2f4;
+      word-break: break-word;
+    }
+    .tg-row span.tg-event-name {
+      color: #ffca28;
+      font-weight: 700;
+      background: rgba(255, 202, 40, 0.12);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+    .tg-row span.tg-confidence {
+      color: #4dd0e1;
+      font-weight: 700;
+    }
+    .tg-row span.tg-cam-badge {
+      color: #b0bec5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+    .tg-row span.tg-custom-text {
+      color: #fff9c4;
+      font-style: italic;
+    }
+
+    .empty-feed {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      background: #faf8f5;
+    }
+
+    /* Sound alert toggle */
+    .sound-toggle-btn {
+      background: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sound-toggle-btn.active {
+      color: var(--red);
+      border-color: var(--red);
+      background: #fff8f6;
+      font-weight: 700;
+    }
+
+    .live-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #137333;
+      display: inline-block;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Incident Image in Receiver Card */
+    .tg-incident-image {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      margin-top: 4px;
+    }
+    .tg-incident-image img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .tg-incident-image .img-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.75) 0%, transparent 100%);
+      color: #e4ecf2;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 10px 12px 8px;
+      letter-spacing: 0.03em;
+      border-radius: 0 0 8px 8px;
+    }
+    .tg-incident-image .img-label span {
+      color: #ff8a80;
+      font-weight: 800;
+    }
+
+    /* Hardware Serial Connect Button */
+    .hw-connect-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #f0f7ff;
+      border: 1px solid #c8dff8;
+      border-radius: 6px;
+      flex-wrap: wrap;
+    }
+    .hw-connect-bar.connected {
+      background: #edf7f0;
+      border-color: #b8e2c8;
+    }
+    .hw-connect-bar.error {
+      background: #fff4f3;
+      border-color: #f8c9c6;
+    }
+    .btn-hw-connect {
+      height: 34px;
+      padding: 0 16px;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-hw-connect:hover  { background: #1558b0; }
+    .btn-hw-connect.danger { background: #c5221f; }
+    .btn-hw-connect.danger:hover { background: #952018; }
+    .btn-hw-connect:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hw-status-text {
+      font-size: 12px;
+      color: #3c4f6b;
+      flex: 1;
+      min-width: 0;
+    }
+    .hw-status-text b { color: #137333; }
+    .hw-status-text.err { color: #c5221f; }
+    .hw-no-serial-notice {
+      padding: 10px 14px;
+      background: #fffbe6;
+      border: 1px solid #f5e68a;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #7a6000;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 992px) {
+      .lora-two-cards {
+        grid-template-columns: 1fr;
+      }
+      .receiver-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="authority-app">
+  <header class="authority-header">
+    <a href="response-dashboard.html" class="authority-brand">
+      <span class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 01-3.46 0" />
+        </svg>
+      </span>
+      <span><b>Sajag</b><small>AUTHORITY OPERATIONS</small></span>
+    </a>
+    <div class="authority-header-right">
+      <span class="header-area">Bagmati Control Room</span>
+      <button class="header-bell" aria-label="Notifications">◦<i></i></button>
+      <a class="authority-user" href="authority-profile.html">
+        <span>AS</span>
+        <strong>Alex Sharma</strong>
+        <small>Traffic Inspector</small>
+      </a>
+      <a class="header-logout" href="login-page.html">Log out</a>
+    </div>
+  </header>
+
+  <main class="authority-layout">
+    <aside class="authority-sidebar">
+      <div class="sidebar-caption">Operations</div>
+      <nav aria-label="Authority navigation">
+        <a href="response-dashboard.html">Overview</a>
+        <a href="live-cameras.html">Live Cameras</a>
+        <a href="incident-alerts.html">Incident Alerts</a>
+        <a href="live-map.html">Live Map</a>
+        <a href="incident-history.html">Incident History</a>
+        <div class="sidebar-rule"></div>
+        <a href="camera-alert-emails.html">Alert Emails</a>
+        <a class="active" href="lora-alerts.html">LoRa Offline Alert</a>
+        <a href="authority-profile.html">Profile</a>
+        <a href="authority-settings.html">Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="online-dot"></span>Systems operational
+        <small id="syncTime">Syncing&#8230;</small>
+      </div>
+    </aside>
+
+    <section class="authority-content">
+      <div class="authority-page-heading">
+        <div>
+          <span class="eyebrow">Zero-Internet Safety Mesh &bull; 433 MHz RF</span>
+          <h1>LoRa Offline Emergency Alert System</h1>
+          <p>Long-range RF disaster broadcast &amp; offline community siren network. Provides instant early warnings when internet, mobile cellular networks, or grid power are severed during landslides, floods, and earthquakes.</p>
+        </div>
+      </div>
+
+      <div class="lora-workspace">
+        
+        <!-- ===================================================================
+             TWO CARDS: SENDER (Left) AND RECEIVER (Right)
+             =================================================================== -->
+        <div class="lora-two-cards">
+
+          <!-- ---------------------------------------------------------------
+               CARD 1: SENDER (Transmitter Gateway)
+               --------------------------------------------------------------- -->
+          <div class="lora-card" id="senderCard">
+            <div class="card-header-banner sender-banner">
+              <div class="card-title-group">
+                <span class="eyebrow" style="color:var(--red);">Transmitter Node &bull; Sender.ino</span>
+                <h2><span>📡</span> LoRa Sender (Transmitter)</h2>
+                <p>Broadcasts high-priority packets over 433 MHz RF to offline nodes.</p>
+              </div>
+              <div id="senderBadge" class="badge-status pending">
+                <i></i> <span id="senderBadgeText">Detecting...</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- Quick Broadcast Presets -->
+              <div>
+                <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:8px;">
+                  Quick Emergency Broadcast Presets:
+                </label>
+                <div class="quick-alert-btns">
+                  <button class="btn-alert-preset" onclick="triggerPreset('landslide', 'CAM-01')">
+                    ⛰️ Landslide (CAM-01)
+                  </button>
+                  <button class="btn-alert-preset" onclick="triggerPreset('flood', 'CAM-02')">
+                    🌊 Flood Warning (CAM-02)
+                  </button>
+                  <button class="btn-alert-preset" onclick="triggerPreset('road_accident', 'CAM-01')">
+                    🚗 Severe Road Accident
+                  </button>
+                  <button class="btn-alert-preset" onclick="triggerPreset('forest_fire', 'CAM-02')">
+                    🔥 Forest Fire Alert
+                  </button>
+                  <button class="btn-alert-preset" style="grid-column: 1 / -1;" onclick="triggerTestPing()">
+                    📡 Radio Link Ping Test
+                  </button>
+                </div>
+              </div>
+
+              <!-- Custom Emergency Broadcast -->
+              <div>
+                <label for="customMsgInput" style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">
+                  Custom Emergency Message (Max 240 bytes):
+                </label>
+                <div class="custom-input-box">
+                  <input id="customMsgInput" type="text" placeholder="e.g. FLASH FLOOD ALERT: Evacuate riverside immediately">
+                  <button id="btnSendCustom" class="btn-broadcast" onclick="broadcastCustomMessage()">
+                    <span>Send via LoRa</span>
+                  </button>
+                </div>
+                <div id="senderFeedback" style="margin-top:8px; font-size:12px; min-height:18px;"></div>
+              </div>
+
+              <!-- Sent Packets Outgoing Log -->
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <strong style="font-size:13px; color:var(--ink);">Dispatched LoRa Packets (Sent)</strong>
+                  <span style="font-size:11px; color:var(--muted);">Total Dispatched: <b id="txCount">0</b></span>
+                </div>
+                <div class="feed-container" id="txFeed">
+                  <div class="empty-feed">No packets sent yet. Click a preset or send a custom alert.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------------------
+               CARD 2: RECEIVER (Offline Field & Community Siren Node)
+               --------------------------------------------------------------- -->
+          <div class="lora-card" id="receiverCard">
+            <div class="card-header-banner receiver-banner">
+              <div class="card-title-group">
+                <span class="eyebrow" style="color:var(--green);">Field Station &bull; Receiver.ino</span>
+                <h2><span>📻</span> LoRa Receiver (Offline Node)</h2>
+                <p>Receives packets sent from LoRa Sender and triggers community sirens.</p>
+              </div>
+              <div id="receiverBadge" class="badge-status active">
+                <span class="live-pulse-dot"></span> <span id="receiverBadgeText">LISTENING 433 MHz</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+
+              <!-- ── Hardware Serial Connection (Web Serial API) ── -->
+              <div id="hwSerialSection">
+                <!-- Shown when Web Serial API is supported -->
+                <div id="hwConnectBar" class="hw-connect-bar" style="display:none;">
+                  <button id="btnHwConnect" class="btn-hw-connect" onclick="toggleHardwareSerial()">
+                    🔌 Connect Hardware Receiver
+                  </button>
+                  <span id="hwStatusText" class="hw-status-text">
+                    Open the serial port for <strong>Receiver.ino</strong> on this machine (9600 baud).
+                  </span>
+                </div>
+                <!-- Shown when Web Serial API is NOT supported (Firefox, etc.) -->
+                <div id="hwNoSerialNotice" class="hw-no-serial-notice" style="display:none;">
+                  ⚠️ <strong>Hardware receiver:</strong> Web Serial API is not supported in this browser.
+                  Use <strong>Chrome</strong> or <strong>Edge</strong> to connect the physical LoRa receiver directly.
+                </div>
+              </div>
+
+              <!-- Physical Community Siren Banner -->
+              <div id="sirenBanner" class="siren-state-box">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="siren-icon" id="sirenIcon">📢</span>
+                  <div class="siren-text">
+                    <strong id="sirenStatusTitle">Community Siren: Standby</strong>
+                    <small id="sirenStatusSubtitle">Waiting for emergency packet from LoRa sender</small>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button class="sound-toggle-btn active" id="btnAudioToggle" onclick="toggleAudioAlarm()">
+                    <span id="audioIcon">🔊</span> Audio Siren
+                  </button>
+                  <button class="btn-siren-test" onclick="triggerSirenTest()">
+                    🚨 Test Siren
+                  </button>
+                </div>
+              </div>
+
+              <!-- Receiver Telemetry Metrics -->
+              <div class="receiver-metrics">
+                <div class="metric-card">
+                  <span>Signal (RSSI)</span>
+                  <strong id="rxRssiVal">-68 dBm</strong>
+                  <small id="rxRssiQual">Strong link</small>
+                </div>
+                <div class="metric-card">
+                  <span>Signal SNR</span>
+                  <strong id="rxSnrVal">+9.8 dB</strong>
+                  <small>Clean RF wave</small>
+                </div>
+                <div class="metric-card">
+                  <span>Frequency</span>
+                  <strong>433 MHz</strong>
+                  <small>SF10 / 125kHz</small>
+                </div>
+                <div class="metric-card">
+                  <span>Received</span>
+                  <strong id="rxCount">0</strong>
+                  <small>Packets</small>
+                </div>
+              </div>
+
+              <!-- Live Received Emergency Data Feed -->
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <strong style="font-size:13px; color:var(--ink);">Data Received from Sender LoRa:</strong>
+                  <div style="display:flex; gap:10px; align-items:center;">
+                    <span id="rxSourceLabel" style="font-size:11px; color:var(--green); font-weight:700;">● Live Stream</span>
+                    <button onclick="clearReceiverLogs()" style="background:none; border:none; color:var(--muted); font-size:11px; cursor:pointer; text-decoration:underline;">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feed-container" id="rxFeed">
+                  <div class="empty-feed">
+                    No emergency packets received yet.<br>
+                    Send an alert from the <strong>Sender card</strong> to test receiver capture.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Firmware & Offline Field Node Instructions -->
+              <div style="background:#f9f8f5; border:1px dashed var(--line-strong); border-radius:6px; padding:12px 16px; font-size:11px; color:#555; line-height:1.5;">
+                <strong>Field Station Node Configuration:</strong><br>
+                Node operates completely OFFLINE without Wi-Fi or SIM card using <code>LORA/Receiver/Receiver.ino</code>. Pin <strong>D2</strong> drives the piezo alarm buzzer, and pin <strong>D1</strong> drives the high-intensity strobe LED.
+                <br><br>
+                <strong>Two-laptop setup:</strong> On the <em>receiver laptop</em>, click <strong>Connect Hardware Receiver</strong> above and select the LoRa receiver's COM port to display live incoming packets.
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = `${window.SAJAG_API_BASE_URL || ""}/api`;
+    let audioAlarmEnabled = true;
+    let audioCtx = null;
+    let currentSirenTimer = null;
+
+    // Local in-memory state fallbacks
+    let localSentLogs = [];
+    let localReceivedLogs = [];
+    let localTotalSent = 0;
+    let localTotalReceived = 0;
+
+    // =========================================================================
+    // Web Serial API — Hardware LoRa Receiver (Receiver Laptop)
+    // =========================================================================
+    let _serialPort = null;
+    let _serialReader = null;
+    let _serialPipe = null;     // settles once the port's stream is unlocked
+    let _serialActive = false;
+    let _hwRxCount = 0;
+    let _hwPackets = [];   // packets captured from hardware serial
+    let _lastHwPayload = null;
+    let _lastHwTimestamp = 0;
+
+    // Detect Web Serial API support on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const bar    = document.getElementById('hwConnectBar');
+      const notice = document.getElementById('hwNoSerialNotice');
+      if ('serial' in navigator) {
+        bar.style.display = 'flex';
+      } else {
+        notice.style.display = 'block';
+      }
+    });
+
+    async function toggleHardwareSerial() {
+      if (_serialActive) {
+        await disconnectHardwareSerial();
+      } else {
+        await connectHardwareSerial();
+      }
+    }
+
+    async function connectHardwareSerial() {
+      const btn  = document.getElementById('btnHwConnect');
+      const txt  = document.getElementById('hwStatusText');
+      const bar  = document.getElementById('hwConnectBar');
+      try {
+        // Let user pick the COM port
+        _serialPort = await navigator.serial.requestPort();
+        await _serialPort.open({ baudRate: 9600 });
+        _serialActive = true;
+
+        btn.textContent = '⏹ Disconnect Receiver';
+        btn.classList.add('danger');
+        bar.classList.add('connected');
+        bar.classList.remove('error');
+        txt.innerHTML = '<b>✓ Hardware receiver connected.</b> Listening for LoRa packets…';
+        txt.className = 'hw-status-text';
+
+        // Update badge
+        document.getElementById('receiverBadge').className = 'badge-status active';
+        document.getElementById('receiverBadgeText').innerHTML = '<span class="live-pulse-dot"></span> HW SERIAL LIVE';
+        document.getElementById('rxSourceLabel').textContent = '🔌 Hardware Serial';
+
+        // Start reading loop in background
+        _readSerialLoop();
+      } catch (err) {
+        bar.classList.add('error');
+        txt.innerHTML = `<span class="err">⚠️ Could not open port: ${escapeHtml(err.message)}</span>`;
+        _serialActive = false;
+        _serialPort  = null;
+      }
+    }
+
+    async function disconnectHardwareSerial() {
+      _serialActive = false;
+      try {
+        if (_serialReader) { await _serialReader.cancel(); _serialReader = null; }
+        if (_serialPipe)   { await _serialPipe; _serialPipe = null; }
+        if (_serialPort)   { await _serialPort.close(); }
+      } catch (_) {}
+      _serialPort = null;
+
+      const btn = document.getElementById('btnHwConnect');
+      const txt = document.getElementById('hwStatusText');
+      const bar = document.getElementById('hwConnectBar');
+      btn.textContent = '🔌 Connect Hardware Receiver';
+      btn.classList.remove('danger');
+      bar.classList.remove('connected', 'error');
+      txt.innerHTML = 'Open the serial port for <strong>Receiver.ino</strong> on this machine (9600 baud).';
+      document.getElementById('receiverBadge').className = 'badge-status active';
+      document.getElementById('receiverBadgeText').innerHTML = '<span class="live-pulse-dot"></span> LISTENING 433 MHz';
+      document.getElementById('rxSourceLabel').textContent = '● Live Stream';
+    }
+
+    async function _readSerialLoop() {
+      const decoder = new TextDecoderStream();
+      _serialPipe = _serialPort.readable.pipeTo(decoder.writable).catch(() => {});
+      const inputStream = decoder.readable;
+      _serialReader = inputStream.getReader();
+
+      let lineBuffer = '';
+      try {
+        while (_serialActive) {
+          const { value, done } = await _serialReader.read();
+          if (done) break;
+          lineBuffer += value;
+          // Process complete lines
+          let newlineIdx;
+          while ((newlineIdx = lineBuffer.indexOf('\n')) !== -1) {
+            const line = lineBuffer.slice(0, newlineIdx).trim();
+            lineBuffer  = lineBuffer.slice(newlineIdx + 1);
+            if (line) _processHardwareLine(line);
+          }
+        }
+      } catch (err) {
+        if (_serialActive) {
+          const txt = document.getElementById('hwStatusText');
+          txt.innerHTML = `<span class="err">⚠️ Serial read error: ${escapeHtml(err.message)}</span>`;
+        }
+      } finally {
+        _serialReader = null;
+        if (_serialActive) disconnectHardwareSerial();
+      }
+    }
+
+    function _processHardwareLine(line) {
+      // Receiver.ino prints: "ALERT PAYLOAD : [Sajag-LORA] 🚨 ALERT: ..."
+      if (!line.includes('ALERT PAYLOAD')) return;
+
+      const colonIdx = line.indexOf(':', 'ALERT PAYLOAD'.length);
+      if (colonIdx === -1) return;
+      const payload = line.slice(colonIdx + 1).trim();
+      if (!payload) return;
+
+      // Deduplicate: skip identical payload within 3 seconds
+      const now = Date.now();
+      if (payload === _lastHwPayload && (now - _lastHwTimestamp) < 3000) return;
+      _lastHwPayload    = payload;
+      _lastHwTimestamp  = now;
+
+      _hwRxCount++;
+      const ts = new Date().toLocaleTimeString();
+
+      const pkt = {
+        id:        `HW-RX-${_hwRxCount}`,
+        packet_num: _hwRxCount,
+        timestamp:  ts,
+        payload:    payload,
+        rssi:       -70,   // hardware RSSI is printed separately; we don't capture it here
+        snr:        '—',
+        mode:       'HARDWARE_RF',
+        image_url:  null,
+      };
+
+      _hwPackets.unshift(pkt);
+      if (_hwPackets.length > 50) _hwPackets.pop();
+
+      // Update metrics
+      document.getElementById('rxCount').textContent = _hwRxCount;
+
+      // Render the hardware feed (takes priority over backend feed)
+      renderReceivedFeed(_hwPackets);
+
+      // Trigger visual + audio siren
+      triggerVisualSiren(6);
+    }
+
+    // -------------------------------------------------------------------------
+    // Audio Piezo Siren Synthesizer (replicates Receiver.ino 1800Hz / 1200Hz tone)
+    // -------------------------------------------------------------------------
+    function playSirenSound() {
+      if (!audioAlarmEnabled) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        osc.type = "sawtooth";
+
+        // Dual frequency siren sweep like tone(BUZZER_PIN, 1800) and 1200
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.4;
+          osc.frequency.setValueAtTime(1800, t);
+          osc.frequency.setValueAtTime(1200, t + 0.2);
+        }
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 1.6);
+
+        osc.start(now);
+        osc.stop(now + 1.6);
+      } catch (e) {
+        console.warn("Audio siren unavailable:", e);
+      }
+    }
+
+    function toggleAudioAlarm() {
+      audioAlarmEnabled = !audioAlarmEnabled;
+      const btn = document.getElementById("btnAudioToggle");
+      const icon = document.getElementById("audioIcon");
+      if (audioAlarmEnabled) {
+        btn.className = "sound-toggle-btn active";
+        icon.textContent = "🔊";
+      } else {
+        btn.className = "sound-toggle-btn";
+        icon.textContent = "🔇";
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Visual Siren Activation
+    // -------------------------------------------------------------------------
+    function triggerVisualSiren(durationSec = 6) {
+      const banner = document.getElementById("sirenBanner");
+      const title = document.getElementById("sirenStatusTitle");
+      const sub = document.getElementById("sirenStatusSubtitle");
+      const icon = document.getElementById("sirenIcon");
+
+      banner.classList.add("alarm-firing");
+      icon.textContent = "🚨";
+      title.textContent = "COMMUNITY SIREN ACTIVATED!";
+      sub.textContent = `Physical buzzer & strobe firing (6 sec emergency warning)`;
+
+      playSirenSound();
+
+      if (currentSirenTimer) clearTimeout(currentSirenTimer);
+      currentSirenTimer = setTimeout(() => {
+        banner.classList.remove("alarm-firing");
+        icon.textContent = "📢";
+        title.textContent = "Community Siren: Standby";
+        sub.textContent = "Waiting for emergency packet from LoRa sender";
+      }, durationSec * 1000);
+    }
+
+    // -------------------------------------------------------------------------
+    // Sync Telemetry & Status from Backend
+    // -------------------------------------------------------------------------
+    async function fetchLoRaTelemetry() {
+      try {
+        const res = await fetch(`${API_BASE}/alerts/lora/status`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // 1. Update Sender Card
+        const senderBadge = document.getElementById("senderBadge");
+        const senderBadgeText = document.getElementById("senderBadgeText");
+        const portSummary = document.getElementById("senderPortSummary");
+        const portsMsg = document.getElementById("detectedPortsMsg");
+        const txCount = document.getElementById("txCount");
+
+        if (data.connected) {
+          senderBadge.className = "badge-status active";
+          senderBadgeText.innerHTML = '<span class="live-pulse-dot"></span> HARDWARE ONLINE (' + data.port + ')';
+        } else {
+          senderBadge.className = "badge-status simulated";
+          senderBadgeText.textContent = "SIMULATED RF (" + data.port + ")";
+        }
+
+        if (portSummary) {
+          portSummary.textContent = `${data.port} @ ${data.baud_rate} baud`;
+        }
+        if (txCount) {
+          txCount.textContent = data.total_alerts_sent || 0;
+        }
+
+        const portInput = document.getElementById("portInput");
+        if (portInput && !portInput.matches(":focus") && data.port) {
+          portInput.value = data.port;
+        }
+
+        if (portsMsg) {
+          if (data.available_ports && data.available_ports.length > 0) {
+            portsMsg.innerHTML = `Available COM Ports on PC: <strong>${data.available_ports.join(", ")}</strong>`;
+          } else {
+            portsMsg.innerHTML = "No physical COM ports detected. Running in reliable radio mesh simulation.";
+          }
+        }
+
+        // Render Sent Packets
+        renderSentFeed(data.recent_logs || []);
+
+        // 2. Update Receiver Card
+        // Skip receiver feed update if hardware serial is active — hardware data takes priority
+        const rx = data.receiver || {};
+        const rxRssiVal = document.getElementById("rxRssiVal");
+        const rxRssiQual = document.getElementById("rxRssiQual");
+        const rxSnrVal = document.getElementById("rxSnrVal");
+
+        if (!_serialActive) {
+          // Only update count & feed from backend when not in hardware mode
+          document.getElementById("rxCount").textContent = rx.total_received || 0;
+
+          if (rx.last_packet) {
+            rxRssiVal.textContent = (rx.last_packet.rssi || -68) + " dBm";
+            rxRssiQual.textContent = rx.last_packet.rssi > -75 ? "Strong link" : "Fair link";
+            rxSnrVal.textContent = rx.last_packet.snr || "+9.8 dB";
+          }
+
+          if (rx.siren_active) {
+            triggerVisualSiren(3);
+          }
+
+          renderReceivedFeed(rx.recent_packets || []);
+        }
+
+        document.getElementById("syncTime").textContent = `Sync ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        // Fallback to local state if backend is booting or offline
+        handleOfflineFallback();
+      }
+    }
+
+    // Offline simulation fallback for resilient demo
+    function handleOfflineFallback() {
+      document.getElementById("senderBadge").className = "badge-status simulated";
+      document.getElementById("senderBadgeText").textContent = "LOCAL SIMULATION READY";
+      document.getElementById("txCount").textContent = localTotalSent;
+      renderSentFeed(localSentLogs);
+      if (!_serialActive) {
+        document.getElementById("rxCount").textContent = localTotalReceived;
+        renderReceivedFeed(localReceivedLogs);
+      }
+      document.getElementById("syncTime").textContent = `Local ${new Date().toLocaleTimeString()}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // Parse LoRa Payload to Structured Telegram Alert Fields
+    // -------------------------------------------------------------------------
+    function parseLoRaPayload(payload) {
+      if (!payload) return {
+        headerEmoji: "🚨",
+        title: "Sajag DISASTER ALERT!",
+        notified: "🚑 Local Emergency Responders",
+        eventName: "DISASTER ALERT",
+        timeStr: new Date().toLocaleTimeString(),
+        location: "Bagmati Monitoring Zone"
+      };
+
+      let text = String(payload).replace(/^\[Sajag-LORA\]\s*/i, '').trim();
+
+      let headerEmoji = "🚨";
+      let title = "Sajag DISASTER ALERT!";
+      let notified = "🚑 Emergency Responders & Field Teams";
+      let camera = null;
+      let eventName = null;
+      let confidence = null;
+      let timeStr = null;
+      let location = "Bagmati Monitoring Zone";
+      let vehicles = null;
+      let ambulances = null;
+      let customMsg = null;
+
+      if (text.includes("SIREN TEST:")) {
+        headerEmoji = "🚨";
+        title = "Sajag SIREN VERIFICATION";
+        eventName = "COMMUNITY SIREN & STROBE TEST";
+        notified = "📢 Offline Siren Outposts & Citizens";
+        const parts = text.split("@");
+        timeStr = parts[1] ? parts[1].trim() : new Date().toLocaleTimeString();
+        customMsg = "Community alarm hardware check & buzzer test";
+      } else if (text.includes("TEST: Radio Grid Online") || text.includes("TEST: Radio Grid")) {
+        headerEmoji = "📡";
+        title = "Sajag RADIO GRID PING";
+        eventName = "RF MESH TELEMETRY TEST";
+        notified = "📡 Mesh Station Telemetry";
+        const parts = text.split("@");
+        timeStr = parts[1] ? parts[1].trim() : new Date().toLocaleTimeString();
+        customMsg = "Radio link verified operational across 433 MHz SF10";
+      } else if (text.includes("BROADCAST:")) {
+        headerEmoji = "⚠️";
+        title = "Sajag EMERGENCY BROADCAST";
+        eventName = "CRITICAL COMMUNITY NOTICE";
+        notified = "📢 All Offline Village Outposts";
+        customMsg = text.replace(/^.*BROADCAST:\s*/, '').trim();
+        timeStr = new Date().toLocaleTimeString();
+      } else if (text.includes("CITIZEN REPORT:")) {
+        headerEmoji = "📢";
+        title = "Sajag CITIZEN REPORT";
+        notified = "👮 Control Room & Field Response Units";
+        const parts = text.split("|").map(p => p.trim());
+        for (const p of parts) {
+          if (p.includes("CITIZEN REPORT:")) eventName = p.replace(/^.*CITIZEN REPORT:\s*/, '');
+          else if (p.startsWith("ID:")) customMsg = "Incident ID: " + p.replace("ID:", '').trim();
+          else if (p.startsWith("LOC:")) location = p.replace("LOC:", '').trim();
+          else if (p.startsWith("REPORTED:")) timeStr = p.replace("REPORTED:", '').trim();
+        }
+      } else {
+        // AI detection format: ALERT: LANDSLIDE | CAM: CAM-01 | CONF: 96.0% | LOC: ... | TIME: ...
+        const parts = text.split("|").map(p => p.trim());
+        for (const p of parts) {
+          if (p.includes("ALERT:")) {
+            eventName = p.replace(/^.*ALERT:\s*/, '').trim();
+          } else if (p.startsWith("CAM:")) {
+            camera = p.replace("CAM:", '').trim();
+          } else if (p.startsWith("CONF:")) {
+            confidence = p.replace("CONF:", '').trim();
+          } else if (p.startsWith("LOC:")) {
+            location = p.replace("LOC:", '').trim();
+          } else if (p.startsWith("TIME:")) {
+            timeStr = p.replace("TIME:", '').trim();
+          } else if (p.startsWith("VEHICLES:")) {
+            vehicles = p.replace("VEHICLES:", '').trim();
+          } else if (p.startsWith("AMBULANCES:")) {
+            ambulances = p.replace("AMBULANCES:", '').trim();
+          }
+        }
+        if (!eventName) eventName = text;
+      }
+
+      // Contextual Icon & Authority Notification Routing matching Telegram
+      const upper = (eventName || '').toUpperCase();
+      if (upper.includes("LANDSLIDE")) {
+        headerEmoji = "⛰️";
+        notified = "🚜 Road Clearing & District Authority";
+      } else if (upper.includes("FLOOD")) {
+        headerEmoji = "🌊";
+        notified = "🚤 Water Rescue & Riverside Outposts";
+      } else if (upper.includes("FIRE")) {
+        headerEmoji = "🔥";
+        notified = "🚒 Fire Station & Ranger Posts";
+      } else if (upper.includes("ACCIDENT") || upper.includes("BIKE") || upper.includes("VEHICLE")) {
+        headerEmoji = upper.includes("BIKE") ? "🏍️" : "🚗";
+        notified = "🚑 Ambulance & Traffic Police";
+        if (!vehicles && upper.includes("BIKE")) vehicles = "1 x bike";
+        if (!ambulances && (upper.includes("ACCIDENT") || upper.includes("BIKE"))) ambulances = "1-2";
+      }
+
+      return {
+        headerEmoji,
+        title,
+        notified,
+        camera,
+        eventName: eventName || "EMERGENCY ALERT",
+        confidence,
+        timeStr: timeStr || new Date().toLocaleTimeString(),
+        location: location || "Bagmati Monitoring Zone",
+        vehicles,
+        ambulances,
+        customMsg,
+        rawPayload: payload
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // Generate Telegram-Style HTML Card
+    // -------------------------------------------------------------------------
+    function formatTelegramCard(pkt, isSender = false) {
+      const parsed = parseLoRaPayload(pkt.payload || pkt.message || "");
+      const isUrgent = parsed.eventName && (
+        parsed.eventName.includes("ALERT") || 
+        parsed.eventName.includes("ACCIDENT") || 
+        parsed.eventName.includes("LANDSLIDE") || 
+        parsed.eventName.includes("FLOOD") || 
+        parsed.eventName.includes("FIRE")
+      );
+
+      return `
+        <div class="telegram-alert-card ${isSender ? 'tx-card' : ''}">
+          <div class="tg-header">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div class="tg-title">${parsed.headerEmoji} <b>${parsed.title}</b></div>
+              <span class="tg-badge ${isSender ? 'sender' : (isUrgent ? 'urgent' : 'test')}">
+                ${isSender ? (pkt.mode === 'HARDWARE' ? 'HARDWARE TX' : 'SIMULATED TX') : (pkt.id || 'RX')}
+              </span>
+            </div>
+            <div class="tg-notified">
+              <span>👤</span> <b>Notified:</b> <span class="tg-target">${parsed.notified}</span>
+            </div>
+          </div>
+
+          <div class="tg-body">
+            ${parsed.camera ? `
+              <div class="tg-row">
+                <span class="tg-emoji">📷</span>
+                <b>Camera:</b>
+                <span class="tg-val tg-cam-badge">${escapeHtml(parsed.camera)}</span>
+              </div>` : ''}
+
+            <div class="tg-row">
+              <span class="tg-emoji">⚠️</span>
+              <b>Event:</b>
+              <span class="tg-val tg-event-name">${escapeHtml(parsed.eventName)}</span>
+            </div>
+
+            ${parsed.confidence ? `
+              <div class="tg-row">
+                <span class="tg-emoji">🎯</span>
+                <b>Confidence:</b>
+                <span class="tg-val tg-confidence">${escapeHtml(parsed.confidence)}</span>
+              </div>` : ''}
+
+            <div class="tg-row">
+              <span class="tg-emoji">⏰</span>
+              <b>Time:</b>
+              <span class="tg-val">${escapeHtml(parsed.timeStr)}</span>
+            </div>
+
+            <div class="tg-row">
+              <span class="tg-emoji">📍</span>
+              <b>Location:</b>
+              <span class="tg-val">${escapeHtml(parsed.location)}</span>
+            </div>
+
+            ${parsed.vehicles ? `
+              <div class="tg-row">
+                <span class="tg-emoji">🚗</span>
+                <b>Vehicles Involved:</b>
+                <span class="tg-val">${escapeHtml(parsed.vehicles)}</span>
+              </div>` : ''}
+
+            ${parsed.ambulances ? `
+              <div class="tg-row">
+                <span class="tg-emoji">🚑</span>
+                <b>Ambulances Needed:</b>
+                <span class="tg-val" style="color:#ef9a9a; font-weight:700;">${escapeHtml(parsed.ambulances)}</span>
+              </div>` : ''}
+
+            ${parsed.customMsg ? `
+              <div class="tg-row">
+                <span class="tg-emoji">💬</span>
+                <b>Notice:</b>
+                <span class="tg-val tg-custom-text">${escapeHtml(parsed.customMsg)}</span>
+              </div>` : ''}
+
+            ${(!isSender && pkt.image_url) ? `
+              <div class="tg-incident-image">
+                <img src="${escapeHtml(pkt.image_url)}" alt="Incident snapshot" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+                <div class="img-label">📸 Live Cam Snapshot &nbsp;·&nbsp; <span>AI DETECTED</span></div>
+              </div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // Render Feeds
+    // -------------------------------------------------------------------------
+    function renderSentFeed(logs) {
+      const feed = document.getElementById("txFeed");
+      // Strictly filter for outgoing BROADCAST events (exclude internal RECEIVE or CONNECTION events)
+      const broadcasts = (logs || []).filter(l => l.type === "BROADCAST");
+
+      if (!broadcasts || broadcasts.length === 0) {
+        feed.innerHTML = '<div class="empty-feed">No broadcast packets sent yet. Click a preset above to transmit.</div>';
+        return;
+      }
+
+      // Deduplicate broadcasts by payload and timestamp
+      const seen = new Set();
+      const uniqueBroadcasts = [];
+      for (const entry of broadcasts) {
+        const key = `${entry.timestamp}_${entry.payload || entry.message}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          uniqueBroadcasts.push(entry);
+        }
+      }
+
+      feed.innerHTML = uniqueBroadcasts.map(entry => formatTelegramCard(entry, true)).join("");
+    }
+
+    function renderReceivedFeed(packets) {
+      const feed = document.getElementById("rxFeed");
+
+      if (!packets || packets.length === 0) {
+        feed.innerHTML = `
+          <div class="empty-feed">
+            No emergency packets received yet.<br>
+            Send an alert from the <strong>Sender card</strong> to test receiver capture.
+          </div>
+        `;
+        return;
+      }
+
+      // Deduplicate received packets by payload and timestamp
+      const seen = new Set();
+      const uniquePackets = [];
+      for (const pkt of packets) {
+        const key = `${pkt.timestamp}_${pkt.payload}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          uniquePackets.push(pkt);
+        }
+      }
+
+      feed.innerHTML = uniquePackets.map(pkt => formatTelegramCard(pkt, false)).join("");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // -------------------------------------------------------------------------
+    // Trigger Presets
+    // -------------------------------------------------------------------------
+    let isBroadcasting = false;
+    async function triggerPreset(eventType, camId) {
+      if (isBroadcasting) return;
+      isBroadcasting = true;
+
+      const feedback = document.getElementById("senderFeedback");
+      feedback.style.color = "var(--muted)";
+      feedback.textContent = `Broadcasting ${eventType.toUpperCase()} over LoRa...`;
+
+      const vehicleInfo = eventType === "road_accident" ? {
+        vehicles_line: "1 x bike",
+        ambulances_line: "1-2"
+      } : null;
+
+      try {
+        const res = await fetch(`${API_BASE}/alerts/lora/broadcast`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event_type: eventType,
+            cam_id: camId === "CAM-02" ? 2 : 1,
+            location: "Bagmati Monitoring Zone",
+            vehicle_info: vehicleInfo
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const result = await res.json();
+        feedback.style.color = "var(--green)";
+        feedback.textContent = `✓ Packet transmitted over LoRa RF (${result.mode})!`;
+        
+        // Trigger siren immediately on client
+        triggerVisualSiren(6);
+        fetchLoRaTelemetry();
+      } catch (e) {
+        // Fallback simulation (manual preset has NO confidence; confidence is strictly for live cam detections)
+        let simulatedPayload = `[Sajag-LORA] 🚨 ALERT: ${eventType.toUpperCase().replace('_',' ')} | CAM: ${camId} | LOC: Bagmati Monitoring Zone | TIME: ${new Date().toLocaleTimeString()}`;
+        if (vehicleInfo) {
+          simulatedPayload += ` | VEHICLES: ${vehicleInfo.vehicles_line} | AMBULANCES: ${vehicleInfo.ambulances_line}`;
+        }
+        addLocalPacket(simulatedPayload);
+        feedback.style.color = "var(--green)";
+        feedback.textContent = `✓ Packet broadcast over LoRa simulation mesh!`;
+        triggerVisualSiren(6);
+      } finally {
+        setTimeout(() => { isBroadcasting = false; }, 1200);
+      }
+    }
+
+    async function triggerTestPing() {
+      const feedback = document.getElementById("senderFeedback");
+      feedback.style.color = "var(--muted)";
+      feedback.textContent = "Sending LoRa radio test ping...";
+
+      try {
+        const res = await fetch(`${API_BASE}/alerts/lora/test`, { method: "POST" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const result = await res.json();
+        feedback.style.color = "var(--green)";
+        feedback.textContent = `✓ Ping packet transmitted (${result.mode})`;
+        triggerVisualSiren(2);
+        fetchLoRaTelemetry();
+      } catch (e) {
+        const simulatedPayload = `[Sajag-LORA] 📡 TEST: Radio Grid Online @ ${new Date().toLocaleTimeString()}`;
+        addLocalPacket(simulatedPayload);
+        feedback.style.color = "var(--green)";
+        feedback.textContent = `✓ Test ping broadcast over simulated channel`;
+        triggerVisualSiren(2);
+      }
+    }
+
+    async function broadcastCustomMessage() {
+      const input = document.getElementById("customMsgInput");
+      const msg = input.value.trim();
+      const feedback = document.getElementById("senderFeedback");
+
+      if (!msg) {
+        feedback.style.color = "var(--red)";
+        feedback.textContent = "Please enter an alert message before broadcasting.";
+        return;
+      }
+
+      feedback.style.color = "var(--muted)";
+      feedback.textContent = "Broadcasting custom alert over 433 MHz...";
+
+      try {
+        const res = await fetch(`${API_BASE}/alerts/lora/broadcast`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const result = await res.json();
+        input.value = "";
+        feedback.style.color = "var(--green)";
+        feedback.textContent = `✓ Custom message broadcast over LoRa (${result.mode})`;
+        triggerVisualSiren(6);
+        fetchLoRaTelemetry();
+      } catch (e) {
+        const simulatedPayload = `[Sajag-LORA] ⚠️ BROADCAST: ${msg}`;
+        input.value = "";
+        addLocalPacket(simulatedPayload);
+        feedback.style.color = "var(--green)";
+        feedback.textContent = `✓ Custom alert transmitted to offline mesh (Local Mode)`;
+        triggerVisualSiren(6);
+      }
+    }
+
+    // Fallback local packet generator
+    function addLocalPacket(payload) {
+      localTotalSent++;
+      localTotalReceived++;
+      const timeStr = new Date().toLocaleTimeString();
+
+      const txEntry = {
+        type: "BROADCAST",
+        mode: "SIMULATED",
+        timestamp: timeStr,
+        payload: payload
+      };
+      localSentLogs.unshift(txEntry);
+
+      const rxEntry = {
+        id: `RX-${1000 + localTotalReceived}`,
+        timestamp: timeStr,
+        payload: payload,
+        rssi: -68,
+        rssi_label: "-68 dBm (Strong)",
+        snr: "+9.8 dB",
+        mode: "SIMULATED_RF"
+      };
+      localReceivedLogs.unshift(rxEntry);
+
+      handleOfflineFallback();
+    }
+
+    // -------------------------------------------------------------------------
+    // Receiver Card Actions
+    // -------------------------------------------------------------------------
+    async function triggerSirenTest() {
+      triggerVisualSiren(6);
+      try {
+        const res = await fetch(`${API_BASE}/alerts/lora/receiver/test-siren`, { method: "POST" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        fetchLoRaTelemetry();
+      } catch (e) {
+        const simulatedPayload = `[Sajag-LORA] 🚨 SIREN TEST: Community Alarm Test @ ${new Date().toLocaleTimeString()}`;
+        addLocalPacket(simulatedPayload);
+      }
+    }
+
+    async function clearReceiverLogs() {
+      _hwPackets = [];
+      _hwRxCount = 0;
+      if (_serialActive) {
+        document.getElementById("rxCount").textContent = 0;
+        renderReceivedFeed(_hwPackets);
+      }
+      try {
+        const res = await fetch(`${API_BASE}/alerts/lora/receiver/clear`, { method: "POST" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        fetchLoRaTelemetry();
+      } catch (e) {
+        localReceivedLogs = [];
+        localTotalReceived = 0;
+        handleOfflineFallback();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Reconfigure Port Form
+    // -------------------------------------------------------------------------
+    async function saveLoraConfig(evt) {
+      evt.preventDefault();
+      const port = document.getElementById("portInput").value.trim();
+      const baud = document.getElementById("baudSelect").value;
+      const feedback = document.getElementById("senderFeedback");
+
+      feedback.style.color = "var(--muted)";
+      feedback.textContent = `Connecting transmitter to ${port} @ ${baud} baud...`;
+
+      try {
+        const res = await fetch(`${API_BASE}/alerts/lora/config`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ port: port, baud_rate: parseInt(baud) })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const result = await res.json();
+        feedback.style.color = result.connected ? "var(--green)" : "#1a73e8";
+        feedback.textContent = result.connected 
+          ? `✓ Successfully connected to LoRa transmitter hardware on ${port}!`
+          : `Standby: Hardware not detected on ${port}. Operating in simulated broadcast mode.`;
+        fetchLoRaTelemetry();
+      } catch (e) {
+        feedback.style.color = "var(--muted)";
+        feedback.textContent = `Configured port: ${port} (${baud} baud)`;
+        document.getElementById("senderPortSummary").textContent = `${port} @ ${baud} baud`;
+      }
+    }
+
+    // Poll status every 2.5s
+    fetchLoRaTelemetry();
+    setInterval(fetchLoRaTelemetry, 2500);
+  </script>
+  <script src="authority.js"></script>
+</body>
+</html>
