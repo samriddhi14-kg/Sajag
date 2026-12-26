@@ -123,9 +123,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     if (data.cameras) {
                         data.cameras.forEach((cam) => {
+                            if (window.syncCameraToggle) window.syncCameraToggle(cam);
                             const badge = document.querySelector(`.camera-feed[data-camera-id="${cam.id}"] .camera-status-tag`);
                             if (badge) {
-                                badge.textContent = cam.online ? 'ACTIVE' : 'STANDBY';
+                                badge.textContent = cam.enabled === false ? 'OFF' : cam.online ? 'ACTIVE' : 'STANDBY';
                                 badge.className = `camera-alert camera-status-tag ${cam.online ? 'active' : 'standby'}`;
                                 if (cam.online) {
                                     badge.style.color = '#387352';
@@ -142,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         updateStatus();
         setInterval(updateStatus, 4000);
+        document.addEventListener('camera-switched', updateStatus);
     } else {
         const primaryCameraScreen = document.querySelector('.camera-feed[data-status="active"] .camera-screen');
         if (primaryCameraScreen) {

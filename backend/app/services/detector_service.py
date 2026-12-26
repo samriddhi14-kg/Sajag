@@ -13,13 +13,7 @@ from typing import Dict, Any, List, Optional, Tuple
 from app.utils.logger import get_logger
 from app.utils.exceptions import AppError
 
-# Try loading Ultralytics YOLO
-try:
-    from ultralytics import YOLO
-    YOLO_AVAILABLE = True
-except ImportError:
-    YOLO_AVAILABLE = False
-    YOLO = None
+# Ultralytics pulls in PyTorch (seconds to import), so it is only imported in load_model()
 
 # Import configuration
 try:
@@ -67,7 +61,9 @@ class MonkeyDetector:
         Returns:
             bool: True if model loaded successfully, False otherwise.
         """
-        if not YOLO_AVAILABLE:
+        try:
+            from ultralytics import YOLO
+        except ImportError:
             logger.error("Ultralytics library is not installed. Run 'pip install ultralytics'.")
             return False
 

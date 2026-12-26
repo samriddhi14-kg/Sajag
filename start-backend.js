@@ -20,7 +20,10 @@ const candidates = [
 ].filter(Boolean);
 
 const backendPython = candidates.find(candidate => {
-  const result = spawnSync(candidate, ['-c', 'import cv2, fastapi, uvicorn, ultralytics, supabase, serial, python_multipart'], {
+  // Only look the packages up: importing them here loads PyTorch twice and delays every start
+  const check = "import sys, importlib.util as u; sys.exit(any(u.find_spec(m) is None for m in "
+    + "('cv2', 'fastapi', 'uvicorn', 'ultralytics', 'supabase', 'serial', 'python_multipart')))";
+  const result = spawnSync(candidate, ['-c', check], {
     cwd: projectRoot,
     stdio: 'ignore',
   });

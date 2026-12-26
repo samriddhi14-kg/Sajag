@@ -52,6 +52,9 @@
       content: '';
       position: absolute;
       inset: 0;
+      padding: 0;
+      border-radius: 0;
+      backdrop-filter: none;
       background: rgba(0,0,0,.62);
       z-index: 5;
       pointer-events: none;
@@ -163,14 +166,13 @@
               <span class="camera-alert camera-status-tag" style="color:#387352">ACTIVE</span>
             </div>
             <button
-              class="cam-toggle-btn on"
+              class="cam-toggle-btn off"
               id="toggleBtn0"
               data-camera-id="0"
               data-enabled="true"
-              onclick="event.preventDefault(); toggleCamera(0)"
-              aria-label="Toggle CAM-01">
+              onclick="event.preventDefault(); toggleCamera(0)">
               <span class="cam-toggle-dot"></span>
-              <span class="cam-toggle-label">Camera On</span>
+              <span class="cam-toggle-label">Turn camera off</span>
             </button>
           </div>
         </a>
@@ -193,14 +195,13 @@
               <span class="camera-alert camera-status-tag" style="color:#387352">ACTIVE</span>
             </div>
             <button
-              class="cam-toggle-btn on"
+              class="cam-toggle-btn off"
               id="toggleBtn1"
               data-camera-id="1"
               data-enabled="true"
-              onclick="event.preventDefault(); toggleCamera(1)"
-              aria-label="Toggle CAM-02">
+              onclick="event.preventDefault(); toggleCamera(1)">
               <span class="cam-toggle-dot"></span>
-              <span class="cam-toggle-label">Camera On</span>
+              <span class="cam-toggle-label">Turn camera off</span>
             </button>
           </div>
         </a>
@@ -213,7 +214,6 @@
   // ── camera toggle ──────────────────────────────────────────────────────
   async function toggleCamera(cameraId) {
     const btn    = document.getElementById('toggleBtn' + cameraId);
-    const screen = document.getElementById('cameraScreen' + cameraId);
     if (!btn) return;
 
     const currentlyEnabled = btn.dataset.enabled === 'true';
@@ -228,8 +228,14 @@
       // Update button state
       btn.dataset.enabled = String(newEnabled);
       _applyCameraToggleUI(cameraId, newEnabled);
+      document.dispatchEvent(new Event('camera-switched'));
     } catch (e) {
       console.error('Camera toggle failed:', e);
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = 'Could not switch the camera. Is the backend running?';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
     } finally {
       btn.disabled = false;
     }
@@ -239,37 +245,27 @@
     const btn    = document.getElementById('toggleBtn' + cameraId);
     const screen = document.getElementById('cameraScreen' + cameraId);
     const label  = btn ? btn.querySelector('.cam-toggle-label') : null;
-    const imgEl  = screen ? screen.querySelector('.live-camera-stream') : null;
 
     if (btn) {
-      btn.classList.toggle('on',  enabled);
-      btn.classList.toggle('off', !enabled);
+      // Coloured by what the click does: red turns the camera off, green turns it on
+      btn.classList.toggle('off', enabled);
+      btn.classList.toggle('on',  !enabled);
     }
-    if (label) label.textContent = enabled ? 'Camera On' : 'Camera Off';
+    if (label) label.textContent = enabled ? 'Turn camera off' : 'Turn camera on';
     if (screen) {
       screen.classList.toggle('cam-off', !enabled);
-      // When re-enabled, force stream img to reload
-      if (enabled && imgEl) {
-        imgEl.src = '/api/video_feed?camera_id=' + cameraId + '&_t=' + Date.now();
-      }
     }
   }
 
-  // ── sync toggle state with /cameras/status on load ───────────────────
-  (async function syncInitialState() {
-    try {
-      const res = await fetch('/api/cameras/status');
-      if (!res.ok) return;
-      const data = await res.json();
-      (data.cameras || []).forEach(function(cam) {
-        const btn = document.getElementById('toggleBtn' + cam.id);
-        if (!btn) return;
-        const enabled = cam.enabled !== false;   // default true if field missing
-        btn.dataset.enabled = String(enabled);
-        _applyCameraToggleUI(cam.id, enabled);
-      });
-    } catch (_) { /* ignore */ }
-  })();
+  // ── authority.js calls this for each camera whenever it polls /cameras/status ──
+  function syncCameraToggle(cam) {
+    const btn = document.getElementById('toggleBtn' + cam.id);
+    if (!btn || btn.disabled) return;        // a click is being handled right now
+    const enabled = cam.enabled !== false;   // default true if field missing
+    if (btn.dataset.enabled === String(enabled)) return;
+    btn.dataset.enabled = String(enabled);
+    _applyCameraToggleUI(cam.id, enabled);
+  }
   </script>
 
   <script src="authority.js"></script>

@@ -11,6 +11,7 @@ import datetime
 import html
 import re
 import shutil
+import sys
 import uuid
 import numpy as np
 from typing import Optional, Dict, Any, List
@@ -34,7 +35,7 @@ logger = get_logger(__name__)
 router = APIRouter()
 
 # ============================================================================
-# Disaster Detection Model — loaded ONCE at module startup
+# Disaster Detection Model — loaded ONCE, in the background after startup
 # ============================================================================
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 # Suppress noisy OpenCV VideoCapture 'camera index out of range' error spam
@@ -45,7 +46,7 @@ except Exception:
     pass
 
 
-_disaster_model = None
+_disaster_model = None   # stays None until loaded and warmed up
 _disaster_class_names: Dict[int, str] = {}
 CONF_THRES           = float(os.getenv("CONFIDENCE_THRESHOLD", "0.40"))
 DEBOUNCE_FRAMES      = 3     # consecutive positives needed before alert fires
@@ -92,22 +93,34 @@ def _load_disaster_model() -> None:
 
     try:
         logger.info(f"Loading disaster detection model from: {model_path}")
-        _disaster_model = YOLO(model_path)
-        names = getattr(_disaster_model, "names", {})
+        model = YOLO(model_path)
+        names = getattr(model, "names", {})
         if isinstance(names, list):
             _disaster_class_names = {i: n for i, n in enumerate(names)}
         elif isinstance(names, dict):
             _disaster_class_names = {int(k): str(v) for k, v in names.items()}
         # The first inference does one-off setup that takes seconds (far longer on a busy
         # CPU). Do it now so it cannot delay the first alert once a camera is streaming.
-        _disaster_model(np.zeros((720, 1280, 3), dtype=np.uint8), verbose=False)
+        model(np.zeros((720, 1280, 3), dtype=np.uint8), verbose=False)
+        _disaster_model = model
         logger.info(f"Disaster model loaded. Classes: {_disaster_class_names}")
     except Exception as exc:
         logger.error(f"Failed to load disaster model: {exc}")
         _disaster_model = None
 
 
-_load_disaster_model()
+_model_thread: Optional[threading.Thread] = None
+_model_thread_lock = threading.Lock()
+
+
+def start_model_loading() -> None:
+    """Loads the model on its own thread (once), so live video never waits for it."""
+    global _model_thread
+    with _model_thread_lock:
+        if _model_thread is None:
+            _model_thread = threading.Thread(target=_load_disaster_model, daemon=True, name="ModelLoader")
+            _model_thread.start()
+
 
 # Global inference lock — prevents two camera threads from running YOLO simultaneously
 _inference_lock = threading.Lock()
@@ -589,6 +602,29 @@ def get_analytics():
 # Inference thread: runs YOLO asynchronously → never blocks the camera thread
 # Result is shared via locks; annotations overlay the latest result on every frame
 # ============================================================================
+def _open_camera(camera_id: int) -> Optional[cv2.VideoCapture]:
+    """
+    Opens a camera at 720p and returns it, or None if it is missing or gives no picture.
+    Windows: Media Foundation starts faster and at a higher frame rate than DirectShow,
+    which remains the fallback for webcams that only work there.
+    """
+    backends = [cv2.CAP_MSMF, cv2.CAP_DSHOW] if sys.platform == "win32" else [cv2.CAP_ANY]
+    for backend in backends:
+        cap = cv2.VideoCapture(camera_id, backend)
+        if cap.isOpened():
+            if backend != cv2.CAP_MSMF:   # Media Foundation picks its own fast format
+                cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
+            cap.set(cv2.CAP_PROP_FRAME_WIDTH,  1280)
+            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+            if backend != cv2.CAP_MSMF:
+                cap.set(cv2.CAP_PROP_FPS,          30)
+                cap.set(cv2.CAP_PROP_BUFFERSIZE,   1)  # keep buffer tiny → minimal latency
+            if cap.read()[0]:
+                return cap
+        cap.release()
+    return None
+
+
 class CameraStreamManager:
     """
     Thread-safe, dual-thread camera manager.
@@ -612,16 +648,18 @@ class CameraStreamManager:
         self._online_status: Dict[int, bool]             = {}
         self._latest_disaster: Dict[int, Dict[str, Any]] = {}
         self._disabled:        Dict[int, bool]             = {}   # True = user turned camera off
+        self._wake_events:     Dict[int, threading.Event]  = {}   # set when a camera is switched on or off
         self._init_lock = threading.Lock()
 
     # ------------------------------------------------------------------
-    def _create_standby_frame(self, camera_id: int) -> bytes:
+    def _create_standby_frame(self, camera_id: int,
+                              message: str = "Starting camera...") -> bytes:
         img = np.zeros((720, 1280, 3), dtype=np.uint8)
         img[:] = (24, 28, 26)
         cam_label = "Laptop Camera (Index 0)" if camera_id == 0 else "External USB Webcam (Index 1)"
         cv2.putText(img, f"CAM-0{camera_id + 1} - {cam_label}",
                     (60, 320), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (255, 255, 255), 2, cv2.LINE_AA)
-        cv2.putText(img, "Status: Standby / Waiting for connection...",
+        cv2.putText(img, f"Status: {message}",
                     (60, 375), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (120, 180, 150), 2, cv2.LINE_AA)
         cv2.putText(img, f"Bagmati Monitoring Grid - {time.strftime('%Y-%m-%d %H:%M:%S')}",
                     (60, 430), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (160, 165, 160), 1, cv2.LINE_AA)
@@ -696,34 +734,42 @@ class CameraStreamManager:
         cap = None
         consecutive_errors = 0
 
+        wake = self._wake_events[camera_id]
+
         while not self._stop_events[camera_id].is_set():
+            wake.clear()   # cleared before the check below, so a later switch is never missed
+
+            # ---- switched off: release the device (its light goes out) until switched on ----
+            if not self.is_camera_enabled(camera_id):
+                if cap is not None:
+                    cap.release()
+                    cap = None
+                    logger.info(f"[CamThread {camera_id}] switched off, camera released.")
+                self._online_status[camera_id] = False
+                consecutive_errors = 0
+                with self._jpeg_locks[camera_id]:
+                    self._latest_jpeg[camera_id] = self._create_standby_frame(camera_id)
+                wake.wait()
+                continue
+
             # ---- open / reconnect ----
             if cap is None or not cap.isOpened():
                 try:
-                    cap = cv2.VideoCapture(camera_id, cv2.CAP_DSHOW)
-                    if not cap.isOpened():
-                        cap = cv2.VideoCapture(camera_id)
+                    cap = _open_camera(camera_id)
                 except Exception as e:
                     logger.debug(f"[CamThread {camera_id}] open error: {e}")
                     cap = None
 
                 if cap and cap.isOpened():
-                    try:
-                        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
-                        cap.set(cv2.CAP_PROP_FRAME_WIDTH,  1280)
-                        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-                        cap.set(cv2.CAP_PROP_FPS,          30)
-                        cap.set(cv2.CAP_PROP_BUFFERSIZE,   1)  # keep buffer tiny → minimal latency
-                    except Exception:
-                        pass
                     self._online_status[camera_id] = True
                     consecutive_errors = 0
                     logger.info(f"[CamThread {camera_id}] camera connected.")
                 else:
                     self._online_status[camera_id] = False
                     with self._jpeg_locks[camera_id]:
-                        self._latest_jpeg[camera_id] = self._create_standby_frame(camera_id)
-                    time.sleep(5.0)  # wait 5s before retrying — avoids OpenCV error spam
+                        self._latest_jpeg[camera_id] = self._create_standby_frame(
+                            camera_id, "Camera not found, retrying...")
+                    wake.wait(5.0)  # wait 5s before retrying, or less if the camera is switched
                     continue
 
             # ---- read ----
@@ -943,6 +989,7 @@ class CameraStreamManager:
             self._result_locks[camera_id] = threading.Lock()
             self._jpeg_locks[camera_id]   = threading.Lock()
             self._stop_events[camera_id]  = threading.Event()
+            self._wake_events[camera_id]  = threading.Event()
             self._online_status[camera_id] = False
             self._latest_frame[camera_id]  = None
             self._latest_jpeg[camera_id]   = self._create_standby_frame(camera_id)
@@ -954,12 +1001,12 @@ class CameraStreamManager:
             self._cam_threads[camera_id] = ct
             ct.start()
 
-            # inference thread (only if model is loaded)
-            if _disaster_model is not None:
-                it = threading.Thread(target=self._inference_worker, args=(camera_id,),
-                                      daemon=True, name=f"InfThread_{camera_id}")
-                self._inf_threads[camera_id] = it
-                it.start()
+            # inference thread (waits by itself until the model has loaded)
+            start_model_loading()
+            it = threading.Thread(target=self._inference_worker, args=(camera_id,),
+                                  daemon=True, name=f"InfThread_{camera_id}")
+            self._inf_threads[camera_id] = it
+            it.start()
 
     def _clear_detection_state(self, camera_id: int) -> None:
         """Forgets the pending frame and overlay so nothing stale is analysed or drawn."""
@@ -969,9 +1016,12 @@ class CameraStreamManager:
             self._last_result[camera_id] = None
 
     def set_camera_enabled(self, camera_id: int, enabled: bool) -> None:
-        """Enable or disable a camera (frontend toggle). Thread-safe."""
+        """Switch a camera on or off (frontend toggle). Thread-safe."""
         with self._init_lock:
             self._disabled[camera_id] = not enabled
+            wake = self._wake_events.get(camera_id)
+        if wake:
+            wake.set()
 
     def is_camera_enabled(self, camera_id: int) -> bool:
         return not self._disabled.get(camera_id, False)
@@ -1096,7 +1146,7 @@ async def enable_camera(camera_id: int):
 
 @router.post("/cameras/{camera_id}/disable", summary="Disable a camera", tags=["Live Feed"])
 async def disable_camera(camera_id: int):
-    """Disable a camera so it stops sending a live stream (shows an off-screen)."""
+    """Switch a camera off: releases the device and stops its detection and alerts."""
     if camera_id not in (0, 1):
         raise HTTPException(status_code=404, detail="Unknown camera ID")
     camera_stream_manager.set_camera_enabled(camera_id, False)

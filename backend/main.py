@@ -15,6 +15,7 @@ import sys
 import time
 import signal
 import cv2
+from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Optional, Dict, Any
 
@@ -378,9 +379,18 @@ class KhetRakshakApp:
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from app.routes.api import router as api_router
+from app.routes.api import router as api_router, start_model_loading
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Load the model in the background so the cameras can stream straight away
+    start_model_loading()
+    yield
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="KhetRakshak Backend API",
     description="AI-Powered Crop & Monkey Defense Control System Backend",
     version="1.0.0"
