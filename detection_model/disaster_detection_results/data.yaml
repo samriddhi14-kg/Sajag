@@ -1,0 +1,10 @@
+path: /kaggle/working/dataset
+train: images/train
+val: images/test
+test: images/test
+names:
+  0: bike_accident
+  1: bus_accident
+  2: car_accident
+  3: forest_fire
+  4: landslide

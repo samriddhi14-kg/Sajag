@@ -1,7 +1,10 @@
-path: /content/data
-train: train/images
-val: validation/images
-nc: 2
+path: /kaggle/working/dataset
+train: images/train
+val: images/test
+test: images/test
 names:
-- Monkey
-- Not monkey
+  0: bike_accident
+  1: bus_accident
+  2: car_accident
+  3: forest_fire
+  4: landslide

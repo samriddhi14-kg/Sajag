@@ -522,6 +522,17 @@ def get_detections(limit: int = Query(default=50, ge=1, le=200)):
 
 
 @router.get(
+    "/detections/live",
+    status_code=status.HTTP_200_OK,
+    summary="Get Live Camera Detection Records",
+    tags=["Detection"],
+)
+def get_live_camera_detections(limit: int = Query(default=50, ge=1, le=200)):
+    """Return local live-camera events without waiting on the remote history store."""
+    return {"detections": get_camera_detections(limit=limit)}
+
+
+@router.get(
     "/detections/{detection_id}/image",
     status_code=status.HTTP_200_OK,
     summary="Get Stored Camera Detection Image",

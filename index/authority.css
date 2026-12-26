@@ -33,5 +33,5 @@
 
 
 /* Prevent flash/layout shift before authority.js runs */
-.header-area,.header-bell,.sidebar-footer,.sidebar-caption,.authority-page-heading .eyebrow,.authority-page-heading .coverage-status,.authority-brand b,.authority-brand small,.authority-sidebar nav a[href='resource-mapping.html'],.authority-sidebar nav a[href='available-resources.html'],.authority-sidebar nav a[href='camera-alert-emails.html'],.authority-sidebar nav a[href='lora-alerts.html']{display:none!important}
+.header-area,.header-bell,.sidebar-footer,.sidebar-caption,.authority-page-heading .eyebrow,.authority-page-heading .coverage-status,.authority-brand b,.authority-brand small{display:none!important}
 

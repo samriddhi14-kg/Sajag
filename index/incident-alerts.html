@@ -345,7 +345,7 @@
         async function refreshCameraDetections() {
             const apiBase = window.SAJAG_API_BASE_URL || window.location.origin;
             try {
-                const response = await fetch(`${apiBase.replace(/\/$/, '')}/api/detections?limit=100`, {
+                const response = await fetch(`${apiBase.replace(/\/$/, '')}/api/detections/live?limit=100`, {
                     cache: 'no-store',
                     headers: { Accept: 'application/json' },
                 });
@@ -385,6 +385,8 @@
         }
         if (cachedDetections !== null || savedReports.length > 0) {
             showAlerts();
+        } else {
+            showAlerts('Connecting to the incident service. Retrying automatically...');
         }
 
         search.addEventListener('input', filterAlerts);

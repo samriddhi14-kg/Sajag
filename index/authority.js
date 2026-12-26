@@ -12,23 +12,43 @@ document.addEventListener('DOMContentLoaded', () => {
         document.head.appendChild(fontLink);
     }
 
-    // Keep authority sidebar clean: remove resource-mapping, available-resources, and legacy links
+    document.querySelectorAll('.authority-sidebar nav').forEach((nav) => {
+        const findLink = (href) => nav.querySelector(`a[href="${href}"]`);
+        const addLink = (href, label, before) => {
+            if (findLink(href)) return;
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = label;
+            if (before) nav.insertBefore(link, before);
+            else nav.appendChild(link);
+        };
+
+        const incidentAlerts = findLink('incident-alerts.html');
+        const incidentHistory = findLink('incident-history.html');
+        const divider = nav.querySelector('.sidebar-rule');
+        const profile = findLink('authority-profile.html');
+        const settings = findLink('authority-settings.html');
+
+        addLink(
+            'live-map.html',
+            'Live Map',
+            incidentAlerts ? incidentAlerts.nextSibling : incidentHistory
+        );
+        addLink('resource-mapping.html', 'Resource Mapping', divider || profile || settings);
+        addLink('available-resources.html', 'Available Resources', divider || profile || settings);
+        addLink('camera-alert-emails.html', 'Alert Emails', profile || settings);
+        addLink('lora-alerts.html', 'LoRa Offline Alert', profile || settings);
+    });
+
     document.querySelectorAll('.authority-sidebar nav a').forEach((link) => {
-        const href = link.getAttribute('href') || '';
-        if (
-            href === 'resource-mapping.html' ||
-            href === 'available-resources.html' ||
-            href === 'camera-alert-emails.html' ||
-            href === 'lora-alerts.html'
-        ) {
-            link.remove();
-            return;
-        }
         if (link.getAttribute('href') === window.location.pathname.split('/').pop()) {
             link.classList.add('active');
         }
     });
-    document.querySelectorAll('.sidebar-footer, .sidebar-caption, .header-area, .header-bell, .authority-page-heading .eyebrow, .authority-page-heading p, .authority-page-heading .coverage-status').forEach((el) => el.remove());
+    document.querySelectorAll('.sidebar-footer, .sidebar-caption, .header-area, .header-bell, .authority-page-heading .eyebrow, .authority-page-heading p, .authority-page-heading .coverage-status').forEach((el) => {
+        if (el.classList.contains('sidebar-footer') && el.querySelector('#syncTime')) return;
+        el.remove();
+    });
 
     document.title = document.title.replace(/Rakshak/g, 'Sajag');
     const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

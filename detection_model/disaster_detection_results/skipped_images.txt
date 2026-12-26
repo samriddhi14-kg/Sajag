@@ -1,0 +1,149 @@
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bike_accident/images - 2026-09-20T112401.014.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bike_accident/images - 2026-09-20T112422.636.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images (53).jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images (6).jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images (70).jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images (79).jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images (90).jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T123932.582.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T123951.380.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T123952.600.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T123958.743.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124000.368.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124002.406.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124004.449.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124006.492.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124008.135.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124008.953.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124018.763.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/images - 2026-09-20T124026.104.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_114_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_130_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_133_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_140_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_147_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_180_newindianexpress_2F2026-02-23_2Ftgjla5nt_2F202602233684035.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_190_636d18509c7e80680e0ac7bbjpeg.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_19_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_209_11111.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_217_5ANJW6M2QRN7POFZAENVQF5CJU.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_264_61168bb4b24649b29eb6be3d101fb653_18.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_273_31326-bus_252520accident-20171028105412.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_307_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_38_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_428_636a22ff9c7e80680e0417c1jpeg.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_47_images.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_491_recovering-a-truck-that-went-over-the-side-of-a-mountain-road-in-nepal-DC2MC6.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_496_Narayangadh-Butwal-Road-Under-Construction-5-1024x683-1.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_504_nepal.jpg.webp	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_62_default.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/bus_accident/imgi_73_default.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/car_accident/images - 2026-09-20T114858.776.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/car_accident/images - 2026-09-20T114913.067.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/road_accident/road_accident/car_accident/images - 2026-09-20T114915.115.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/Screenshot 2026-09-17 at 11.25.39.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/Screenshot 2026-09-17 at 11.26.11.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/Screenshot 2026-09-18 at 11.25.05.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1007416476-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1022258772-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1126875901-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1139186154-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1153372674-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1153372732-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1167988591-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1186505802-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1196712765-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1198949688-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1259223992-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1271634077-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1271651157-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1281389627-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1281740218-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1329940102-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1331110821-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1331110857-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1332531910-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1334503845-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1334503869-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1334503919-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1334504003-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1338581127-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1338581892-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1338581913-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1340128035-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1340128088-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1340128732-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1340131484-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1351737193-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1390905863-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-139987703-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1411016247-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1411822224-640x640.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1411831360-640x640.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1475133456-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1475133460-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1475133632-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1475133655-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1480387373-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1494679897-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1499812864-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1680651757-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-1680654591-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-172486103-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-176015153-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-177779959-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-181856527-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2044636928-640x640.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2107198760-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2144802313-640x640.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2152689536-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2163794784-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2167317988-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2174463181-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2177232257-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2177233522-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2177234355-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2177234453-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2177234478-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2177236073-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2185364415-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2215292955-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2233196994-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2237262697-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2253905715-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2262977518-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2267255623-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2270963706-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2272180574-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2280212415-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2289682019-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-2293213185-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-475916426-640x640.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-497430461-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-537675921-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-578530786-640x640.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-843737940-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-875124988-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-875677540-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-894550630-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-960031532-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/forest_fire/forest_fire/istockphoto-960031542-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 053959.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 054041.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 054746.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 054751.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 054825.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 054918.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 055029.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 055038.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 055111.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-17 055230.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-18 113351.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/Screenshot 2026-09-18 113359.png	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/gettyimages-1301252345-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/gettyimages-1438591602-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/gettyimages-1438878980-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/gettyimages-1438879017-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/gettyimages-2274587687-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/gettyimages-627299246-612x612.jpg	SAM 3 found nothing
+/kaggle/input/datasets/prince7kc/locus-disaster-detection/landslide/landslide/landslide/gettyimages-997679398-612x612.jpg	SAM 3 found nothing

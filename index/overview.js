@@ -30,7 +30,7 @@
 
     async function getCameraDetections() {
         const apiBase = window.SAJAG_API_BASE_URL || window.location.origin;
-        const response = await fetch(`${apiBase.replace(/\/$/, '')}/api/detections?limit=100`, {
+        const response = await fetch(`${apiBase.replace(/\/$/, '')}/api/detections/live?limit=100`, {
             cache: 'no-store',
             headers: { Accept: 'application/json' },
         });
@@ -152,15 +152,9 @@
     }
 
     let lastOverviewSignature = null;
+    let refreshInProgress = false;
 
-    async function refreshOverview() {
-        const alerts = getCitizenReports();
-        try {
-            alerts.push(...await getCameraDetections());
-        } catch (error) {
-            console.warn('Unable to refresh overview camera detections:', error);
-        }
-
+    function renderOverview(alerts) {
         alerts.sort((left, right) => timestamp(right) - timestamp(left));
         const signature = alerts.map(a => `${a.id}:${a.status}:${a.createdAt}`).join('|');
         if (signature === lastOverviewSignature) return;
@@ -179,7 +173,22 @@
         alerts.slice(0, 4).forEach(alert => alertList.appendChild(renderAlert(alert)));
     }
 
+    async function refreshOverview() {
+        if (refreshInProgress) return;
+        refreshInProgress = true;
+        const alerts = getCitizenReports();
+        renderOverview(alerts);
+        try {
+            alerts.push(...await getCameraDetections());
+        } catch (error) {
+            console.warn('Unable to refresh overview camera detections:', error);
+        } finally {
+            refreshInProgress = false;
+        }
+        renderOverview(alerts);
+    }
+
     updateOverviewTimestamp();
     refreshOverview();
-    window.setInterval(refreshOverview, 15000);
+    window.setInterval(refreshOverview, 5000);
 })();
