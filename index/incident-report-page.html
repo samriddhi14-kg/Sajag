@@ -34,13 +34,97 @@
         .confirmation-actions .confirmation-secondary-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
         .confirmation-actions .confirmation-secondary-link:hover { border-color: var(--crimson); color: var(--crimson); background: #fffaf7; }
 
+        /* ── live camera capture ────────────────────────────────────── */
+        .camera-capture-box {
+            border: 1px solid var(--sj-border, #DCD7CE);
+            border-radius: 8px;
+            background: var(--sj-bg, #F3F1EC);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .camera-capture-placeholder {
+            text-align: center;
+            padding: 20px 12px;
+        }
+        .camera-capture-placeholder strong {
+            display: block;
+            font-size: 14.5px;
+            color: var(--sj-ink, #1C2120);
+            margin-bottom: 4px;
+        }
+        .camera-capture-placeholder small {
+            display: block;
+            font-size: 12.5px;
+            color: var(--sj-ink-muted, #5A6260);
+            margin-bottom: 14px;
+        }
+        .camera-viewfinder-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #141817;
+            border: 1px solid var(--sj-border-strong, #C4BEB3);
+            aspect-ratio: 4 / 3;
+        }
+        .camera-viewfinder-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .camera-controls[hidden],
+        .camera-viewfinder-wrap[hidden],
+        .camera-capture-placeholder[hidden] {
+            display: none !important;
+        }
+        .camera-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cam-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 18px;
+            border-radius: 6px;
+            border: 1px solid var(--sj-border-strong, #C4BEB3);
+            background: var(--sj-surface, #FFFFFF);
+            color: var(--sj-ink, #1C2120);
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .15s ease, border-color .15s ease;
+        }
+        .cam-btn:hover {
+            background: var(--sj-surface-alt, #E8E4DC);
+        }
+        .cam-btn.primary {
+            background: var(--sj-primary, #1F4A3E);
+            border-color: var(--sj-primary, #1F4A3E);
+            color: #FFFFFF;
+        }
+        .cam-btn.primary:hover {
+            background: var(--sj-primary-hover, #16382E);
+            border-color: var(--sj-primary-hover, #16382E);
+        }
+        .cam-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
         /* ── file preview strip ─────────────────────────────────────── */
         .file-preview-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-        .file-preview-item { position: relative; width: 80px; height: 80px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #f5f1e7; display: flex; align-items: center; justify-content: center; }
-        .file-preview-item img, .file-preview-item video { width: 100%; height: 100%; object-fit: cover; }
-        .file-preview-item .file-icon { font-size: 28px; }
-        .file-preview-item .file-remove { position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
-        .file-preview-item .file-name { position: absolute; bottom: 0; left: 0; right: 0; padding: 2px 4px; background: rgba(0,0,0,.45); color: #fff; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .file-preview-item { position: relative; width: 104px; height: 84px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #f5f1e7; display: flex; align-items: center; justify-content: center; }
+        .file-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+        .file-preview-item .file-remove { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+        .file-preview-item .file-name { position: absolute; bottom: 0; left: 0; right: 0; padding: 2px 5px; background: rgba(0,0,0,.55); color: #fff; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         /* ── submit button states ───────────────────────────────────── */
         .submit-btn.loading { opacity: .7; pointer-events: none; }
@@ -128,15 +212,25 @@
                     <div class="incident-heading">
                         <h2>Evidence</h2>
                     </div>
-                    <p class="incident-intro">Photos or videos help response teams understand the situation faster.</p>
-                    <div class="upload-box incident-upload" id="uploadBox">
-                        <input type="file" id="evidence" accept="image/*,video/*" multiple aria-label="Add incident photos or videos">
-                        <span class="upload-symbol" aria-hidden="true">+</span>
-                        <strong>Add photos or videos</strong>
-                        <small>Optional &middot; JPG, PNG or MP4</small>
+                    <p class="incident-intro">Take a live photo using your camera. Gallery uploads are not allowed.</p>
+                    <div class="camera-capture-box" id="cameraCaptureBox">
+                        <div class="camera-capture-placeholder" id="cameraPlaceholder">
+                            <strong>Live camera photos required</strong>
+                            <small id="photoCountLabel">At least 5 live photos required (0 / 5 taken)</small>
+                            <button type="button" class="cam-btn primary" id="openCameraBtn">Open camera</button>
+                        </div>
+                        <div class="camera-viewfinder-wrap" id="viewfinderWrap" hidden>
+                            <video id="cameraVideo" autoplay playsinline muted></video>
+                        </div>
+                        <div class="camera-controls" id="cameraControls" hidden>
+                            <button type="button" class="cam-btn primary" id="takePhotoBtn">Take photo (0 / 5)</button>
+                            <button type="button" class="cam-btn" id="switchCameraBtn">Switch camera</button>
+                            <button type="button" class="cam-btn" id="closeCameraBtn">Close camera</button>
+                        </div>
+                        <canvas id="captureCanvas" hidden></canvas>
                     </div>
                     <div class="file-preview-strip" id="filePreviewStrip"></div>
-                    <div class="upload-error" id="uploadError">Could not upload evidence files. The report was still saved — please try again later.</div>
+                    <div class="upload-error" id="uploadError"></div>
                 </div>
 
                 <div class="incident-note"><span>✓</span> Your report will be routed to the nearest relevant authority for review.</div>
@@ -176,76 +270,170 @@
     <script src="identity.js"></script>
     <script>
     (function () {
-        // ── file preview strip ──────────────────────────────────────────
-        var evidenceInput  = document.getElementById('evidence');
-        var previewStrip   = document.getElementById('filePreviewStrip');
-        var selectedFiles  = [];   // DataTransfer-based file list
+        var MIN_PHOTOS = 5;
+        var MAX_PHOTOS = 10;
+        var openCameraBtn   = document.getElementById('openCameraBtn');
+        var takePhotoBtn    = document.getElementById('takePhotoBtn');
+        var switchCameraBtn = document.getElementById('switchCameraBtn');
+        var closeCameraBtn  = document.getElementById('closeCameraBtn');
+        var placeholder     = document.getElementById('cameraPlaceholder');
+        var photoCountLabel = document.getElementById('photoCountLabel');
+        var viewfinderWrap  = document.getElementById('viewfinderWrap');
+        var cameraControls  = document.getElementById('cameraControls');
+        var videoEl         = document.getElementById('cameraVideo');
+        var canvasEl        = document.getElementById('captureCanvas');
+        var previewStrip    = document.getElementById('filePreviewStrip');
+        var errorEl         = document.getElementById('uploadError');
 
-        function addSelectedFiles() {
-            // Merge new selections into existing list
-            Array.from(evidenceInput.files).forEach(function (f) {
-                if (!selectedFiles.some(function (e) { return e.name === f.name && e.size === f.size; })) {
-                    selectedFiles.push(f);
-                }
-            });
-            renderPreviews();
+        var activeStream    = null;
+        var facingMode      = 'environment';
+        var capturedPhotos  = [];   // [{ blob, name, capturedAt }]
+
+        function updatePhotoCounters() {
+            var count = capturedPhotos.length;
+            if (photoCountLabel) {
+                photoCountLabel.textContent = count >= MIN_PHOTOS
+                    ? count + ' live photos taken (ready to submit)'
+                    : 'At least ' + MIN_PHOTOS + ' live photos required (' + count + ' / ' + MIN_PHOTOS + ' taken)';
+            }
+            if (takePhotoBtn) {
+                takePhotoBtn.textContent = count >= MIN_PHOTOS
+                    ? 'Take photo (' + count + ' taken)'
+                    : 'Take photo (' + count + ' / ' + MIN_PHOTOS + ')';
+            }
         }
-        evidenceInput.addEventListener('change', addSelectedFiles);
-        if (evidenceInput.files.length) addSelectedFiles();   // chosen before this script ran
+
+        function showError(msg) {
+            errorEl.textContent = msg;
+            errorEl.classList.add('visible');
+        }
+
+        function clearError() {
+            errorEl.textContent = '';
+            errorEl.classList.remove('visible');
+        }
+
+        function stopCamera() {
+            if (activeStream) {
+                activeStream.getTracks().forEach(function (track) { track.stop(); });
+                activeStream = null;
+            }
+            if (videoEl) videoEl.srcObject = null;
+            viewfinderWrap.hidden = true;
+            cameraControls.hidden = true;
+            placeholder.hidden = false;
+        }
+
+        async function startCamera() {
+            clearError();
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showError('Camera access is not supported in this browser. Please use a browser with camera support.');
+                return;
+            }
+            if (capturedPhotos.length >= MAX_PHOTOS) {
+                showError('You can attach up to ' + MAX_PHOTOS + ' live photos.');
+                return;
+            }
+            stopCamera();
+            try {
+                var stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: false
+                });
+                activeStream = stream;
+                videoEl.srcObject = stream;
+                placeholder.hidden = true;
+                viewfinderWrap.hidden = false;
+                cameraControls.hidden = false;
+            } catch (err) {
+                console.error('Camera open error:', err);
+                showError('Could not open camera. Please allow camera permission and try again.');
+            }
+        }
+
+        function capturePhoto() {
+            clearError();
+            if (!activeStream || !videoEl.videoWidth) {
+                showError('Camera is not ready yet. Please wait a moment and try again.');
+                return;
+            }
+            if (capturedPhotos.length >= MAX_PHOTOS) {
+                showError('Maximum of ' + MAX_PHOTOS + ' photos reached.');
+                return;
+            }
+            var w = videoEl.videoWidth;
+            var h = videoEl.videoHeight;
+            canvasEl.width = w;
+            canvasEl.height = h;
+            var ctx = canvasEl.getContext('2d');
+            ctx.drawImage(videoEl, 0, 0, w, h);
+
+            var capturedAt = new Date().toISOString();
+            var labelTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            canvasEl.toBlob(function (blob) {
+                if (!blob) {
+                    showError('Failed to capture photo. Please try again.');
+                    return;
+                }
+                var filename = 'live_' + Date.now() + '_' + (capturedPhotos.length + 1) + '.jpg';
+                capturedPhotos.push({ blob: blob, name: filename, capturedAt: capturedAt, label: labelTime });
+                renderPreviews();
+                if (capturedPhotos.length >= MAX_PHOTOS) {
+                    stopCamera();
+                }
+            }, 'image/jpeg', 0.88);
+        }
 
         function renderPreviews() {
-            previewStrip.innerHTML = '';
-            selectedFiles.forEach(function (file, idx) {
+            previewStrip.replaceChildren();
+            capturedPhotos.forEach(function (photo, idx) {
                 var item = document.createElement('div');
                 item.className = 'file-preview-item';
 
-                if (file.type.startsWith('image/')) {
-                    var img = document.createElement('img');
-                    img.src = URL.createObjectURL(file);
-                    img.onload = function () { URL.revokeObjectURL(img.src); };
-                    item.appendChild(img);
-                } else if (file.type.startsWith('video/')) {
-                    var vid = document.createElement('video');
-                    vid.src = URL.createObjectURL(file);
-                    vid.muted = true;
-                    item.appendChild(vid);
-                } else {
-                    var ico = document.createElement('span');
-                    ico.className = 'file-icon';
-                    ico.style.cssText = 'font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink-soft);';
-                    ico.textContent = 'FILE';
-                    item.appendChild(ico);
-                }
+                var img = document.createElement('img');
+                img.src = URL.createObjectURL(photo.blob);
+                img.alt = 'Captured photo ' + (idx + 1);
+                img.onload = function () { URL.revokeObjectURL(img.src); };
+                item.appendChild(img);
 
                 var nameEl = document.createElement('span');
                 nameEl.className = 'file-name';
-                nameEl.textContent = file.name;
+                nameEl.textContent = photo.label || photo.name;
                 item.appendChild(nameEl);
 
                 var removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
                 removeBtn.className = 'file-remove';
                 removeBtn.textContent = '\u00D7';
-                removeBtn.setAttribute('aria-label', 'Remove ' + file.name);
-                (function (i) {
-                    removeBtn.addEventListener('click', function () {
-                        selectedFiles.splice(i, 1);
-                        renderPreviews();
-                    });
-                })(idx);
+                removeBtn.setAttribute('aria-label', 'Remove photo ' + (idx + 1));
+                removeBtn.addEventListener('click', function () {
+                    capturedPhotos.splice(idx, 1);
+                    renderPreviews();
+                });
                 item.appendChild(removeBtn);
 
                 previewStrip.appendChild(item);
             });
+            updatePhotoCounters();
         }
 
+        openCameraBtn.addEventListener('click', startCamera);
+        takePhotoBtn.addEventListener('click', capturePhoto);
+        closeCameraBtn.addEventListener('click', stopCamera);
+        switchCameraBtn.addEventListener('click', function () {
+            facingMode = facingMode === 'environment' ? 'user' : 'environment';
+            startCamera();
+        });
+        window.addEventListener('pagehide', stopCamera);
+        window.addEventListener('beforeunload', stopCamera);
+
         // ── form submit ─────────────────────────────────────────────────
-        var form       = document.getElementById('incidentForm');
-        var submitBtn  = form.querySelector('.submit-btn');
-        var errorEl    = document.getElementById('uploadError');
+        var form      = document.getElementById('incidentForm');
+        var submitBtn = form.querySelector('.submit-btn');
 
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
+            clearError();
 
             var incidentType = document.getElementById('incidentType');
             var incidentTime = document.getElementById('incidentTime');
@@ -257,16 +445,25 @@
                 return;
             }
 
+            if (capturedPhotos.length < MIN_PHOTOS) {
+                showError('Please take at least ' + MIN_PHOTOS + ' live photos before submitting (' + capturedPhotos.length + ' / ' + MIN_PHOTOS + ' taken).');
+                return;
+            }
+
+            stopCamera();
             submitBtn.classList.add('loading');
             submitBtn.textContent = 'Uploading\u2026';
-            errorEl.classList.remove('visible');
 
             var fd = new FormData();
-            fd.append('incident_type', incidentType.value);
-            fd.append('incident_time', incidentTime.value);
-            fd.append('location',      location.value);
-            fd.append('description',   description.value);
-            selectedFiles.forEach(function (f) { fd.append('evidence', f, f.name); });
+            fd.append('incident_type',   incidentType.value);
+            fd.append('incident_time',   incidentTime.value);
+            fd.append('location',        location.value);
+            fd.append('description',     description.value);
+            fd.append('evidence_source', 'live_camera');
+            capturedPhotos.forEach(function (photo) {
+                fd.append('captured_at', photo.capturedAt);
+                fd.append('evidence', photo.blob, photo.name);
+            });
 
             var data;
             try {
@@ -277,8 +474,7 @@
                 console.error('Report submission error:', err);
                 submitBtn.classList.remove('loading');
                 submitBtn.textContent = 'Submit incident report \u2192';
-                errorEl.classList.add('visible');
-                errorEl.textContent = 'Submission failed: ' + err.message + '. Please try again.';
+                showError('Submission failed: ' + err.message + '. Please try again.');
                 return;
             }
 
@@ -295,7 +491,7 @@
             });
 
             // ── show confirmation ──────────────────────────────────────
-            document.getElementById('confirmationReportId').textContent    = data.report_id || 'RK-??????';
+            document.getElementById('confirmationReportId').textContent     = data.report_id || 'RK-??????';
             document.getElementById('confirmationIncidentType').textContent = incidentType.options[incidentType.selectedIndex].text;
             document.getElementById('confirmationLocation').textContent     = location.value;
             var now = new Date();
@@ -303,7 +499,7 @@
                 now.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}) +
                 ', ' + now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
             var fc = data.files_saved ? data.files_saved.length : 0;
-            document.getElementById('confirmationFiles').textContent = fc + (fc === 1 ? ' file' : ' files');
+            document.getElementById('confirmationFiles').textContent = fc + (fc === 1 ? ' live photo' : ' live photos');
             document.querySelector('.incident-card').hidden = true;
             document.getElementById('reportConfirmation').hidden = false;
             window.scrollTo({ top: 0, behavior: 'auto' });

@@ -1325,41 +1325,109 @@ def _send_citizen_report_telegram(
 
 @router.post("/reports/submit", summary="Submit a citizen incident report", tags=["Reports"])
 def submit_report(
-    incident_type: str = Form(...),
-    incident_time: str = Form(...),
-    location:      str = Form(...),
-    description:   str = Form(...),
-    evidence: List[UploadFile] = File(default=[]),
+    incident_type:   str = Form(...),
+    incident_time:   str = Form(...),
+    location:        str = Form(...),
+    description:     str = Form(...),
+    evidence_source: str = Form(...),
+    captured_at:     List[str] = Form(default=[]),
+    evidence:        List[UploadFile] = File(default=[]),
 ):
     """
     Accepts a citizen incident report (multipart/form-data).
-    Saves uploaded evidence files to disk under uploads/reports/<report_id>/
-    and sends Telegram notification alerts to authorities.
+    Only live camera JPEG captures are accepted (gallery uploads are rejected).
+    Saves captured photos under uploads/reports/<report_id>/
+    and sends notification alerts to authorities.
     """
+    if evidence_source.strip().lower() != "live_camera":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Only live camera photos are allowed. Gallery uploads are disabled.",
+        )
+
+    valid_uploads = [u for u in evidence if u and u.filename]
+    if len(valid_uploads) < 5:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="At least 5 live camera photos are required to submit a report.",
+        )
+    if len(valid_uploads) > 10:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="A maximum of 10 live photos is allowed per report.",
+        )
+
+    # Require capture timestamps and ensure every photo was taken right now (within 5 minutes)
+    if len(captured_at) != len(valid_uploads):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Each live photo must include a capture timestamp. Please retake using your camera.",
+        )
+
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    for ts in captured_at:
+        try:
+            parsed = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=datetime.timezone.utc)
+            age_sec = (now_utc - parsed).total_seconds()
+            if age_sec > 300 or age_sec < -60:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Photo is older than 5 minutes. Please take a new live photo and submit again.",
+                )
+        except HTTPException:
+            raise
+        except ValueError:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid capture timestamp format.",
+            )
+
+    max_file_bytes = 10 * 1024 * 1024  # 10 MB per photo
+    validated_files: List[tuple] = []
+    for idx, upload in enumerate(valid_uploads):
+        content_type = (upload.content_type or "").lower()
+        base_name = os.path.basename(upload.filename.replace("\\", "/"))
+        _, ext = os.path.splitext(base_name.lower())
+
+        if content_type not in ("image/jpeg", "image/jpg") or ext not in (".jpg", ".jpeg"):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Only live camera JPEG photos are accepted.",
+            )
+
+        data = upload.file.read(max_file_bytes + 1)
+        if len(data) > max_file_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Captured photo exceeds the 10 MB size limit.",
+            )
+        # Verify JPEG magic bytes
+        if not data.startswith(b"\xff\xd8\xff"):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid JPEG image data. Please retake the photo using your camera.",
+            )
+
+        safe_name = f"live_{int(time.time())}_{idx + 1}.jpg"
+        validated_files.append((safe_name, data))
+
     report_id  = "RK-" + str(uuid.uuid4())[:6].upper()
     report_dir = os.path.join(_UPLOAD_DIR, report_id)
     os.makedirs(report_dir, exist_ok=True)
 
     saved_files: List[str] = []
-    for upload in evidence:
-        if not upload.filename:
-            continue
-        # drop any directory part and the characters Windows gives a meaning (drive, stream)
-        base_name = os.path.basename(upload.filename.replace("\\", "/"))
-        safe_name = re.sub(r'[<>:"|?*\x00-\x1f]', "_", base_name).strip(". ") or "evidence"
-        stem, ext = os.path.splitext(safe_name)
-        safe_name = f"{stem[:100]}{ext[:10]}"
-        if safe_name in saved_files:
-            safe_name = f"{stem[:100]}_{len(saved_files) + 1}{ext[:10]}"
+    for safe_name, data in validated_files:
         dest = os.path.join(report_dir, safe_name)
         with open(dest, "wb") as f:
-            shutil.copyfileobj(upload.file, f)
+            f.write(data)
         saved_files.append(safe_name)
-        logger.info(f"[Report {report_id}] saved evidence file: {safe_name}")
+        logger.info(f"[Report {report_id}] saved live camera photo: {safe_name}")
 
     logger.info(
         f"[Report {report_id}] submitted — type={incident_type!r} "
-        f"location={location!r} files={len(saved_files)}"
+        f"location={location!r} source=live_camera files={len(saved_files)}"
     )
 
     # Dispatch Telegram alert in background thread
