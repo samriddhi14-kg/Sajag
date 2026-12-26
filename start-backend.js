@@ -1,95 +1,52 @@
-const fs = require("node:fs");
-const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
+import { spawn, spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = __dirname;
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const workspaceRoot = path.dirname(projectRoot);
+const pythonIn = environment => path.join(
+  environment,
+  process.platform === 'win32' ? 'Scripts' : 'bin',
+  process.platform === 'win32' ? 'python.exe' : 'python'
+);
+const candidates = [
+  process.env.PYTHON,
+  process.env.VIRTUAL_ENV ? pythonIn(process.env.VIRTUAL_ENV) : null,
+  pythonIn(path.join(workspaceRoot, '.venv-1')),
+  pythonIn(path.join(projectRoot, '.venv-1')),
+  pythonIn(path.join(workspaceRoot, '.venv')),
+  pythonIn(path.join(projectRoot, '.venv')),
+  process.platform === 'win32' ? 'python' : 'python3',
+].filter(Boolean);
 
-function configuredPython() {
-  if (process.env.SAJAG_PYTHON) {
-    return { command: process.env.SAJAG_PYTHON, args: [] };
-  }
+const backendPython = candidates.find(candidate => {
+  const result = spawnSync(candidate, ['-c', 'import cv2, fastapi, uvicorn, ultralytics, supabase, serial, python_multipart'], {
+    cwd: projectRoot,
+    stdio: 'ignore',
+  });
+  return !result.error && result.status === 0;
+});
 
-  const virtualEnvironments =
-    process.platform === "win32"
-      ? [
-          path.join(root, ".venv", "Scripts", "python.exe"),
-          path.join(root, "venv", "Scripts", "python.exe"),
-          path.join(root, "env", "Scripts", "python.exe"),
-        ]
-      : [
-          path.join(root, ".venv", "bin", "python"),
-          path.join(root, "venv", "bin", "python"),
-          path.join(root, "env", "bin", "python"),
-        ];
-  const environmentPython = virtualEnvironments.find((candidate) =>
-    fs.existsSync(candidate),
-  );
-  if (environmentPython) {
-    return { command: environmentPython, args: [] };
-  }
-
-  const candidates =
-    process.platform === "win32"
-      ? [
-          { command: "python", args: [] },
-          { command: "py", args: ["-3"] },
-        ]
-      : [{ command: "python3", args: [] }, { command: "python", args: [] }];
-
-  for (const candidate of candidates) {
-    const check = spawnSync(
-      candidate.command,
-      [...candidate.args, "-c", "import fastapi, pydantic, dotenv, multipart"],
-      { cwd: root, stdio: "ignore", windowsHide: true },
-    );
-    if (!check.error && check.status === 0) {
-      return candidate;
-    }
-  }
-
-  throw new Error(
-    "No Python environment with the Sajag backend dependencies was found. Install backend\\requirements.txt or set SAJAG_PYTHON.",
-  );
-}
-
-let python;
-try {
-  python = configuredPython();
-} catch (error) {
-  console.error(error.message);
+if (!backendPython) {
+  console.error('No Python environment with the backend and detection dependencies was found.');
+  console.error('Install backend/requirements.txt in a project virtual environment.');
   process.exit(1);
 }
 
-const executable = process.platform === "win32" ? "uvicorn" : "uvicorn";
-const executableArgs = [
-  "backend.main:app",
-  "--host",
-  "0.0.0.0",
-  "--port",
-  "8000",
-];
-const pythonArgs = [...python.args, "-m", executable, ...executableArgs];
-console.log(`Starting Sajag backend with ${python.command} on port 8000...`);
-
-const server = spawn(python.command, pythonArgs, {
-  cwd: root,
-  stdio: "inherit",
-  windowsHide: false,
-  env: {
-    ...process.env,
-    PYTHONPATH: [root, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter),
-  },
+console.log(`Starting detection backend with ${backendPython}`);
+const backend = spawn(backendPython, ['backend/main.py'], {
+  cwd: projectRoot,
+  stdio: 'inherit',
 });
 
-server.on("error", (error) => {
-  console.error(`Could not start the Sajag backend: ${error.message}`);
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => backend.kill(signal));
+}
+
+backend.on('error', error => {
+  console.error(`Could not start detection backend: ${error.message}`);
   process.exitCode = 1;
 });
-
-server.on("exit", (code, signal) => {
-  if (signal) {
-    console.log(`Backend stopped (${signal}).`);
-    return;
-  }
+backend.on('exit', code => {
   process.exitCode = code ?? 1;
 });

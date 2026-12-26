@@ -1,1 +1,3 @@
-"""HTTP request controllers."""
+"""
+Controllers package initializer.
+"""

@@ -1,51 +1,39 @@
-from __future__ import annotations
-
+"""
+Settings configuration for the KhetRakshak backend.
+Loads environment variables using python-dotenv.
+"""
 import os
-from dataclasses import dataclass
-from pathlib import Path
-
 from dotenv import load_dotenv
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-load_dotenv(PROJECT_ROOT / ".env", override=False)
+load_dotenv()
 
-
-def _positive_integer(name: str, default: int) -> int:
-    raw = os.getenv(name, str(default))
-    try:
-        value = int(raw)
-    except ValueError as error:
-        raise ValueError(f"{name} must be a positive integer.") from error
-    if value <= 0:
-        raise ValueError(f"{name} must be a positive integer.")
-    return value
-
-
-@dataclass(frozen=True)
 class Settings:
-    project_root: Path = PROJECT_ROOT
-    database_path: Path = Path(os.getenv("SAJAG_DATABASE_PATH", "backend/data/sajag.sqlite3"))
-    static_dir: Path = Path(os.getenv("SAJAG_STATIC_DIR", "backend/static"))
-    report_upload_dir: Path = Path(os.getenv("SAJAG_REPORT_UPLOAD_DIR", "uploads/reports"))
-    supabase_url: str = os.getenv("SUPABASE_URL", "")
-    supabase_key: str = os.getenv("SUPABASE_KEY", "")
-    max_upload_bytes: int = _positive_integer("MAX_UPLOAD_BYTES", 10 * 1024 * 1024)
-    max_report_files: int = _positive_integer("MAX_REPORT_FILES", 5)
-    frontend_origin: str = os.getenv("FRONTEND_ORIGIN", "http://localhost:3000")
-    log_level: str = os.getenv("LOG_LEVEL", "INFO").upper()
+    """Application settings loaded from environment variables."""
+    ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
+    PORT: int = int(os.getenv("PORT", 8000))
+    DEBUG: bool = os.getenv("DEBUG", "True").lower() in ("true", "1", "t")
 
-    def resolve(self, path: Path) -> Path:
-        expanded = path.expanduser()
-        return expanded.resolve() if expanded.is_absolute() else (self.project_root / expanded).resolve()
+    SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
+    SUPABASE_SERVICE_KEY: str = os.getenv("SUPABASE_SERVICE_KEY", "")
 
-    @property
-    def resolved_database_path(self) -> Path:
-        return self.resolve(self.database_path)
+    SERIAL_PORT: str = os.getenv("SERIAL_PORT", "COM3")
+    BAUD_RATE: int = int(os.getenv("BAUD_RATE", 9600))
+    CAMERA_INDEX: int = int(os.getenv("CAMERA_INDEX", 1))
 
-    @property
-    def resolved_static_dir(self) -> Path:
-        return self.resolve(self.static_dir)
+    TELEGRAM_BOT_TOKEN: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
+    TELEGRAM_CHAT_ID: str = os.getenv("TELEGRAM_CHAT_ID", "")
 
-    @property
-    def resolved_report_upload_dir(self) -> Path:
-        return self.resolve(self.report_upload_dir)
+    GMAIL_USER: str = os.getenv("GMAIL_USER", "")
+    GMAIL_APP_PASSWORD: str = os.getenv("GMAIL_APP_PASSWORD", "")
+    AUTHORITY_EMAILS: str = os.getenv("AUTHORITY_EMAILS", "")
+    SMTP_HOST: str = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    SMTP_PORT: int = int(os.getenv("SMTP_PORT", 587))
+
+    LORA_ENABLED: bool = os.getenv("LORA_ENABLED", "true").lower() in ("true", "1", "t", "yes")
+    LORA_PORT: str = os.getenv("LORA_PORT", "COM8")
+    LORA_BAUD_RATE: int = int(os.getenv("LORA_BAUD_RATE", 9600))
+
+    MODEL_PATH: str = os.getenv("MODEL_PATH", "models/monkey_detector.pt")
+    LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO").upper()
+
+settings = Settings()

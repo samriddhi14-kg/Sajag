@@ -1,1 +1,3 @@
-"""Persistence, storage, and optional integrations."""
+"""
+Services package initializer.
+"""

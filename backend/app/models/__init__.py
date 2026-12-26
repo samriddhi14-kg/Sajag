@@ -1,1 +1,3 @@
-"""Pydantic API schemas."""
+"""
+Models package initializer.
+"""

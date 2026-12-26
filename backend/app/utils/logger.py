@@ -1,30 +1,31 @@
-from __future__ import annotations
-
+"""
+Reusable logging module.
+Configures and provides a standardized logger for the application.
+"""
 import logging
 import sys
-from logging.handlers import RotatingFileHandler
-from pathlib import Path
 
-
-def configure_logging(level: str, project_root: Path) -> None:
-    root_logger = logging.getLogger()
-    if getattr(root_logger, "_sajag_configured", False):
-        root_logger.setLevel(level)
-        return
-    root_logger.setLevel(level)
-    formatter = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
-    console = logging.StreamHandler(sys.stdout)
-    console.setFormatter(formatter)
-    root_logger.addHandler(console)
-
-    log_dir = project_root / "backend" / "logs"
-    log_dir.mkdir(parents=True, exist_ok=True)
-    file_handler = RotatingFileHandler(
-        log_dir / "backend.log",
-        maxBytes=2 * 1024 * 1024,
-        backupCount=3,
-        encoding="utf-8",
-    )
-    file_handler.setFormatter(formatter)
-    root_logger.addHandler(file_handler)
-    root_logger._sajag_configured = True
+def get_logger(name: str) -> logging.Logger:
+    """
+    Returns a configured logger instance.
+    
+    Args:
+        name (str): The name of the logger, typically __name__ of the calling module.
+        
+    Returns:
+        logging.Logger: Configured logger.
+    """
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        logger.setLevel(logging.DEBUG)
+        formatter = logging.Formatter(
+            '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        )
+        
+        # Console handler
+        ch = logging.StreamHandler(sys.stdout)
+        ch.setLevel(logging.DEBUG)
+        ch.setFormatter(formatter)
+        logger.addHandler(ch)
+        
+    return logger
