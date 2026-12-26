@@ -144,16 +144,9 @@
 
         if (!document.body.classList.contains('authority-app') && !document.querySelector('footer')) {
             const footer = document.createElement('footer');
-            footer.className = 'sajag-shared-footer';
-            footer.innerHTML = '<div class="sajag-sf-inner"><a href="landing-page.html" class="sajag-sf-brand"><img src="../images/sajag-logo.png" alt="Sajag logo"></a><div class="sajag-sf-links"><a href="landing-page.html">Home</a><a href="incident-report-page.html">Report an incident</a><a href="my-reports-page.html">My reports</a><a href="emergency-contacts-page.html">Emergency Contacts</a><a href="login-page.html">Log in</a></div><span class="sajag-sf-copy">© 2026 Sajag · Kathmandu, Nepal</span></div>';
+            footer.className = 'sj-footer';
+            footer.innerHTML = '<div class="sj-footer-inner"><a href="landing-page.html" class="sj-footer-brand"><img src="../images/sajag-logo.png" alt="Sajag logo"></a><nav class="sj-footer-links" aria-label="Footer navigation"><a href="landing-page.html">Home</a><a href="incident-report-page.html">Report an incident</a><a href="my-reports-page.html">My reports</a><a href="emergency-contacts-page.html">Emergency Contacts</a><a href="login-page.html">Log in</a></nav><span class="sj-footer-copy">© 2026 Sajag · Kathmandu, Nepal</span></div>';
             document.body.appendChild(footer);
-
-            if (!document.getElementById('sajag-shared-footer-style')) {
-                const style = document.createElement('style');
-                style.id = 'sajag-shared-footer-style';
-                style.textContent = '.sajag-shared-footer{margin-top:42px;padding:22px 28px;background:#1d2924;border-top:1px solid rgba(255,255,255,.08);color:#efe9dd;font-size:12px}.sajag-sf-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.sajag-sf-brand{display:inline-flex;align-items:center;text-decoration:none}.sajag-sf-brand img{width:40px;height:40px;object-fit:contain}.sajag-sf-links{display:flex;gap:16px;flex-wrap:wrap}.sajag-sf-links a{color:#c7d0ca;text-decoration:none}.sajag-sf-links a:hover{color:#fff;text-decoration:underline}.sajag-sf-copy{color:#9aa69f;font-size:11px}';
-                document.head.appendChild(style);
-            }
         }
     };
 

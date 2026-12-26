@@ -1723,24 +1723,6 @@ footer {
     font-size: 11px;
 }
 
-.upload-action {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 7px 11px;
-    border: 1px solid var(--line-strong);
-    border-radius: 7px;
-    background: #fff;
-    color: var(--ink);
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.upload-action:hover {
-    border-color: var(--crimson);
-    color: var(--crimson);
-}
-
 .privacy-note {
     display: flex;
     align-items: center;
@@ -2165,33 +2147,6 @@ footer {
     vertical-align: -1px;
 }
 
-.resource-mapping-option {
-    display: block;
-    width: 100%;
-    margin: 12px auto 0;
-    padding: 15px 18px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--crimson);
-    color: #fff;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 700;
-    box-shadow: 0 8px 18px rgba(184, 78, 57, 0.18);
-    transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.resource-mapping-option:hover {
-    background: var(--crimson-deep);
-    box-shadow: 0 11px 22px rgba(184, 78, 57, 0.23);
-}
-
-.resource-mapping-option span {
-    margin-left: 6px;
-    font-size: 16px;
-    font-weight: 400;
-}
-
 @media (max-width: 640px) {
     .citizen-portal .form-page {
         padding: 28px 18px 54px;
@@ -2209,9 +2164,6 @@ footer {
         width: 100%;
     }
 
-    .resource-mapping-option {
-        width: 100%;
-    }
 }
 
 /* Incident report application */
@@ -2355,24 +2307,6 @@ footer {
     margin-top: 4px;
     color: var(--ink-soft);
     font-size: 11px;
-}
-
-.incident-upload .upload-action {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 7px 11px;
-    border: 1px solid var(--line-strong);
-    border-radius: 7px;
-    background: #fff;
-    color: var(--ink);
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.incident-upload .upload-action:hover {
-    border-color: var(--crimson);
-    color: var(--crimson);
 }
 
 .incident-note {
@@ -4239,4 +4173,1165 @@ footer {
 @media (max-width: 640px) {
     .brand-mark { width: 42px; height: 42px; }
     .brand-text b::after{display:none;}
+}
+
+/* Citizen pages share the clean, restrained layout used by the authority app. */
+.citizen-dashboard {
+    --bg: #f3f1ec;
+    --surface: #ffffff;
+    --ink: #1c2120;
+    --ink-soft: #5a6260;
+    --crimson: #1f4a3e;
+    --crimson-deep: #16382e;
+    --forest: #1f4a3e;
+    --line: #dcd7ce;
+    --line-strong: #c4beb3;
+    background: var(--bg);
+}
+
+.citizen-dashboard .dashboard-header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.citizen-dashboard .citizen-dashboard-shell {
+    grid-template-columns: 230px minmax(0, 1fr);
+    justify-content: initial;
+    gap: 42px;
+    width: min(1280px, calc(100% - 56px));
+    min-height: calc(100vh - 60px);
+    padding: 34px 0 56px;
+}
+
+.citizen-dashboard .dashboard-sidebar {
+    top: 82px;
+    min-height: 0;
+    height: fit-content;
+    padding: 17px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ece9e2;
+}
+
+.citizen-dashboard .sidebar-label {
+    margin: 0 8px 12px;
+    color: #68716d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.citizen-dashboard .dashboard-nav {
+    gap: 4px;
+}
+
+.citizen-dashboard .dashboard-nav a,
+.citizen-dashboard .dashboard-nav a:hover,
+.citizen-dashboard .dashboard-nav a.active {
+    min-height: 42px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.citizen-dashboard .dashboard-nav a:hover {
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--ink);
+}
+
+.citizen-dashboard .dashboard-nav a.active {
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(28, 33, 32, 0.05);
+}
+
+.citizen-dashboard .dashboard-nav a span,
+.citizen-dashboard .dashboard-nav a.active span,
+.citizen-dashboard .dashboard-nav a.report-nav-link span {
+    color: var(--crimson);
+}
+
+.citizen-dashboard .dashboard-nav .report-nav-link {
+    margin: 4px 0 7px;
+    border: 1px solid #cbd8d2 !important;
+    background: #e6eeeb;
+    color: var(--crimson) !important;
+    font-weight: 600;
+}
+
+.citizen-dashboard .dashboard-nav .report-nav-link:hover {
+    background: #dfe9e4;
+}
+
+.citizen-dashboard .dashboard-nav a b {
+    background: var(--crimson);
+    color: #fff;
+}
+
+.citizen-dashboard .dedicated-content {
+    max-width: 960px;
+}
+
+.citizen-dashboard .dedicated-heading {
+    padding-bottom: 23px;
+    border-bottom-color: var(--line);
+}
+
+.citizen-dashboard .dedicated-heading h1,
+.citizen-dashboard .dashboard-welcome h1 {
+    color: var(--ink);
+    font-size: clamp(32px, 3.6vw, 42px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+}
+
+.citizen-dashboard .dedicated-heading p,
+.citizen-dashboard .dashboard-welcome p {
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.citizen-dashboard .dashboard-report-button {
+    border-radius: 6px;
+    background: var(--crimson);
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.citizen-dashboard .dashboard-report-button:hover {
+    background: var(--crimson-deep);
+}
+
+.citizen-dashboard .report-table,
+.citizen-dashboard .contact-page-list,
+.citizen-dashboard .notification-page-list,
+.citizen-dashboard .profile-form {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(28, 33, 32, 0.05);
+}
+
+.citizen-dashboard .report-table {
+    border-top: 1px solid var(--line);
+}
+
+.citizen-dashboard .report-row {
+    padding: 17px 20px;
+    border-bottom-color: #e9e6df;
+}
+
+.citizen-dashboard .report-row:last-child,
+.citizen-dashboard .contact-page-row:last-child,
+.citizen-dashboard .notification-page-row:last-child {
+    border-bottom: 0;
+}
+
+.citizen-dashboard .report-row:hover {
+    background: #f8f8f5;
+}
+
+.citizen-dashboard .report-status.review {
+    color: #786233;
+}
+
+.citizen-dashboard .report-status.dispatched,
+.citizen-dashboard .report-status.resolved {
+    color: var(--crimson);
+}
+
+.citizen-dashboard .filter-row {
+    padding: 20px 0 13px;
+}
+
+.citizen-dashboard .filter {
+    border-color: var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.citizen-dashboard .filter:hover,
+.citizen-dashboard .filter.active {
+    border-color: #b7c9c1;
+    background: #e6eeeb;
+    color: var(--crimson);
+}
+
+.citizen-dashboard .contact-page-list,
+.citizen-dashboard .notification-page-list,
+.citizen-dashboard .profile-form {
+    margin-top: 22px;
+}
+
+.citizen-dashboard .contact-page-row,
+.citizen-dashboard .notification-page-row,
+.citizen-dashboard .profile-section {
+    padding: 19px 21px;
+    border-bottom-color: #e9e6df;
+}
+
+.citizen-dashboard .contact-page-row > a {
+    border-radius: 6px;
+    background: var(--crimson);
+    font-size: 12px;
+}
+
+.citizen-dashboard .notification-page-row {
+    gap: 14px;
+}
+
+.citizen-dashboard .notification-page-row.unread {
+    background: #f8faf8;
+}
+
+.citizen-dashboard .profile-section:last-child {
+    border-bottom: 0;
+}
+
+.citizen-dashboard .profile-grid input {
+    border-color: var(--line-strong);
+    border-radius: 6px;
+}
+
+.citizen-dashboard .profile-row button {
+    border-color: var(--line-strong);
+    border-radius: 6px;
+    color: var(--crimson);
+}
+
+.citizen-dashboard .profile-row button:hover {
+    background: #e6eeeb;
+}
+
+.citizen-dashboard .dashboard-report-button,
+.citizen-dashboard .contact-page-row > a,
+.citizen-dashboard .profile-row button {
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.citizen-dashboard footer.sj-footer,
+.account-signup-page footer.sj-footer {
+    margin-top: 32px;
+    padding: 18px 28px;
+    border-top: 1px solid var(--line);
+    background: #e8e4dc;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.citizen-dashboard .sj-footer-inner,
+.account-signup-page .sj-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.citizen-dashboard .sj-footer-brand,
+.account-signup-page .sj-footer-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.citizen-dashboard .sj-footer-brand img,
+.account-signup-page .sj-footer-brand img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.citizen-dashboard .sj-footer-links,
+.account-signup-page .sj-footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+}
+
+.citizen-dashboard .sj-footer-links a,
+.account-signup-page .sj-footer-links a {
+    color: var(--ink-soft);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.citizen-dashboard .sj-footer-links a:hover,
+.account-signup-page .sj-footer-links a:hover {
+    color: var(--ink);
+}
+
+.citizen-dashboard .sj-footer-copy,
+.account-signup-page .sj-footer-copy {
+    color: #6e7673;
+    font-size: 11px;
+}
+
+.citizen-portal,
+.incident-portal,
+.report-detail-page {
+    --bg: #f3f1ec;
+    --surface: #fff;
+    --ink: #1c2120;
+    --ink-soft: #5a6260;
+    --crimson: #1f4a3e;
+    --crimson-deep: #16382e;
+    --forest: #1f4a3e;
+    --line: #dcd7ce;
+    --line-strong: #c4beb3;
+}
+
+.citizen-portal .citizen-card,
+.incident-portal .incident-card {
+    border-color: var(--line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(28, 33, 32, 0.06);
+}
+
+.citizen-portal .submit-btn,
+.incident-portal .submit-btn {
+    border-radius: 6px;
+    background: var(--crimson);
+    box-shadow: none;
+}
+
+.citizen-portal .submit-btn:hover,
+.incident-portal .submit-btn:hover {
+    background: var(--crimson-deep);
+    box-shadow: none;
+}
+
+.report-detail-page {
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.report-detail-page .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.report-detail-page .report-detail-shell {
+    width: min(1120px, calc(100% - 56px));
+}
+
+.report-detail-page .detail-section,
+.report-detail-page .detail-side {
+    border-color: var(--line);
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(28, 33, 32, 0.05);
+}
+
+.report-detail-page .dashboard-report-button {
+    background: var(--crimson);
+    box-shadow: none;
+}
+
+.role-choice-page {
+    --bg: #f3f1ec;
+    --surface: #fff;
+    --ink: #1c2120;
+    --ink-soft: #5a6260;
+    --crimson: #1f4a3e;
+    --crimson-deep: #16382e;
+    --forest: #1f4a3e;
+    --line: #dcd7ce;
+    --line-strong: #c4beb3;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.role-choice-page .site-header {
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.role-choice-page .nav,
+.account-signup-page .nav {
+    justify-content: flex-start;
+    gap: 18px;
+}
+
+.role-choice-page .back-home,
+.account-signup-page .back-home {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.role-choice-page .back-home:hover,
+.account-signup-page .back-home:hover {
+    border-color: #b7c9c1;
+    background: #f7faf8;
+    color: var(--crimson);
+}
+
+.role-choice-page #sajag-language-toggle,
+.account-signup-page #sajag-language-toggle {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.account-signup-page {
+    --bg: #f3f1ec;
+    --surface: #fff;
+    --ink: #1c2120;
+    --ink-soft: #5a6260;
+    --crimson: #1f4a3e;
+    --crimson-deep: #16382e;
+    --forest: #1f4a3e;
+    --line: #dcd7ce;
+    --line-strong: #c4beb3;
+    background: var(--bg);
+}
+
+.account-signup-page .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.account-signup-page #citizenReporterBadge {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    border-color: var(--line) !important;
+    background: #f8f8f5 !important;
+    color: var(--ink) !important;
+}
+
+.account-signup-page #citizenReporterBadge > span:first-child {
+    background: var(--crimson) !important;
+}
+
+.account-signup-page .citizen-portal.form-page,
+.account-signup-page .authority-portal.form-page {
+    width: 100%;
+    padding: 38px 24px 48px;
+}
+
+.account-signup-page .citizen-portal .citizen-card,
+.account-signup-page .authority-portal .authority-card {
+    margin: 0 auto;
+    padding: 30px 36px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(28, 33, 32, 0.06);
+}
+
+.account-signup-page .citizen-portal .citizen-card {
+    max-width: 760px;
+}
+
+.account-signup-page .authority-portal .authority-card {
+    max-width: 920px;
+}
+
+.account-signup-page .citizen-portal .form-head,
+.account-signup-page .authority-portal .form-head {
+    max-width: 100%;
+    margin-bottom: 10px;
+}
+
+.account-signup-page .citizen-portal .form-head h1,
+.account-signup-page .authority-portal .form-head h1 {
+    margin-top: 8px;
+    font-size: clamp(30px, 3.2vw, 39px);
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+    white-space: normal;
+}
+
+.account-signup-page .citizen-portal .form-head p,
+.account-signup-page .authority-portal .form-head p {
+    max-width: 650px;
+    margin-top: 9px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.account-signup-page .citizen-portal .stack-form,
+.account-signup-page .authority-portal .stack-form {
+    gap: 0;
+}
+
+.account-signup-page .citizen-portal .citizen-section,
+.account-signup-page .authority-portal .authority-section {
+    padding: 19px 0;
+    border-top: 1px solid var(--line);
+}
+
+.account-signup-page .citizen-portal .citizen-section:first-of-type,
+.account-signup-page .authority-portal .authority-section:first-of-type {
+    border-top: 0;
+}
+
+.account-signup-page .citizen-portal .citizen-heading,
+.account-signup-page .authority-portal .section-heading {
+    margin-bottom: 12px;
+}
+
+.account-signup-page .citizen-portal .citizen-heading h2,
+.account-signup-page .authority-portal .section-heading h2 {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.account-signup-page .citizen-portal .form-grid,
+.account-signup-page .authority-portal .form-grid {
+    gap: 15px 18px;
+}
+
+.account-signup-page .citizen-portal .field label,
+.account-signup-page .authority-portal .field label {
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.account-signup-page .citizen-portal .field input,
+.account-signup-page .authority-portal .field input,
+.account-signup-page .authority-portal .field select {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-color: var(--line-strong);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.account-signup-page .citizen-portal .field input:focus,
+.account-signup-page .authority-portal .field input:focus,
+.account-signup-page .authority-portal .field select:focus {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px #e6eeeb;
+}
+
+.account-signup-page .citizen-portal .citizen-note,
+.account-signup-page .authority-portal .privacy-note {
+    margin: 8px 0 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.account-signup-page .citizen-portal .submit-btn,
+.account-signup-page .authority-portal .submit-btn {
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    align-self: flex-start;
+    margin: 14px 0 0;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--crimson);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.account-signup-page .citizen-portal .submit-btn:hover,
+.account-signup-page .authority-portal .submit-btn:hover {
+    background: var(--crimson-deep);
+    box-shadow: none;
+}
+
+.account-signup-page .authority-portal .verification-intro {
+    margin: -2px 0 12px;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.account-signup-page .authority-portal .authority-upload {
+    min-height: 132px;
+    border-color: var(--line-strong);
+    border-radius: 7px;
+    background: #fafaf8;
+}
+
+.account-signup-page .authority-portal .authority-upload:hover {
+    border-color: var(--crimson);
+    background: #f7faf8;
+}
+
+.account-signup-page .authority-portal .security-section {
+    padding-bottom: 10px;
+}
+
+.account-signup-page footer.sj-footer {
+    margin-top: 0;
+}
+
+.role-choice-main {
+    display: flex;
+    flex-direction: column;
+    width: min(1120px, calc(100% - 48px));
+    min-height: calc(100vh - 59px);
+    padding: 64px 0 0;
+}
+
+.role-intro {
+    margin-bottom: 34px;
+}
+
+.role-intro h1 {
+    color: var(--ink);
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.role-cards {
+    gap: 20px;
+}
+
+.role-photo-card {
+    border-color: var(--line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(28, 33, 32, 0.06);
+}
+
+.role-photo-card:hover {
+    transform: translateY(-3px);
+    border-color: #b7c9c1;
+    box-shadow: 0 8px 20px rgba(28, 33, 32, 0.09);
+}
+
+.role-photo-card:focus-visible {
+    outline-color: rgba(31, 74, 62, 0.3);
+}
+
+.role-photo-wrap {
+    height: 260px;
+    margin: 8px 8px 0;
+    border-radius: 7px;
+}
+
+.role-card-content {
+    padding: 20px 22px 22px;
+}
+
+.role-label,
+.role-action b,
+.existing-account a {
+    color: var(--crimson);
+}
+
+.role-card-content h2 {
+    color: var(--ink);
+    font-size: 22px;
+}
+
+.role-card-content p {
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.role-footer {
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin: auto 0 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.role-footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.role-footer .privacy-mark {
+    background: #e6eeeb;
+    color: var(--crimson);
+}
+
+.role-footer .existing-account {
+    margin-left: 12px;
+    padding-left: 14px;
+    border-left-color: var(--line);
+}
+
+@media (max-width: 760px) {
+    .citizen-dashboard .citizen-dashboard-shell {
+        display: block;
+        width: min(100% - 32px, 640px);
+        padding: 24px 0 40px;
+    }
+
+    .citizen-dashboard .dashboard-sidebar {
+        position: static;
+        margin-bottom: 26px;
+        padding: 12px;
+    }
+
+    .citizen-dashboard .dashboard-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .citizen-dashboard .dashboard-nav a,
+    .citizen-dashboard .dashboard-nav a:hover,
+    .citizen-dashboard .dashboard-nav a.active {
+        min-height: 40px;
+        padding: 8px;
+        border: 0;
+        border-radius: 5px;
+        font-size: 12px;
+    }
+
+    .citizen-dashboard .dashboard-nav .report-nav-link {
+        margin: 0;
+        border: 1px solid #cbd8d2 !important;
+    }
+
+    .citizen-dashboard .dedicated-heading .dashboard-report-button {
+        position: static;
+        margin-top: 18px;
+    }
+
+    .citizen-dashboard .report-row {
+        padding: 15px 13px;
+    }
+
+    .citizen-dashboard .contact-page-row,
+    .citizen-dashboard .notification-page-row,
+    .citizen-dashboard .profile-section {
+        padding: 16px;
+    }
+
+    .role-choice-main {
+        width: min(100% - 32px, 560px);
+        min-height: calc(100vh - 59px);
+        padding: 42px 0 0;
+    }
+
+    .role-intro {
+        margin-bottom: 24px;
+    }
+
+    .role-photo-wrap {
+        height: 220px;
+    }
+
+    .role-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        margin-top: 30px;
+    }
+
+    .role-footer-meta {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .role-footer .existing-account {
+        margin-left: 7px;
+        padding-left: 10px;
+    }
+}
+
+@media (max-width: 560px) {
+    .citizen-dashboard footer.sj-footer {
+        padding: 18px 16px;
+    }
+
+    .citizen-dashboard .sj-footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .account-signup-page footer.sj-footer {
+        padding: 18px 16px;
+    }
+
+    .account-signup-page .sj-footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .citizen-dashboard .contact-page-row {
+        grid-template-columns: minmax(0, 1fr) 62px;
+    }
+
+    .citizen-dashboard .contact-page-row > a {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .citizen-dashboard .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .citizen-dashboard .filter-row select {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .report-detail-page .report-detail-shell {
+        width: min(100% - 32px, 640px);
+    }
+
+    .role-footer-meta {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 700px) {
+    .account-signup-page .citizen-portal.form-page,
+    .account-signup-page .authority-portal.form-page {
+        padding: 24px 16px 32px;
+    }
+
+    .account-signup-page .citizen-portal .citizen-card,
+    .account-signup-page .authority-portal .authority-card {
+        padding: 24px 20px;
+    }
+
+    .account-signup-page .citizen-portal .form-grid,
+    .account-signup-page .authority-portal .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-signup-page .citizen-portal .submit-btn,
+    .account-signup-page .authority-portal .submit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .account-signup-page #citizenReporterBadge {
+        display: none !important;
+    }
+
+    .role-choice-page .nav {
+        gap: 10px;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .role-choice-page .brand {
+        flex: 0 0 auto;
+        gap: 0;
+    }
+
+    .role-choice-page .brand-mark {
+        width: 42px;
+        height: 42px;
+    }
+
+    .role-choice-page .brand-text {
+        display: none;
+    }
+
+    .role-choice-page .back-home {
+        min-height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+}
+
+.incident-portal.form-page {
+    width: 100%;
+    padding: 34px 24px 48px;
+}
+
+.incident-portal > .incident-card {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 36px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(28, 33, 32, 0.06);
+}
+
+.incident-portal > .incident-card .form-head {
+    max-width: 100%;
+    margin-bottom: 8px;
+}
+
+.incident-portal > .incident-card .form-head h1 {
+    margin-top: 8px;
+    font-size: clamp(30px, 3.2vw, 39px);
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+}
+
+.incident-portal > .incident-card .form-head p {
+    max-width: 680px;
+    margin-top: 9px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.incident-portal > .incident-card .stack-form {
+    gap: 0;
+}
+
+.incident-portal > .incident-card .incident-section {
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+}
+
+.incident-portal > .incident-card .incident-section:first-of-type {
+    border-top: 0;
+}
+
+.incident-portal > .incident-card .incident-heading {
+    margin-bottom: 12px;
+}
+
+.incident-portal > .incident-card .incident-heading h2 {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.incident-portal > .incident-card .form-grid {
+    gap: 14px 18px;
+}
+
+.incident-portal > .incident-card .field label {
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.incident-portal > .incident-card .field input,
+.incident-portal > .incident-card .field select,
+.incident-portal > .incident-card .field textarea {
+    border-color: var(--line-strong);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.incident-portal > .incident-card .field input,
+.incident-portal > .incident-card .field select {
+    min-height: 44px;
+    padding: 10px 12px;
+}
+
+.incident-portal > .incident-card .field textarea {
+    min-height: 112px;
+    padding: 11px 12px;
+}
+
+.incident-portal > .incident-card .field input:focus,
+.incident-portal > .incident-card .field select:focus,
+.incident-portal > .incident-card .field textarea:focus {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px #e6eeeb;
+}
+
+.incident-portal > .incident-card .incident-intro {
+    margin: 0 0 11px;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.incident-portal > .incident-card .incident-upload {
+    min-height: 132px;
+    border-color: var(--line-strong);
+    border-radius: 7px;
+    background: #fafaf8;
+}
+
+.incident-portal > .incident-card .incident-upload:hover {
+    border-color: var(--crimson);
+    background: #f7faf8;
+}
+
+.incident-portal > .incident-card .upload-symbol {
+    background: #e6eeeb;
+}
+
+.incident-portal > .incident-card .incident-note {
+    margin: 12px 0 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.incident-portal > .incident-card .incident-note span {
+    background: #e6eeeb;
+    color: var(--crimson);
+}
+
+.incident-portal > .incident-card .submit-btn {
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    margin: 14px 0 0;
+    padding: 11px 17px;
+    border-radius: 6px;
+    background: var(--crimson);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.incident-portal > .incident-card .submit-btn:hover {
+    background: var(--crimson-deep);
+    box-shadow: none;
+}
+
+.incident-portal > .incident-card .incident-upload,
+.account-signup-page .authority-upload {
+    position: relative;
+    cursor: pointer;
+}
+
+.incident-portal > .incident-card .incident-upload input[type="file"],
+.account-signup-page .authority-upload input[type="file"] {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.incident-portal > .incident-card .incident-upload:focus-within,
+.account-signup-page .authority-upload:focus-within {
+    outline: 3px solid #e6eeeb;
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .incident-portal.form-page {
+        padding: 22px 16px 32px;
+    }
+
+    .incident-portal > .incident-card {
+        padding: 24px 20px;
+    }
+
+    .incident-portal > .incident-card .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .incident-portal > .incident-card .submit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.incident-report-page .nav {
+    justify-content: flex-start;
+}
+
+.incident-report-page .citizen-header-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.incident-report-page #citizenReporterBadge {
+    flex: 0 1 auto;
+    margin: 0 !important;
+}
+
+.incident-report-page #sajag-language-toggle {
+    flex: 0 0 auto;
+    margin-left: 0;
+}
+
+@media (max-width: 600px) {
+    .incident-report-page .nav {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "brand back"
+            "profile profile";
+        gap: 8px 12px;
+        padding: 8px 16px;
+    }
+
+    .incident-report-page .brand {
+        grid-area: brand;
+    }
+
+    .incident-report-page .back-home {
+        grid-area: back;
+        justify-self: end;
+    }
+
+    .incident-report-page .citizen-header-profile {
+        grid-area: profile;
+        justify-self: end;
+        gap: 8px;
+        margin-left: 0;
+    }
+
+    .incident-report-page #citizenReporterBadge {
+        display: inline-flex !important;
+        gap: 6px;
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    .incident-report-page #citizenReporterBadge > span:first-child {
+        width: 18px !important;
+        height: 18px !important;
+        flex: 0 0 18px;
+        font-size: 9px !important;
+    }
+
+    .incident-report-page #citizenReporterBadge > span:last-child {
+        white-space: nowrap;
+    }
+
+    .incident-report-page #sajag-language-toggle {
+        margin-left: 0;
+    }
 }

@@ -103,8 +103,6 @@
     'Date and time': 'मिति र समय',
     'Date & time': 'मिति र समय',
     'Evidence': 'प्रमाण',
-    'Choose a file': 'फाइल छान्नुहोस्',
-    'Choose files': 'फाइलहरू छान्नुहोस्',
     'Attach photos straight from your phone as evidence': 'प्रमाणका लागि फोनबाटै तस्बिर संलग्न गर्नुहोस्',
     'Contact': 'सम्पर्क',
     'Phone number': 'फोन नम्बर',
@@ -357,7 +355,16 @@
     const style = document.createElement('style');
     style.textContent = '#sajag-language-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:56px;height:34px;padding:0 9px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font-family:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}#sajag-language-toggle:hover{background:rgba(127,127,127,.12)}#sajag-language-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}@media(max-width:600px){#sajag-language-toggle{min-width:48px;height:32px;padding:0 7px}}';
     document.head.appendChild(style);
-    host.appendChild(button);
+    const citizenBadge = host.querySelector('#citizenReporterBadge');
+    if (citizenBadge) {
+      const profile = document.createElement('div');
+      profile.className = 'citizen-header-profile';
+      host.insertBefore(profile, citizenBadge);
+      profile.appendChild(citizenBadge);
+      profile.appendChild(button);
+    } else {
+      host.appendChild(button);
+    }
     updateButton();
   }
 

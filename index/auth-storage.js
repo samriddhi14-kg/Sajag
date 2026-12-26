@@ -304,7 +304,7 @@
 
                 const backHome = nav.querySelector('.back-home');
                 if (backHome) {
-                    nav.insertBefore(badge, backHome);
+                    nav.insertBefore(badge, backHome.nextSibling);
                 } else {
                     nav.appendChild(badge);
                 }

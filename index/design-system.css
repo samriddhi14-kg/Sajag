@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Sajag Unified Design System
+   Single source of truth for colour palette, typography, components & footer
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Natural, calm, civic */
+  --sj-bg: #F3F1EC;
+  --sj-surface: #FFFFFF;
+  --sj-surface-alt: #E8E4DC;
+  --sj-sidebar-bg: #ECE9E2;
+
+  --sj-primary: #1F4A3E;
+  --sj-primary-hover: #16382E;
+  --sj-primary-soft: #E6EEEB;
+
+  --sj-ink: #1C2120;
+  --sj-ink-muted: #5A6260;
+  --sj-ink-subtle: #6E7673;
+
+  --sj-border: #DCD7CE;
+  --sj-border-strong: #C4BEB3;
+
+  /* Semantic (used sparingly) */
+  --sj-danger: #B42318;
+  --sj-danger-soft: #FBE9E7;
+
+  /* Typography */
+  --sj-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shape & Depth */
+  --sj-radius: 8px;
+  --sj-radius-sm: 6px;
+  --sj-shadow: 0 1px 3px rgba(28, 33, 32, 0.06);
+
+  /* Map legacy CSS custom properties to the unified tokens */
+  --bg: var(--sj-bg);
+  --paper: var(--sj-bg);
+  --surface: var(--sj-surface);
+  --surface-2: var(--sj-surface-alt);
+  --surface-muted: var(--sj-surface-alt);
+  --surface-soft: var(--sj-primary-soft);
+  --ink: var(--sj-ink);
+  --ink-soft: var(--sj-ink-muted);
+  --muted: var(--sj-ink-muted);
+  --line: var(--sj-border);
+  --line-strong: var(--sj-border-strong);
+  --crimson: var(--sj-primary);
+  --crimson-deep: var(--sj-primary-hover);
+  --forest: var(--sj-primary);
+  --green: var(--sj-primary);
+  --green-soft: var(--sj-primary-soft);
+  --red: var(--sj-primary);
+  --red-soft: var(--sj-primary-soft);
+  --shadow: var(--sj-shadow);
+  --shadow-lg: 0 6px 20px rgba(28, 33, 32, 0.08);
+}
+
+/* Global Typography & Base */
+html,
+body {
+  font-family: var(--sj-font) !important;
+  background-color: var(--sj-bg) !important;
+  color: var(--sj-ink) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, a, span, div, li, td, th, label,
+input, select, textarea, button, strong, b, small {
+  font-family: var(--sj-font) !important;
+}
+
+h1, h2, h3 {
+  color: var(--sj-ink);
+  letter-spacing: -0.02em;
+}
+
+/* Unified Header / Nav */
+header.site,
+.site-header,
+.authority-header {
+  background: var(--sj-surface) !important;
+  border-bottom: 1px solid var(--sj-border) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.authority-sidebar {
+  background: var(--sj-sidebar-bg) !important;
+  border-right: 1px solid var(--sj-border) !important;
+}
+
+.authority-sidebar nav a {
+  border-radius: var(--sj-radius-sm);
+  color: var(--sj-ink-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.authority-sidebar nav a.active {
+  background: var(--sj-surface) !important;
+  border-left-color: var(--sj-primary) !important;
+  color: var(--sj-ink) !important;
+  font-weight: 600;
+}
+
+/* Unified Cards & Panels */
+.authority-panel,
+.detail-block,
+.situation-strip,
+.table-wrap,
+.alerts-list,
+.form-card,
+.problem-card,
+.step-card,
+.hazard-card,
+.mock-window {
+  background: var(--sj-surface) !important;
+  border: 1px solid var(--sj-border) !important;
+  border-radius: var(--sj-radius) !important;
+  box-shadow: var(--sj-shadow) !important;
+}
+
+/* Unified Buttons */
+.btn,
+.action-button,
+.submit-btn,
+.login-btn,
+.back-link-btn {
+  border-radius: var(--sj-radius-sm) !important;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: none !important;
+}
+
+.btn-crimson,
+.action-button.primary,
+.submit-btn,
+.login-btn {
+  background: var(--sj-primary) !important;
+  border-color: var(--sj-primary) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-crimson:hover,
+.action-button.primary:hover,
+.submit-btn:hover,
+.login-btn:hover {
+  background: var(--sj-primary-hover) !important;
+  border-color: var(--sj-primary-hover) !important;
+}
+
+/* Unified Form Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
+input[type="number"],
+input[type="datetime-local"],
+select,
+textarea {
+  font-family: var(--sj-font) !important;
+  border: 1px solid var(--sj-border-strong);
+  border-radius: var(--sj-radius-sm);
+  background: var(--sj-surface);
+  color: var(--sj-ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--sj-primary) !important;
+  box-shadow: 0 0 0 3px var(--sj-primary-soft) !important;
+}
+
+/* Unified Table & List Headers */
+.alerts-list-head,
+#historyTable th {
+  background: var(--sj-surface-alt) !important;
+  color: var(--sj-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--sj-border-strong) !important;
+}
+
+/* Neutral Severity/Status (ONLY Unverified is red) */
+.alert-time b,
+.severity,
+.severity.low,
+.severity.medium,
+.severity.high,
+.severity.critical,
+.alert-status,
+.alert-status.review,
+.alert-status.dispatched,
+.alert-status.resolved,
+.status-label,
+.status-label.pending,
+.status-label.review,
+.status-label.dispatched,
+.status-label.resolved,
+.status-label.false,
+.team-state,
+.team-state.on-scene {
+  color: var(--sj-ink) !important;
+  font-weight: 500 !important;
+  background: transparent !important;
+}
+
+.alert-status.unverified,
+.status-label.unverified,
+.entry-status.unverified {
+  color: var(--sj-danger) !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+}
+
+/* Remove AI-style eyebrow pills & decorative dots */
+.eyebrow {
+  background: transparent !important;
+  color: var(--sj-primary) !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ==========================================================================
+   Unified Minimal Footer (identical across every page)
+   ========================================================================== */
+.sj-footer,
+footer.sj-footer {
+  margin-top: 48px !important;
+  padding: 20px 28px !important;
+  background: var(--sj-surface-alt) !important;
+  border-top: 1px solid var(--sj-border) !important;
+  color: var(--sj-ink-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+.sj-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sj-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.sj-footer-brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+}
+
+.sj-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.sj-footer-links a {
+  color: var(--sj-ink-muted) !important;
+  text-decoration: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  transition: color 0.15s ease;
+}
+
+.sj-footer-links a:hover {
+  color: var(--sj-ink) !important;
+}
+
+.sj-footer-copy {
+  color: var(--sj-ink-subtle);
+  font-size: 12.5px;
+}
+
+@media (max-width: 680px) {
+  .sj-footer,
+  footer.sj-footer {
+    padding: 20px 18px !important;
+  }
+  .sj-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .sj-footer-links {
+    gap: 14px 18px;
+  }
+}

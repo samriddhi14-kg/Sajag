@@ -7,7 +7,7 @@
     <title>Report an Incident — Sajag</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="signup.css">
     <style>
         .report-confirmation[hidden] { display: none; }
@@ -54,7 +54,7 @@
     </style>
 </head>
 
-<body>
+<body class="account-signup-page incident-report-page">
     <header class="site-header">
         <div class="nav">
             <a href="home-landing-page.html" class="brand" aria-label="Sajag home">
@@ -130,11 +130,10 @@
                     </div>
                     <p class="incident-intro">Photos or videos help response teams understand the situation faster.</p>
                     <div class="upload-box incident-upload" id="uploadBox">
-                        <input type="file" id="evidence" accept="image/*,video/*" multiple>
+                        <input type="file" id="evidence" accept="image/*,video/*" multiple aria-label="Add incident photos or videos">
                         <span class="upload-symbol" aria-hidden="true">+</span>
                         <strong>Add photos or videos</strong>
                         <small>Optional &middot; JPG, PNG or MP4</small>
-                        <label for="evidence" class="upload-action">Choose files</label>
                     </div>
                     <div class="file-preview-strip" id="filePreviewStrip"></div>
                     <div class="upload-error" id="uploadError">Could not upload evidence files. The report was still saved — please try again later.</div>

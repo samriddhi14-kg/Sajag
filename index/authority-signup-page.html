@@ -7,11 +7,11 @@
     <title>Authority Account — Sajag</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="signup.css">
 </head>
 
-<body>
+<body class="account-signup-page">
     <header class="site-header">
         <div class="nav">
             <a href="home-landing-page.html" class="brand" aria-label="Sajag home">
@@ -145,11 +145,10 @@
                     </div>
                     <p class="verification-intro">Upload an official ID, employee ID, or authorization document so we can confirm your authority role.</p>
                     <div class="upload-box authority-upload">
-                        <input type="file" id="verificationDocument" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <input type="file" id="verificationDocument" accept=".pdf,.jpg,.jpeg,.png" required aria-label="Upload official verification document">
                         <span class="document-icon" aria-hidden="true">▤</span>
                         <strong>Upload official verification document</strong>
                         <small>PDF, JPG or PNG · Max 5 MB</small>
-                        <label for="verificationDocument" class="upload-action">Choose a file</label>
                     </div>
                     <p class="privacy-note"><span>✓</span> Your information is securely used for authority verification.</p>
                 </div>

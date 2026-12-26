@@ -467,6 +467,48 @@ def _detection_sort_key(record: Dict[str, Any]) -> float:
         return 0.0
 
 
+_supabase_det_lock = threading.Lock()
+_supabase_det_cache: Dict[str, Any] = {
+    "records": [],
+    "updated_at": 0.0,
+    "refreshing": False,
+}
+_SUPABASE_CACHE_TTL_SEC = 15.0
+
+
+def _refresh_supabase_detections(limit: int) -> None:
+    try:
+        if _ctrl_ok:
+            fresh = detection_controller.get_detections_history(limit=limit)
+            with _supabase_det_lock:
+                _supabase_det_cache["records"] = fresh or []
+                _supabase_det_cache["updated_at"] = time.time()
+    except Exception as exc:
+        logger.warning(f"[DetectionsCache] Background Supabase refresh failed: {exc}")
+    finally:
+        with _supabase_det_lock:
+            _supabase_det_cache["refreshing"] = False
+
+
+def _get_cached_supabase_detections(limit: int) -> List[Dict[str, Any]]:
+    now = time.time()
+    should_refresh = False
+    with _supabase_det_lock:
+        records = list(_supabase_det_cache["records"])
+        if not _supabase_det_cache["refreshing"] and (now - _supabase_det_cache["updated_at"]) > _SUPABASE_CACHE_TTL_SEC:
+            _supabase_det_cache["refreshing"] = True
+            should_refresh = True
+
+    if should_refresh:
+        threading.Thread(
+            target=_refresh_supabase_detections,
+            args=(max(limit, 100),),
+            daemon=True,
+        ).start()
+
+    return records[:limit]
+
+
 @router.get(
     "/detections",
     status_code=status.HTTP_200_OK,
@@ -476,7 +518,7 @@ def _detection_sort_key(record: Dict[str, Any]) -> float:
 def get_detections(limit: int = Query(default=50, ge=1, le=200)):
     records = get_camera_detections(limit=limit)
     if _ctrl_ok:
-        records.extend(detection_controller.get_detections_history(limit=limit))
+        records.extend(_get_cached_supabase_detections(limit=limit))
 
     unique_records = []
     seen_ids = set()
