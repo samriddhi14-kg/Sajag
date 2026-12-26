@@ -24,7 +24,7 @@
         <div class="authority-header-right"><span class="header-area">Bagmati Control Room</span><button class="header-bell">◦<i></i></button><a class="authority-user" href="authority-profile.html"><span>AS</span><strong>Alex Sharma</strong><small>Traffic Inspector</small></a><a class="header-logout" href="login-page.html">Log out</a></div>
     </header>
     <main class="authority-layout">
-        <aside class="authority-sidebar"><div class="sidebar-caption">Operations</div><nav><a href="response-dashboard.html">Overview</a><a href="live-cameras.html">Live Cameras</a><a href="incident-alerts.html">Incident Alerts</a><a class="active" href="live-map.html">Live Map</a><a href="incident-history.html">Incident History</a><div class="sidebar-rule"></div><a href="camera-alert-emails.html">Alert Emails</a><a href="lora-alerts.html">LoRa Offline Alert</a><a href="authority-profile.html">Profile</a><a href="authority-settings.html">Settings</a></nav><div class="sidebar-footer"><span class="online-dot"></span>Systems operational<small>Last sync 18:42:09</small></div></aside>
+        <aside class="authority-sidebar"><div class="sidebar-caption">Operations</div><nav><a href="response-dashboard.html">Overview</a><a href="live-cameras.html">Live Cameras</a><a href="incident-alerts.html">Incident Alerts</a><a class="active" href="live-map.html">Live Map</a><div class="sidebar-rule"></div><a href="camera-alert-emails.html">Alert Emails</a><a href="lora-alerts.html">LoRa Offline Alert</a><a href="authority-profile.html">Profile</a><a href="authority-settings.html">Settings</a></nav><div class="sidebar-footer"><span class="online-dot"></span>Systems operational<small>Last sync 18:42:09</small></div></aside>
         <section class="authority-content">
             <div class="authority-page-heading"><div><span class="eyebrow">Bagmati Province · live operational view</span><h1>Live map</h1><p>Camera network and active incidents across the assigned area.</p></div><span class="coverage-status"><i></i> Updated 18:42:09</span></div>
             <div class="map-layout">
@@ -42,7 +42,6 @@
         const markerStyle = (color) => L.divIcon({ className: 'rakshak-map-marker', html: '<span style="background:' + color + '"></span>', iconSize: [20, 20], iconAnchor: [10, 10], popupAnchor: [0, -10] });
         const points = [
             { type: 'incidents', severity: 'critical', lat: 27.6952, lng: 85.2457, label: 'RK-2418 · Road accident', location: 'Tribhuvan Highway, Thankot checkpoint', source: 'Camera detected', href: 'incident-detail.html?id=RK-2418' },
-            { type: 'citizen', severity: 'high', lat: 27.7381, lng: 85.3235, label: 'RK-2417 · Flooded road', location: 'Tokha Road, Ward 5', source: 'Citizen report', href: 'incident-detail.html?id=RK-2417' },
             { type: 'incidents', severity: 'medium', lat: 27.6848, lng: 85.2704, label: 'RK-2414 · Stopped vehicle', location: 'Ring Road, Kalanki interchange', source: 'Camera detected', href: 'incident-detail.html?id=RK-2414' },
             { type: 'cameras', lat: 27.6873, lng: 85.3467, label: 'CAM-KTM-006', location: 'Koteshwor junction, Kathmandu', source: 'Camera online', href: 'live-cameras.html' },
             { type: 'cameras', lat: 27.6742, lng: 85.3178, label: 'CAM-LAL-012', location: 'Jawalakhel road, Lalitpur', source: 'Camera online', href: 'live-cameras.html' },

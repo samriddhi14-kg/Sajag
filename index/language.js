@@ -159,8 +159,6 @@
     'Fire & Rescue': 'दमकल तथा उद्धार',
     'Fire brigade': 'दमकल सेवा',
     'Fire near roadway': 'सडकछेउ आगलागी',
-    'Flood': 'बाढी',
-    'Floods': 'बाढीहरू',
     'Landslide': 'पहिरो',
     'Landslides': 'पहिरोहरू',
     'Road accidents': 'सडक दुर्घटनाहरू',

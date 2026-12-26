@@ -6,7 +6,7 @@
  * 
  * Functions:
  * 1. Connects to Python Backend / Edge Detection PC via USB Serial (9600 baud).
- * 2. Receives confirmed disaster alerts (Landslides, Floods, Fires, Accidents).
+ * 2. Receives confirmed disaster alerts (Landslides, Fires, Accidents).
  * 3. Broadcasts high-priority emergency packets over LoRa RF (433 MHz).
  * 4. Transmits to offline field stations, siren posts, and remote communities
  *    without requiring cellular network, Wi-Fi, or internet connection.

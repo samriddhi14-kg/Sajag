@@ -7,7 +7,7 @@
  * Functions:
  * 1. Operates completely OFFLINE without Internet, Wi-Fi, or Cellular SIM.
  * 2. Continuously listens for emergency LoRa RF packets at 433 MHz.
- * 3. Receives verified disaster warnings (Landslides, Floods, Fires, Accidents).
+ * 3. Receives verified disaster warnings (Landslides, Fires, Accidents).
  * 4. Measures Signal Strength (RSSI dBm) and Signal-to-Noise Ratio (SNR dB).
  * 5. Automatically triggers physical community alarm:
  *    - Sounds emergency buzzer / siren pattern

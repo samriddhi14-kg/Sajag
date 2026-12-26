@@ -583,7 +583,6 @@
         <a href="live-cameras.html">Live Cameras</a>
         <a href="incident-alerts.html">Incident Alerts</a>
         
-        <a href="incident-history.html">Incident History</a>
         <div class="sidebar-rule"></div>
         <a href="camera-alert-emails.html">Alert Emails</a>
         <a class="active" href="lora-alerts.html">LoRa Offline Alert</a>
@@ -601,7 +600,7 @@
         <div>
           <span class="eyebrow">Zero-Internet Safety Mesh &bull; 433 MHz RF</span>
           <h1>LoRa Offline Emergency Alert System</h1>
-          <p>Long-range RF disaster broadcast &amp; offline community siren network. Provides instant early warnings when internet, mobile cellular networks, or grid power are severed during landslides, floods, and earthquakes.</p>
+          <p>Long-range RF disaster broadcast &amp; offline community siren network. Provides instant early warnings when internet, mobile cellular networks, or grid power are severed during landslides, fires, and earthquakes.</p>
         </div>
       </div>
 
@@ -637,9 +636,6 @@
                   <button class="btn-alert-preset" onclick="triggerPreset('landslide', 'CAM-01')">
                     ⛰️ Landslide (CAM-01)
                   </button>
-                  <button class="btn-alert-preset" onclick="triggerPreset('flood', 'CAM-02')">
-                    🌊 Flood Warning (CAM-02)
-                  </button>
                   <button class="btn-alert-preset" onclick="triggerPreset('road_accident', 'CAM-01')">
                     🚗 Severe Road Accident
                   </button>
@@ -658,7 +654,7 @@
                   Custom Emergency Message (Max 240 bytes):
                 </label>
                 <div class="custom-input-box">
-                  <input id="customMsgInput" type="text" placeholder="e.g. FLASH FLOOD ALERT: Evacuate riverside immediately">
+                  <input id="customMsgInput" type="text" placeholder="e.g. LANDSLIDE ALERT: Avoid the mountain road">
                   <button id="btnSendCustom" class="btn-broadcast" onclick="broadcastCustomMessage()">
                     <span>Send via LoRa</span>
                   </button>
@@ -1216,9 +1212,6 @@
       if (upper.includes("LANDSLIDE")) {
         headerEmoji = "⛰️";
         notified = "🚜 Road Clearing & District Authority";
-      } else if (upper.includes("FLOOD")) {
-        headerEmoji = "🌊";
-        notified = "🚤 Water Rescue & Riverside Outposts";
       } else if (upper.includes("FIRE")) {
         headerEmoji = "🔥";
         notified = "🚒 Fire Station & Ranger Posts";
@@ -1254,7 +1247,6 @@
         parsed.eventName.includes("ALERT") || 
         parsed.eventName.includes("ACCIDENT") || 
         parsed.eventName.includes("LANDSLIDE") || 
-        parsed.eventName.includes("FLOOD") || 
         parsed.eventName.includes("FIRE")
       );
 

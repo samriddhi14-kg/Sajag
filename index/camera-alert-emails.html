@@ -205,7 +205,6 @@
         <a href="live-cameras.html">Live Cameras</a>
         <a href="incident-alerts.html">Incident Alerts</a>
         
-        <a href="incident-history.html">Incident History</a>
         <div class="sidebar-rule"></div>
         <a class="active" href="camera-alert-emails.html">Alert Emails</a>
         <a href="lora-alerts.html">LoRa Offline Alert</a>
@@ -246,7 +245,7 @@
         <section class="authority-panel" style="padding: 24px;">
           <span class="eyebrow">Add Recipient</span>
           <h2>Register Authority Gmail</h2>
-          <p style="color:var(--muted); font-size:12px; margin:4px 0 14px;">Whenever CAM-01 or CAM-02 detects a flood, accident, landslide, or fire, alert emails with photo evidence will be dispatched to all registered addresses.</p>
+          <p style="color:var(--muted); font-size:12px; margin:4px 0 14px;">Whenever CAM-01 or CAM-02 detects an accident, landslide, or fire, alert emails with photo evidence will be dispatched to all registered addresses.</p>
 
           <form id="addRecipientForm" class="add-email-form">
             <input type="email" id="newRecipientInput" placeholder="Enter officer or division Gmail (e.g. traffic.division@gmail.com)" required>
@@ -287,7 +286,7 @@
         <div class="info-card">
           <strong>💡 How Live Camera Detection Email Alerts Work:</strong><br>
           1. The AI model continuously analyzes live video streams from <strong>CAM-01</strong> and <strong>CAM-02</strong>.<br>
-          2. When an event (accident, flood, fire, etc.) is confirmed, a photo snapshot is captured.<br>
+          2. When an event (accident, landslide, or fire) is confirmed, a photo snapshot is captured.<br>
           3. An emergency email containing the incident badge, confidence score, vehicle/ambulance estimations, and the camera snapshot image is automatically dispatched from the sender account shown above to all registered Gmail addresses in this list.<br>
           4. <em>Note:</em> Ensure <code>GMAIL_APP_PASSWORD</code> is configured in <code>.env</code> so Gmail SMTP can authenticate securely.
         </div>

@@ -146,7 +146,6 @@ TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID",   "").strip()
 
 DISASTER_DISPLAY: Dict[str, tuple] = {
-    "flood":         ("🌊", "FLOOD"),
     "road_accident": ("🚗", "ROAD ACCIDENT"),
     "car_accident":  ("🚗", "CAR ACCIDENT"),
     "bike_accident": ("🏍️", "BIKE ACCIDENT"),
@@ -160,7 +159,7 @@ DISASTER_DISPLAY: Dict[str, tuple] = {
 # Authority → Chat ID mapping with disaster routing rules
 # Ambulance  : 6750834913  → ALL disasters
 # Rescue Force: 7175802906 → ALL disasters
-# Road Authority: 5737435362 → flood, landslide
+# Road Authority: 5737435362 → landslide
 # Fire Brigade: 8846137970  → forest_fire
 # ==============================================================================
 AUTHORITY_ROUTING: List[Dict[str, Any]] = [
@@ -177,7 +176,7 @@ AUTHORITY_ROUTING: List[Dict[str, Any]] = [
     {
         "name": "🛣️ Road Authority",
         "chat_id": "5737435362",
-        "triggers": ["flood", "landslide"],
+        "triggers": ["landslide"],
     },
     {
         "name": "🔥 Fire Brigade",
@@ -1241,8 +1240,6 @@ def _send_citizen_report_telegram(
     routing_key = t_clean
     if any(k in t_clean for k in ["accident", "crash", "car", "bike", "bus", "vehicle"]):
         routing_key = "car_accident"   # accident bucket → Ambulance + Rescue Force
-    elif any(k in t_clean for k in ["flood", "water", "river"]):
-        routing_key = "flood"
     elif any(k in t_clean for k in ["slide", "landslide"]):
         routing_key = "landslide"
     elif any(k in t_clean for k in ["fire", "smoke", "burn"]):
@@ -1257,8 +1254,6 @@ def _send_citizen_report_telegram(
     emoji = "🚨"
     if any(k in t_clean for k in ["accident", "crash", "car", "bike", "bus", "vehicle"]):
         emoji = "🚗"
-    elif any(k in t_clean for k in ["flood", "water", "river"]):
-        emoji = "🌊"
     elif any(k in t_clean for k in ["slide", "landslide"]):
         emoji = "⛰️"
     elif any(k in t_clean for k in ["fire", "smoke", "burn"]):

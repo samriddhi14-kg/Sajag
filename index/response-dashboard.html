@@ -14,12 +14,42 @@
 <body class="authority-app">
     <header class="authority-header"><a href="response-dashboard.html" class="authority-brand"><span class="brand-mark"></span><span><b>Sajag</b></span></a><div class="authority-header-right"><a class="authority-user" href="authority-profile.html"><span>AS</span><strong>Alex Sharma</strong><small>Traffic Inspector</small></a><a class="header-logout" href="login-page.html">Log out</a></div></header>
     <main class="authority-layout">
-        <aside class="authority-sidebar"><nav aria-label="Authority navigation"><a class="active" href="response-dashboard.html"><span>Overview</span></a><a href="live-cameras.html"><span>Live Cameras</span></a><a href="incident-alerts.html"><span>Incident Alerts</span></a><a href="incident-history.html"><span>Incident History</span></a><div class="sidebar-rule"></div><a href="authority-profile.html"><span>Profile</span></a><a href="authority-settings.html"><span>Settings</span></a></nav></aside>
+        <aside class="authority-sidebar"><nav aria-label="Authority navigation"><a class="active" href="response-dashboard.html"><span>Overview</span></a><a href="live-cameras.html"><span>Live Cameras</span></a><a href="incident-alerts.html"><span>Incident Alerts</span></a><div class="sidebar-rule"></div><a href="authority-profile.html"><span>Profile</span></a><a href="authority-settings.html"><span>Settings</span></a></nav></aside>
         <section class="authority-content" id="overview">
             <div class="authority-page-heading"><div><h1>Dashboard</h1></div></div>
             <div class="situation-strip" aria-label="Current situation"><div><span>Active incidents</span><strong>—</strong><small>Loading...</small></div><div><span>Unverified alerts</span><strong>—</strong><small>Loading...</small></div><div><span>Responses in progress</span><strong>—</strong><small>Loading...</small></div><div><span>Resolved incidents</span><strong>—</strong><small>Loading...</small></div></div>
             <section class="authority-panel incident-panel"><div class="panel-heading"><div><h2>Recent alerts</h2></div><a href="incident-alerts.html" class="text-link">View all →</a></div><div class="alert-list" aria-live="polite"><p>Loading current alerts...</p></div></section>
-            <div class="overview-lower" style="grid-template-columns:1fr;"><section class="authority-panel"><div class="panel-heading compact"><div><h2>Response teams</h2></div><a href="incident-history.html" class="text-link">History →</a></div><div class="team-row"><span class="team-code">T-07</span><div><strong>Thankot response unit</strong><small>CAM-KTM-041</small></div><b class="team-state">En route</b></div><div class="team-row"><span class="team-code">T-03</span><div><strong>North Kathmandu patrol</strong><small>Kalanki</small></div><b class="team-state on-scene">On scene</b></div></section></div>
+            <div class="overview-lower" style="grid-template-columns:1fr;">
+                <section class="authority-panel">
+                    <div class="panel-heading compact">
+                        <div>
+                            <h2>Live cameras</h2>
+                            <p>Live video with disaster detection overlays</p>
+                        </div>
+                        <a href="live-cameras.html" class="text-link">All cameras →</a>
+                    </div>
+                    <div class="camera-grid" style="padding:20px;">
+                        <a data-status="active" data-camera-id="0" class="camera-feed" href="live-cameras.html" aria-label="Open CAM-01 live detection feed">
+                            <div class="camera-screen" id="overviewCameraScreen0">
+                                <div class="camera-overlay"><span class="live-dot">LIVE</span></div>
+                            </div>
+                            <div class="camera-info">
+                                <div><strong>CAM-01</strong><small>Integrated camera · Detection overlays</small></div>
+                                <span class="camera-alert camera-status-tag" style="color:#244b3d">CONNECTING</span>
+                            </div>
+                        </a>
+                        <a data-status="active" data-camera-id="1" class="camera-feed" href="live-cameras.html" aria-label="Open CAM-02 live detection feed">
+                            <div class="camera-screen" id="overviewCameraScreen1">
+                                <div class="camera-overlay"><span class="live-dot">LIVE</span></div>
+                            </div>
+                            <div class="camera-info">
+                                <div><strong>CAM-02</strong><small>External webcam · Detection overlays</small></div>
+                                <span class="camera-alert camera-status-tag" style="color:#244b3d">CONNECTING</span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </div>
         </section>
     </main>
     <script src="identity.js"></script>

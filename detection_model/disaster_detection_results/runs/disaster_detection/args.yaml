@@ -13,7 +13,7 @@ cache: false
 device: 0,1
 workers: 4
 project: /kaggle/working/runs
-name: disaster_noflood
+name: disaster_detection
 exist_ok: true
 pretrained: true
 cls_remap: true
@@ -112,4 +112,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: /kaggle/working/runs/disaster_noflood
+save_dir: /kaggle/working/runs/disaster_detection

@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const incidentAlerts = findLink('incident-alerts.html');
-        const incidentHistory = findLink('incident-history.html');
         const divider = nav.querySelector('.sidebar-rule');
         const profile = findLink('authority-profile.html');
         const settings = findLink('authority-settings.html');
@@ -32,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         addLink(
             'live-map.html',
             'Live Map',
-            incidentAlerts ? incidentAlerts.nextSibling : incidentHistory
+            incidentAlerts ? incidentAlerts.nextSibling : null
         );
         addLink('resource-mapping.html', 'Resource Mapping', divider || profile || settings);
         addLink('available-resources.html', 'Available Resources', divider || profile || settings);
