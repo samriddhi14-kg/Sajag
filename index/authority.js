@@ -5,30 +5,55 @@ document.addEventListener('DOMContentLoaded', () => {
         document.head.appendChild(identityScript);
     }
 
+    if (!document.querySelector('link[href*="Inter"]')) {
+        const fontLink = document.createElement('link');
+        fontLink.rel = 'stylesheet';
+        fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+        document.head.appendChild(fontLink);
+    }
+
+    // Keep authority sidebar clean: remove resource-mapping, available-resources, and legacy links
+    document.querySelectorAll('.authority-sidebar nav a').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        if (
+            href === 'resource-mapping.html' ||
+            href === 'available-resources.html' ||
+            href === 'camera-alert-emails.html' ||
+            href === 'lora-alerts.html'
+        ) {
+            link.remove();
+            return;
+        }
+        if (link.getAttribute('href') === window.location.pathname.split('/').pop()) {
+            link.classList.add('active');
+        }
+    });
+    document.querySelectorAll('.sidebar-footer, .sidebar-caption, .header-area, .header-bell, .authority-page-heading .eyebrow, .authority-page-heading p, .authority-page-heading .coverage-status').forEach((el) => el.remove());
+
     document.title = document.title.replace(/Rakshak/g, 'Sajag');
     const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     while (textWalker.nextNode()) textNodes.push(textWalker.currentNode);
     textNodes.forEach((node) => { node.nodeValue = node.nodeValue.replace(/Rakshak/g, 'Sajag'); });
-    document.querySelectorAll('.authority-brand b').forEach((brand) => { brand.textContent = 'Sajag'; brand.style.color = '#ad503d'; brand.style.fontSize = '29px'; });
+    document.querySelectorAll('.authority-brand b').forEach((brand) => { brand.style.display = 'none'; });
     document.querySelectorAll('.authority-brand .brand-mark').forEach((mark) => {
         mark.textContent = '';
-        mark.style.width = '68px';
-        mark.style.height = '68px';
+        mark.style.width = '48px';
+        mark.style.height = '48px';
         mark.style.background = "transparent url('../images/sajag-logo.png') center / contain no-repeat";
         mark.style.boxShadow = 'none';
     });
     if (!document.querySelector('.rakshak-site-footer')) {
         const footer = document.createElement('footer');
         footer.className = 'rakshak-site-footer';
-        footer.innerHTML = '<div class="rakshak-footer-inner"><div class="rakshak-footer-brand"><a href="landing-page.html" class="rakshak-footer-logo"><span></span><strong>Sajag</strong></a><p>A shared line between cameras, citizens, and the authorities who respond.</p><div class="rakshak-footer-status"><i></i> Response network operational</div></div><div class="rakshak-footer-column"><h2>Operations</h2><a href="response-dashboard.html">Overview</a><a href="incident-alerts.html">Incident alerts</a><a href="live-map.html">Live map</a></div><div class="rakshak-footer-column"><h2>Network</h2><a href="live-cameras.html">Live cameras</a><a href="incident-history.html">Incident history</a><a href="authority-profile.html">Authority profile</a></div><div class="rakshak-footer-column"><h2>Support</h2><a href="authority-settings.html">Settings</a><a href="landing-page.html#how">How it works</a><a href="login-page.html">Account access</a></div></div><div class="rakshak-footer-bottom"><span>© 2026 Sajag · Detect · Alert · Respond</span><span>Kathmandu, Nepal</span></div>';
+        footer.innerHTML = '<div class="rakshak-footer-inner"><div class="rakshak-footer-brand"><a href="landing-page.html" class="rakshak-footer-logo"><span></span></a><p>Highway hazard detection and emergency response.</p></div><div class="rakshak-footer-column"><h2>Operations</h2><a href="response-dashboard.html">Overview</a><a href="incident-alerts.html">Incident alerts</a></div><div class="rakshak-footer-column"><h2>Network</h2><a href="live-cameras.html">Live cameras</a><a href="incident-history.html">Incident history</a><a href="authority-profile.html">Authority profile</a></div><div class="rakshak-footer-column"><h2>Support</h2><a href="authority-settings.html">Settings</a><a href="landing-page.html#how">How it works</a><a href="login-page.html">Account access</a></div></div><div class="rakshak-footer-bottom"><span>© 2026 Sajag</span><span>Kathmandu, Nepal</span></div>';
         document.body.appendChild(footer);
     }
 
     if (!document.querySelector('#rakshak-footer-style')) {
         const style = document.createElement('style');
         style.id = 'rakshak-footer-style';
-        style.textContent = '.rakshak-site-footer{margin-top:28px;padding:52px 48px 24px;background:#eee8dd;border-top:4px solid #ad503d;color:#24382f}.rakshak-footer-inner{width:min(1260px,100%);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}.rakshak-footer-logo{display:inline-flex;align-items:center;gap:9px}.rakshak-footer-logo span{width:56px;height:52px;background:url(\'../images/sajag-logo.png\') center/contain no-repeat}.rakshak-footer-logo strong{font:600 20px Georgia,serif}.rakshak-footer-brand p{max-width:300px;margin:15px 0 0;color:#66736a;font-size:12px;line-height:1.65}.rakshak-footer-status{display:flex;align-items:center;gap:8px;margin-top:18px;color:#66736a;font-size:11px}.rakshak-footer-status i{width:7px;height:7px;border-radius:50%;background:#4b6b45;box-shadow:0 0 0 4px rgba(75,107,69,.12)}.rakshak-footer-column h2{margin:3px 0 15px;color:#4b6b45;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.rakshak-footer-column a{display:flex;gap:8px;width:max-content;margin-bottom:11px;color:#596960;font-size:12px}.rakshak-footer-column a:before{content:"→";color:#ad503d}.rakshak-footer-column a:hover{color:#1c2521}.rakshak-footer-bottom{width:min(1260px,100%);margin:38px auto 0;padding-top:17px;border-top:1px solid rgba(36,56,47,.16);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#66736a;font-size:10px}@media(max-width:760px){.rakshak-site-footer{padding:40px 16px 22px}.rakshak-footer-inner{grid-template-columns:1fr 1fr;gap:28px}.rakshak-footer-brand{grid-column:1/-1}}@media(max-width:480px){.rakshak-footer-inner{grid-template-columns:1fr}.rakshak-footer-brand{grid-column:auto}.rakshak-footer-bottom{display:grid;gap:5px}}';
+        style.textContent = '.rakshak-site-footer{margin-top:32px;padding:40px 48px 24px;background:#1d2924;border-top:1px solid rgba(255,255,255,.08);color:#efe9dd}.rakshak-footer-inner{width:min(1260px,100%);margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}.rakshak-footer-logo{display:inline-flex;align-items:center}.rakshak-footer-logo span{width:48px;height:48px;background:url(\'../images/sajag-logo.png\') center/contain no-repeat}.rakshak-footer-brand p{max-width:260px;margin:12px 0 0;color:#b8c2bc;font-size:12px;line-height:1.6}.rakshak-footer-column h2{margin:0 0 12px;color:#d8a85a;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.rakshak-footer-column a{display:block;width:max-content;margin-bottom:9px;color:#c7d0ca;font-size:12px}.rakshak-footer-column a:hover{color:#fff}.rakshak-footer-bottom{width:min(1260px,100%);margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9aa69f;font-size:11px}@media(max-width:760px){.rakshak-site-footer{padding:32px 16px 22px}.rakshak-footer-inner{grid-template-columns:1fr 1fr;gap:24px}.rakshak-footer-brand{grid-column:1/-1}}@media(max-width:480px){.rakshak-footer-inner{grid-template-columns:1fr}.rakshak-footer-brand{grid-column:auto}.rakshak-footer-bottom{display:grid;gap:5px}}';
         document.head.appendChild(style);
     }
 
@@ -83,11 +108,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 let retryTimer = null;
                 const loadFeed = () => {
                     if (retryTimer) clearTimeout(retryTimer);
+                    if (stream.dataset.stopped === 'true') return;
                     stream.src = `/api/video_feed?camera_id=${camId}&_t=${Date.now()}`;
                 };
 
                 stream.onerror = () => {
-                    // If backend is still starting or stream was interrupted, auto-reconnect
+                    // If camera was manually closed, do not reconnect
+                    if (stream.dataset.stopped === 'true') return;
                     if (retryTimer) clearTimeout(retryTimer);
                     retryTimer = setTimeout(loadFeed, 1500);
                 };
@@ -156,9 +183,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const clearActiveSession = () => {
+        localStorage.removeItem('sajag.activeProfile');
+        sessionStorage.removeItem('sajag.incidentAlerts.cameraDetections.v1');
+    };
+
+    document.querySelectorAll('.authority-brand').forEach((link) => {
+        link.href = 'landing-page.html';
+        link.addEventListener('click', clearActiveSession);
+    });
     document.querySelectorAll('.header-logout, .logout-link, a[href="login-page.html"]').forEach((link) => {
-        if (link.textContent.toLowerCase().includes('log out') || link.classList.contains('header-logout')) {
-            link.href = 'login-page.html?logout=true';
+        if (link.textContent.toLowerCase().includes('log out')
+            || link.classList.contains('header-logout')
+            || link.classList.contains('logout-link')) {
+            link.href = 'landing-page.html';
+            link.addEventListener('click', clearActiveSession);
         }
     });
 });

@@ -1,12 +1,12 @@
 :root {
-    --bg: #f3f6f4;
-    --surface: #ffffff;
-    --surface-soft: #e5efec;
-    --ink: #1c2b29;
-    --ink-soft: #657572;
-    --crimson: #c45a43;
-    --crimson-deep: #a94331;
-    --forest: #246a63;
+    --bg: #EFE9DD;
+    --surface: #FAF7F2;
+    --surface-soft: #E4DCCB;
+    --ink: #1C2320;
+    --ink-soft: #59605B;
+    --crimson: #244b3d;
+    --crimson-deep: #1b3a2f;
+    --forest: #244B3D;
     --line: rgba(28, 43, 41, 0.12);
     --line-strong: rgba(28, 43, 41, 0.22);
     --shadow: 0 18px 38px rgba(28, 43, 41, 0.09);
@@ -24,7 +24,7 @@ html {
 
 body {
     min-height: 100vh;
-    background: linear-gradient(135deg, #f3f6f4 0%, #edf3f1 52%, #f7f4ef 100%);
+    background: #EFE9DD;
     color: var(--ink);
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
@@ -43,7 +43,7 @@ textarea {
 }
 
 .site-header {
-    background: rgba(243, 246, 244, 0.95);
+    background: rgba(239, 233, 221, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
     position: sticky;
@@ -54,7 +54,7 @@ textarea {
 .nav {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 14px 28px;
+    padding: 11px 26px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -75,12 +75,12 @@ textarea {
     justify-content: center;
     border-radius: 10px;
     background: var(--crimson);
-    box-shadow: 0 8px 18px rgba(194, 59, 34, 0.2);
+    box-shadow: 0 8px 18px rgba(36, 75, 61, 0.2);
 }
 
 .brand-text b {
     display: block;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 19px;
     line-height: 1;
 }
@@ -139,13 +139,13 @@ textarea {
     border: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 12px;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
+    text-transform: none;
     color: #f9d7c0;
 }
 
 .signup-visual h1 {
     margin-top: 20px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(36px, 4vw, 56px);
     line-height: 1.08;
     letter-spacing: -0.04em;
@@ -215,15 +215,15 @@ textarea {
 
 .eyebrow {
     font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--crimson);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--forest);
     font-weight: 700;
 }
 
 .signup-header h2 {
     margin-top: 12px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(30px, 3vw, 42px);
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -259,14 +259,14 @@ textarea {
 
 .role-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(194, 59, 34, 0.5);
+    border-color: rgba(36, 75, 61, 0.5);
     box-shadow: 0 10px 24px rgba(20, 16, 10, 0.06);
 }
 
 .role-card.selected {
     border-color: var(--crimson);
     background: #fffaf6;
-    box-shadow: 0 12px 26px rgba(194, 59, 34, 0.08);
+    box-shadow: 0 12px 26px rgba(36, 75, 61, 0.08);
 }
 
 .role-icon {
@@ -285,7 +285,7 @@ textarea {
 }
 
 .citizen-icon {
-    background: rgba(194, 59, 34, 0.12);
+    background: rgba(36, 75, 61, 0.12);
 }
 
 .role-content {
@@ -342,13 +342,13 @@ textarea {
     justify-content: center;
     color: var(--crimson);
     background: var(--surface-soft);
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 700;
 }
 
 .section-title h3 {
     margin-bottom: 3px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 24px;
     line-height: 1.1;
 }
@@ -397,8 +397,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: rgba(194, 59, 34, 0.7);
-    box-shadow: 0 0 0 4px rgba(194, 59, 34, 0.08);
+    border-color: rgba(36, 75, 61, 0.7);
+    box-shadow: 0 0 0 4px rgba(36, 75, 61, 0.08);
 }
 
 textarea {
@@ -453,7 +453,7 @@ textarea {
     font-size: 15px;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 12px 24px rgba(194, 59, 34, 0.22);
+    box-shadow: 0 12px 24px rgba(36, 75, 61, 0.22);
 }
 
 .submit-button:hover {
@@ -496,7 +496,7 @@ textarea {
 
 .form-head h1 {
     margin-top: 10px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(30px, 3vw, 44px);
     line-height: 1.12;
     letter-spacing: -0.04em;
@@ -558,8 +558,8 @@ textarea {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-    border-color: rgba(194, 59, 34, 0.7);
-    box-shadow: 0 0 0 4px rgba(194, 59, 34, 0.08);
+    border-color: rgba(36, 75, 61, 0.7);
+    box-shadow: 0 0 0 4px rgba(36, 75, 61, 0.08);
 }
 
 .submit-btn {
@@ -573,12 +573,12 @@ textarea {
     font-size: 15px;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 12px 24px rgba(194, 59, 34, 0.22);
+    box-shadow: 0 12px 24px rgba(36, 75, 61, 0.22);
 }
 
 .submit-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 16px 28px rgba(194, 59, 34, 0.28);
+    box-shadow: 0 16px 28px rgba(36, 75, 61, 0.28);
 }
 
 .notice-box {
@@ -613,7 +613,7 @@ textarea {
 
 .logout-btn {
     background: var(--surface-soft);
-    border-color: rgba(194, 59, 34, 0.15);
+    border-color: rgba(36, 75, 61, 0.15);
     color: var(--crimson-deep);
 }
 
@@ -633,7 +633,7 @@ textarea {
 
 .dashboard-topbar h1 {
     margin-top: 8px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(30px, 3vw, 42px);
     line-height: 1.12;
     letter-spacing: -0.04em;
@@ -649,7 +649,7 @@ textarea {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.06em;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .stats-grid {
@@ -668,7 +668,7 @@ textarea {
 }
 
 .stat-card.accent {
-    background: linear-gradient(135deg, rgba(194, 59, 34, 0.08), rgba(255, 255, 255, 0.86));
+    background: linear-gradient(135deg, rgba(36, 75, 61, 0.08), rgba(255, 255, 255, 0.86));
 }
 
 .stat-card span {
@@ -682,7 +682,7 @@ textarea {
     margin-top: 8px;
     font-size: clamp(28px, 3vw, 38px);
     line-height: 1;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
 }
 
 .stat-card small {
@@ -714,7 +714,7 @@ textarea {
 }
 
 .panel-header h2 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 24px;
     letter-spacing: -0.03em;
 }
@@ -767,7 +767,7 @@ textarea {
 .incident-item strong {
     color: var(--ink);
     font-size: 12px;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.08em;
 }
 
@@ -827,7 +827,7 @@ textarea {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .kicker-dot {
@@ -835,13 +835,13 @@ textarea {
     height: 9px;
     border-radius: 50%;
     background: var(--crimson);
-    box-shadow: 0 0 0 5px rgba(194, 59, 34, 0.1);
+    box-shadow: 0 0 0 5px rgba(36, 75, 61, 0.1);
 }
 
 .left-panel h1 {
     margin-top: 14px;
     max-width: 500px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(42px, 5vw, 68px);
     line-height: 0.98;
     letter-spacing: -0.055em;
@@ -920,7 +920,7 @@ textarea {
 
 .card-header h2 {
     margin-top: 10px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(28px, 3vw, 38px);
     line-height: 1.08;
     letter-spacing: -0.04em;
@@ -953,7 +953,7 @@ textarea {
 .role-card:hover {
     transform: translateY(-2px);
     border-color: var(--crimson);
-    box-shadow: 0 12px 26px rgba(194, 59, 34, 0.11);
+    box-shadow: 0 12px 26px rgba(36, 75, 61, 0.11);
 }
 
 .role-icon {
@@ -977,7 +977,7 @@ textarea {
 }
 
 .citizen-icon {
-    background: rgba(194, 59, 34, 0.11);
+    background: rgba(36, 75, 61, 0.11);
     color: var(--crimson);
 }
 
@@ -1119,7 +1119,7 @@ textarea:focus {
 
     border-color: var(--crimson);
 
-    box-shadow: 0 0 0 3px rgba(194, 59, 34, .10);
+    box-shadow: 0 0 0 3px rgba(36, 75, 61, .10);
 
 }
 
@@ -1177,7 +1177,7 @@ textarea:focus {
 
     border-radius: 50%;
 
-    background: rgba(194, 59, 34, .10);
+    background: rgba(36, 75, 61, .10);
 
     color: var(--crimson);
 
@@ -1279,7 +1279,7 @@ textarea:focus {
 
     background: var(--crimson-deep);
 
-    box-shadow: 0 6px 18px rgba(194, 59, 34, .3);
+    box-shadow: 0 6px 18px rgba(36, 75, 61, .3);
 
 }
 
@@ -1351,8 +1351,8 @@ footer {
 
 /* Premium role selection */
 .role-choice-page {
-    --bg: #f8f5f0;
-    --surface: #ffffff;
+    --bg: #EFE9DD;
+    --surface: #FAF7F2;
     --surface-soft: #eee5d5;
     --ink: #1e1b17;
     --ink-soft: #6b6153;
@@ -1383,7 +1383,7 @@ footer {
 .role-intro h1 {
     margin-top: 11px;
     color: var(--ink);
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(42px, 5vw, 64px);
     font-weight: 600;
     line-height: 1;
@@ -1467,7 +1467,7 @@ footer {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .role-card-content {
@@ -1478,8 +1478,8 @@ footer {
     color: var(--crimson);
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .role-card-content h2 {
@@ -1609,7 +1609,7 @@ footer {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.09em;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .verification-steps span.active {
@@ -1673,7 +1673,7 @@ footer {
     color: var(--ink-soft);
     font-size: 11px;
     letter-spacing: 0.03em;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .authority-section .field input,
@@ -1802,7 +1802,7 @@ footer {
 
 .verification-confirmation h1 {
     margin-top: 12px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(32px, 4vw, 48px);
     line-height: 1.08;
     letter-spacing: -0.045em;
@@ -1828,7 +1828,7 @@ footer {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .confirmation-status span {
@@ -1871,8 +1871,8 @@ footer {
 
 /* Calm official application layout */
 .authority-portal {
-    --bg: #f8f5f0;
-    --surface: #ffffff;
+    --bg: #EFE9DD;
+    --surface: #FAF7F2;
     --surface-soft: #eee5d5;
     --ink: #1e1b17;
     --ink-soft: #6b6153;
@@ -2034,8 +2034,8 @@ footer {
 
 /* Citizen account application */
 .citizen-portal {
-    --bg: #f8f5f0;
-    --surface: #ffffff;
+    --bg: #EFE9DD;
+    --surface: #FAF7F2;
     --surface-soft: #eee5d5;
     --ink: #1e1b17;
     --ink-soft: #6b6153;
@@ -2216,8 +2216,8 @@ footer {
 
 /* Incident report application */
 .incident-portal {
-    --bg: #f8f5f0;
-    --surface: #ffffff;
+    --bg: #EFE9DD;
+    --surface: #FAF7F2;
     --surface-soft: #eee5d5;
     --ink: #1e1b17;
     --ink-soft: #6b6153;
@@ -2441,7 +2441,7 @@ footer {
     padding: 9px 13px;
     border: 1px solid rgba(184, 78, 57, 0.28);
     border-radius: 7px;
-    color: var(--crimson);
+    color: var(--forest);
     font-size: 12px;
     font-weight: 700;
 }
@@ -2478,7 +2478,7 @@ footer {
 
 /* Citizen control center */
 .citizen-dashboard {
-    --bg: #f8f5f0;
+    --bg: #EFE9DD;
     --surface: #fffdfa;
     --ink: #1e1b17;
     --ink-soft: #6b6153;
@@ -2486,12 +2486,12 @@ footer {
     --crimson-deep: #963b2a;
     --forest: #3f6048;
     --line: rgba(30, 27, 23, 0.12);
-    background: #f8f5f0;
+    background: #EFE9DD;
     color: var(--ink);
 }
 
 .citizen-dashboard .dashboard-header {
-    background: rgba(248, 245, 240, 0.95);
+    background: rgba(239, 233, 221, 0.95);
     border-bottom-color: var(--line);
 }
 
@@ -2587,8 +2587,8 @@ footer {
     color: #93887b;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .dashboard-nav {
@@ -2662,7 +2662,7 @@ footer {
 .sidebar-help a {
     display: inline-block;
     margin-top: 12px;
-    color: var(--crimson);
+    color: var(--forest);
     font-size: 12px;
     font-weight: 700;
 }
@@ -2686,7 +2686,7 @@ footer {
 
 .dashboard-welcome h1 {
     margin-top: 9px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(32px, 4vw, 49px);
     font-weight: 600;
     line-height: 1;
@@ -2749,7 +2749,7 @@ footer {
     display: block;
     margin-top: 8px;
     color: var(--ink);
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 28px;
     font-weight: 600;
     line-height: 1;
@@ -2781,7 +2781,7 @@ footer {
 
 .dashboard-section-heading a {
     flex: 0 0 auto;
-    color: var(--crimson);
+    color: var(--forest);
     font-size: 12px;
     font-weight: 700;
 }
@@ -3062,7 +3062,7 @@ footer {
 
 /* Report detail view */
 .report-detail-page {
-    --bg: #f8f5f0;
+    --bg: #EFE9DD;
     --surface: #fffdfa;
     --ink: #1e1b17;
     --ink-soft: #6b6153;
@@ -3070,11 +3070,11 @@ footer {
     --crimson-deep: #963b2a;
     --forest: #3f6048;
     --line: rgba(30, 27, 23, 0.12);
-    background: #f8f5f0;
+    background: #EFE9DD;
 }
 
 .report-detail-page .site-header {
-    background: rgba(248, 245, 240, 0.95);
+    background: rgba(239, 233, 221, 0.95);
 }
 
 .report-detail-shell {
@@ -3104,7 +3104,7 @@ footer {
 
 .detail-header h1 {
     margin-top: 9px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(34px, 4vw, 50px);
     letter-spacing: -0.05em;
 }
@@ -3304,7 +3304,7 @@ footer {
 
 .dedicated-heading h1 {
     margin-top: 9px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(34px, 4vw, 50px);
     font-weight: 600;
     letter-spacing: -0.05em;
@@ -3392,7 +3392,7 @@ footer {
 }
 
 .contact-page-row > b {
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 23px;
     font-weight: 600;
 }
@@ -3583,7 +3583,7 @@ footer {
 
 .report-confirmation h1 {
     margin-top: 12px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(31px, 4vw, 46px);
     line-height: 1.08;
     letter-spacing: -0.045em;
@@ -3619,7 +3619,7 @@ footer {
 .confirmation-details span {
     color: var(--ink-soft);
     font-size: 10px;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.06em;
 }
 
@@ -3718,7 +3718,7 @@ footer {
 }
 
 .incident-portal .report-confirmation .eyebrow {
-    color: var(--crimson);
+    color: var(--forest);
 }
 
 .incident-portal .report-confirmation h1 {
@@ -3887,7 +3887,7 @@ footer {
 
 /* Minimal citizen Home dashboard */
 .citizen-dashboard {
-    background: #f8f5f0;
+    background: #EFE9DD;
 }
 
 .citizen-dashboard .citizen-dashboard-shell {
@@ -4216,8 +4216,7 @@ footer {
 
 /* Sajag identity mark */
 .brand-mark {
-    width: 48px;
-    height: 48px;
+    width: 54px; height: 54px;
     background: transparent url('../images/sajag-logo.png') center / contain no-repeat;
     box-shadow: none;
 }
@@ -4231,18 +4230,13 @@ footer {
     color: transparent;
 }
 
-.brand-text b::after {
-    content: 'Sajag';
-    font-family: 'Fraunces', serif;
-    font-size: 23px;
-    color: var(--crimson);
-}
+.brand-text b::after{display:none;}
 
 .brand-text span {
     display: none;
 }
 
 @media (max-width: 640px) {
-    .brand-mark { width: 56px; height: 56px; }
-    .brand-text b::after { font-size: 24px; }
+    .brand-mark { width: 42px; height: 42px; }
+    .brand-text b::after{display:none;}
 }

@@ -739,7 +739,7 @@ class CameraStreamManager:
         while not self._stop_events[camera_id].is_set():
             wake.clear()   # cleared before the check below, so a later switch is never missed
 
-            # ---- switched off: release the device (its light goes out) until switched on ----
+            # Release the device while disabled, but keep the worker ready to resume.
             if not self.is_camera_enabled(camera_id):
                 if cap is not None:
                     cap.release()
@@ -747,8 +747,9 @@ class CameraStreamManager:
                     logger.info(f"[CamThread {camera_id}] switched off, camera released.")
                 self._online_status[camera_id] = False
                 consecutive_errors = 0
+                self._clear_detection_state(camera_id)
                 with self._jpeg_locks[camera_id]:
-                    self._latest_jpeg[camera_id] = self._create_standby_frame(camera_id)
+                    self._latest_jpeg[camera_id] = self._create_disabled_frame(camera_id)
                 wake.wait()
                 continue
 
@@ -814,12 +815,13 @@ class CameraStreamManager:
             # no sleep here — let the camera read at full hardware speed;
             # the encode time (~2-4ms) provides natural pacing
 
-        if cap and cap.isOpened():
+        if cap is not None:
             try:
                 cap.release()
             except Exception:
                 pass
-        logger.info(f"[CamThread {camera_id}] stopped.")
+        self._online_status[camera_id] = False
+        logger.info(f"[CamThread {camera_id}] stopped and hardware released.")
 
     # ------------------------------------------------------------------
     def _inference_worker(self, camera_id: int):
@@ -977,6 +979,8 @@ class CameraStreamManager:
     # ------------------------------------------------------------------
     def ensure_camera(self, camera_id: int):
         with self._init_lock:
+            if self._disabled.get(camera_id, False):
+                return
             need_start = (
                 camera_id not in self._cam_threads
                 or not self._cam_threads[camera_id].is_alive()
@@ -1140,6 +1144,7 @@ async def enable_camera(camera_id: int):
     if camera_id not in (0, 1):
         raise HTTPException(status_code=404, detail="Unknown camera ID")
     camera_stream_manager.set_camera_enabled(camera_id, True)
+    camera_stream_manager.ensure_camera(camera_id)
     logger.info(f"Camera {camera_id} enabled via API.")
     return {"camera_id": camera_id, "enabled": True}
 

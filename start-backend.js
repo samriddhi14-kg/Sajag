@@ -16,7 +16,11 @@ const candidates = [
   pythonIn(path.join(projectRoot, '.venv-1')),
   pythonIn(path.join(workspaceRoot, '.venv')),
   pythonIn(path.join(projectRoot, '.venv')),
+  pythonIn(path.join(projectRoot, 'backend', '.venv')),
+  pythonIn(path.join(projectRoot, 'backend', 'venv')),
+  pythonIn(path.join(projectRoot, 'venv')),
   process.platform === 'win32' ? 'python' : 'python3',
+  ...(process.platform === 'win32' ? ['py'] : []),
 ].filter(Boolean);
 
 const backendPython = candidates.find(candidate => {
