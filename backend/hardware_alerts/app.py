@@ -3,10 +3,13 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.hardware_alerts.api import router
 from backend.hardware_alerts.channels import EmailSender, TelegramSender
@@ -17,6 +20,7 @@ from backend.hardware_alerts.recipients import RecipientStore
 from backend.hardware_alerts.routing import IncidentRouter
 
 logger = logging.getLogger(__name__)
+WEB_ROOT = Path(__file__).resolve().parent / "web"
 
 
 @dataclass
@@ -81,7 +85,16 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    application.mount(
+        "/alerts/assets",
+        StaticFiles(directory=str(WEB_ROOT / "assets")),
+        name="alert-assets",
+    )
     application.include_router(router)
+
+    @application.get("/alerts/email", include_in_schema=False)
+    def email_page() -> FileResponse:
+        return FileResponse(WEB_ROOT / "email.html")
 
     return application
 
